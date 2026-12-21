@@ -92,12 +92,22 @@ for src in sorted(p for p in IMAGES.iterdir() if p.is_file()):
     elif ext not in WEB:
         continue
     with Image.open(src) as im:
-        too_big = max(im.size) > MAX_EDGE or src.stat().st_size > MAX_BYTES
-        if too_big:
-            before = src.stat().st_size
+        before = src.stat().st_size
+        if max(im.size) > MAX_EDGE:
             save(im.copy(), src, MAX_EDGE)
             changed = True
             print(f"shrank {src.name}: {before // 1024} KB -> {src.stat().st_size // 1024} KB")
+        elif before > MAX_BYTES:
+            # Heavy file at a normal size: keep a re-save only if it is clearly smaller.
+            # (Re-saving an already-optimized photo changes a few bytes each run, which made
+            # this workflow commit on every push and kept cancelling the site's publish.)
+            tmp = src.with_name(".tmp-" + src.name)
+            save(im.copy(), tmp, MAX_EDGE)
+            if tmp.stat().st_size < before * 0.9:
+                tmp.replace(src); changed = True
+                print(f"shrank {src.name}: {before // 1024} KB -> {src.stat().st_size // 1024} KB")
+            else:
+                tmp.unlink()
     thumb = THUMBS / src.name
     if not thumb.exists() or thumb.stat().st_mtime < src.stat().st_mtime:
         with Image.open(src) as im:
