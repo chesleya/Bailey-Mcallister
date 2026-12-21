@@ -262,3 +262,4 @@ main { max-width: 1240px; margin: 0 auto; padding: calc(92px + 1.8rem + 3.5rem) 
 
 /* About page with no photo: text only, centered */
 .about:has(> img[hidden]) { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+.about img[hidden] { display: none; }
