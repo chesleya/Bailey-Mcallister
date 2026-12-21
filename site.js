@@ -81,3 +81,89 @@
     if (e.key === "ArrowRight") show(i + 1);
   });
 })();
+
+// Home carousel (carousel.html): same photo list as the grid, one large photo at a time with thumbnails.
+(async () => {
+  const root = document.getElementById("carousel");
+  if (!root) return;
+
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const sized = (src, w) => /squarespace-cdn\.com/.test(src) ? `${src.split("?")[0]}?format=${w}w`
+    : (w <= 1000 && /^\/?images\/[^/]+$/.test(src)) ? src.replace(/images\//, "images/w1000/") : src;
+
+  let photos = [];
+  try {
+    const data = await (await fetch("content/gallery.json", { cache: "no-cache" })).json();
+    photos = (data.projects
+      ? data.projects.flatMap(pr => (pr.photos || []).map(ph => ({ ...ph, project: pr.name })))
+      : (data.photos || [])).filter(p => p.image);
+  } catch (e) {}
+  if (!photos.length) { root.innerHTML = "<p>Photos are taking a moment. Try refreshing.</p>"; return; }
+
+  const slides = root.querySelector(".cz-slides"), thumbs = root.querySelector(".cz-thumbs"), cap = root.querySelector(".cz-cap");
+  const alt = p => [p.project, p.caption].filter(Boolean).join(" — ");
+
+  slides.innerHTML = photos.map((p, n) =>
+    `<img data-src="${esc(sized(p.image, 2500))}" data-full="${esc(p.image)}" alt="${esc(alt(p))}" aria-hidden="true">`).join("");
+  thumbs.innerHTML = photos.map((p, n) =>
+    `<button role="tab" aria-label="Photo ${n + 1}: ${esc(alt(p))}"><img src="${esc(sized(p.image, 1000))}" data-full="${esc(p.image)}" alt="" loading="lazy"></button>`).join("");
+
+  const imgs = [...slides.children], tabs = [...thumbs.children];
+  root.querySelectorAll("img").forEach(im => im.addEventListener("error", () => {
+    const full = new URL(im.dataset.full, location.href).href;
+    if (im.src && im.src !== full) im.src = full;
+  }));
+  const load = n => { const im = imgs[(n + imgs.length) % imgs.length]; if (!im.src) im.src = im.dataset.src; };
+
+  let i = -1;
+  const show = n => {
+    n = (n + photos.length) % photos.length;
+    if (n === i) return;
+    if (i >= 0) { imgs[i].classList.remove("on"); imgs[i].setAttribute("aria-hidden", "true"); tabs[i].setAttribute("aria-selected", "false"); }
+    i = n;
+    load(i); load(i + 1); load(i - 1);
+    imgs[i].classList.add("on"); imgs[i].removeAttribute("aria-hidden");
+    tabs[i].setAttribute("aria-selected", "true");
+    const p = photos[i];
+    cap.innerHTML = p.project ? `<strong>${esc(p.project)}</strong>` : "";  // project name only, no sub caption
+    fit();
+    // keep the active thumbnail in view without jumping the page
+    const t = tabs[i], box = thumbs;
+    box.scrollTo({ left: t.offsetLeft - (box.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+  };
+
+  // Phones: the slide takes each photo's own shape (capped so the thumbnails stay on screen),
+  // so wide photos don't float in empty space.
+  const phone = matchMedia("(max-width: 600px)"), stage = root.querySelector(".cz-stage");
+  const fit = () => {
+    if (!phone.matches) { slides.style.height = ""; return; }
+    const im = imgs[i];
+    if (!im || !im.naturalWidth) return;
+    const top = stage.getBoundingClientRect().top + scrollY;
+    const below = cap.offsetHeight + thumbs.offsetHeight + 40;
+    const room = Math.max(260, innerHeight - top - below);
+    slides.style.height = Math.round(Math.min(room, slides.clientWidth * im.naturalHeight / im.naturalWidth)) + "px";
+  };
+  imgs.forEach(im => im.addEventListener("load", () => { if (im === imgs[i]) fit(); }));
+  addEventListener("resize", fit);
+  phone.addEventListener?.("change", fit);
+
+  root.querySelector(".cz-prev").onclick = () => show(i - 1);
+  root.querySelector(".cz-next").onclick = () => show(i + 1);
+  tabs.forEach((t, n) => t.onclick = () => show(n));
+  document.addEventListener("keydown", e => {
+    if (document.body.classList.contains("lb-open")) return;
+    if (e.key === "ArrowLeft") show(i - 1);
+    if (e.key === "ArrowRight") show(i + 1);
+  });
+  // swipe on phones
+  let x0 = null;
+  slides.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  slides.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+  });
+
+  show(0);
+})();

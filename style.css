@@ -27,7 +27,7 @@ img { display: block; max-width: 100%; }
   inset: 0 0 auto 0;
   z-index: 10;
   background: var(--bg);
-  padding: 1.6rem 1.25rem 1.3rem;
+  padding: 1rem 1.25rem .8rem;
 }
 .nav {
   display: grid;
@@ -38,7 +38,7 @@ img { display: block; max-width: 100%; }
 }
 .slot { text-align: center; }
 .logo { padding: 0 2rem; }
-.logo img { height: 96px; width: auto; mix-blend-mode: multiply; }
+.logo img { height: 64px; width: auto; mix-blend-mode: multiply; }
 .nav .slot a {
   text-decoration: none;
   font-size: .72rem;
@@ -79,7 +79,7 @@ body.lb-open { overflow: hidden; }
 /* guard for stale cached pages from the first version */
 .site-header svg { width: 18px; height: 18px; }
 
-main { max-width: 1240px; margin: 0 auto; padding: calc(96px + 2.9rem + 3.5rem) 1.5rem 5rem; }
+main { max-width: 1240px; margin: 0 auto; padding: calc(64px + 1.8rem + 3.5rem) 1.5rem 5rem; }
 
 /* Home gallery */
 .intro {
@@ -180,20 +180,78 @@ main { max-width: 1240px; margin: 0 auto; padding: calc(96px + 2.9rem + 3.5rem) 
 
 /* Phones: logo on its own row, four links evenly beneath */
 @media (max-width: 600px) {
-  .site-header { padding: 1rem .75rem .8rem; }
+  .site-header { padding: .75rem .75rem .65rem; }
   .nav {
     grid-template-columns: repeat(4, 1fr);
     grid-template-areas: "logo logo logo logo";
-    row-gap: .8rem;
+    row-gap: .55rem;
   }
   .logo { grid-area: logo; justify-self: center; padding: 0; }
-  .logo img { height: 84px; }
+  .logo img { height: 56px; }
   .nav .slot a { font-size: .66rem; letter-spacing: .12em; }
-  main { padding: calc(84px + 1.8rem + 1.6rem + 2.5rem) 1.1rem 3.5rem; }
+  main { padding: calc(56px + 1.4rem + 1.6rem + 2.5rem) 1.1rem 3.5rem; }
   .intro { margin-bottom: 2.25rem; }
   .gallery { columns: 1; }
   .gallery figure { margin-bottom: 1.75rem; }
   .contact { margin: 1.5rem auto; }
   .button { padding: .9rem 1.2rem; letter-spacing: .14em; font-size: .72rem; max-width: 100%; }
   .site-footer .sep { display: block; height: .35rem; visibility: hidden; }
+}
+
+/* Home carousel (carousel.html) — one photo at a time, thumbnails beneath.
+   The carousel is sized to the screen so photo, caption and thumbnails all sit above the fold. */
+.home-carousel { --top: calc(64px + 1.8rem + .5rem); }
+.home-carousel main { padding-top: var(--top); padding-bottom: 2.5rem; }
+
+.carousel {
+  max-width: 1240px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  height: calc(100vh - var(--top) - 1rem);
+  height: calc(100svh - var(--top) - 1rem);
+  min-height: 360px;
+}
+.cz-stage { position: relative; flex: 1; min-height: 0; }
+.cz-slides { position: relative; height: 100%; }
+.cz-slides img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; opacity: 0; transition: opacity .6s ease;
+}
+.cz-slides img.on { opacity: 1; }
+.cz-prev, .cz-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 3rem; height: 4.5rem; border: 0; cursor: pointer;
+  background: rgba(250, 246, 239, .55); color: var(--ink);
+  font: 300 2.2rem/1 var(--sans); transition: background .2s;
+}
+.cz-prev:hover, .cz-next:hover { background: rgba(250, 246, 239, .9); }
+.cz-prev { left: 0; }
+.cz-next { right: 0; }
+.cz-cap {
+  flex: none; min-height: 1rem; margin: .8rem 0 .8rem; text-align: center;
+  font-family: var(--serif); font-size: 1.05rem; line-height: 1.2; color: var(--logo);
+}
+.cz-cap strong {
+  display: block; color: var(--ink); font-family: var(--sans); font-weight: 500;
+  font-size: .72rem; line-height: 1.2; letter-spacing: .2em; text-transform: uppercase;
+}
+.cz-thumbs {
+  flex: none; display: flex; gap: .45rem; overflow-x: auto; scrollbar-width: none;
+  justify-content: safe center;
+}
+.cz-thumbs::-webkit-scrollbar { display: none; }
+.cz-thumbs button {
+  flex: 0 0 auto; padding: 0; border: 0; background: var(--line); cursor: pointer;
+  opacity: .4; transition: opacity .25s;
+}
+.cz-thumbs button:hover, .cz-thumbs button[aria-selected="true"] { opacity: 1; }
+.cz-thumbs img { height: 58px; width: auto; }
+@media (max-height: 700px) { .cz-thumbs img { height: 46px; } .cz-cap { margin: .5rem 0 .6rem; } }
+@media (max-width: 600px) {
+  .home-carousel { --top: calc(56px + 1.4rem + 1.6rem + 1.25rem); }
+  .carousel { height: auto; min-height: 0; }
+  .cz-stage { flex: none; }
+  .cz-slides { height: 70vw; transition: height .35s ease; }
+  .cz-prev, .cz-next { width: 2.25rem; height: 3.5rem; font-size: 1.8rem; }
+  .cz-thumbs img { height: 46px; }
+
 }
