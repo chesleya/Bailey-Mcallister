@@ -42,7 +42,6 @@
     <figure>
       <img src="${esc(sized(p.image, 1000))}" data-large="${esc(sized(p.image, 2500))}" data-n="${n}" data-full="${esc(p.image)}" loading="lazy"
            alt="${esc([p.project, p.caption].filter(Boolean).join(" — "))}">
-      <figcaption>${p.project ? `<strong>${esc(p.project)}</strong>` : ""}${esc(p.caption)}</figcaption>
     </figure>`).join("");
 
   // If a 1000px copy isn't ready yet (photo just uploaded), fall back to the original.
@@ -65,7 +64,6 @@
     const src = figs[i].querySelector("img");
     img.src = src.dataset.large;
     img.alt = src.alt;
-    cap.innerHTML = figs[i].querySelector("figcaption").innerHTML;
   };
   const open = n => { show(n); lb.classList.add("open"); document.body.classList.add("lb-open"); };
   const close = () => { lb.classList.remove("open"); document.body.classList.remove("lb-open"); };
@@ -124,8 +122,7 @@
     load(i); load(i + 1); load(i - 1);
     imgs[i].classList.add("on"); imgs[i].removeAttribute("aria-hidden");
     tabs[i].setAttribute("aria-selected", "true");
-    const p = photos[i];
-    cap.innerHTML = p.project ? `<strong>${esc(p.project)}</strong>` : "";  // project name only, no sub caption
+    // no caption under the photo (removed Dec 2026); the project name stays in the alt text
     fit();
     // keep the active thumbnail in view without jumping the page
     const t = tabs[i], box = thumbs;
