@@ -1,39 +1,54 @@
 {
   "photos": [
     {
-      "image": "images/1-bailey-mcallister-interiors-alexander-1185.jpg",
+      "image": "images/ross-classic-1185.jpg",
       "project": "Ross Classic",
-      "caption": "Striped walls and a runner up the front stair"
+      "caption": ""
     },
     {
-      "image": "images/5-bailey-mcallister-interiors-alexander-6210.jpg",
+      "image": "images/ross-classic-1352.jpg",
       "project": "Ross Classic",
-      "caption": "Drapery in a crisp blue-and-gold print"
+      "caption": ""
     },
     {
-      "image": "images/9-5-bailey-mcallister-interiors-alexander-6151.jpg",
+      "image": "images/ross-classic-1230.jpg",
       "project": "Ross Classic",
-      "caption": "A writing desk, botanical prints, one bamboo chair"
+      "caption": ""
     },
     {
-      "image": "images/13-bailey-mcallister-interiors-alexander-1055.jpg",
+      "image": "images/ross-classic-6151.jpg",
       "project": "Ross Classic",
-      "caption": "Nursery tucked under the eaves"
+      "caption": ""
     },
     {
-      "image": "images/4-bailey-mcallister-interiors-0494.jpg",
+      "image": "images/ross-classic-6159.jpg",
+      "project": "Ross Classic",
+      "caption": ""
+    },
+    {
+      "image": "images/ross-classic-6136.jpg",
+      "project": "Ross Classic",
+      "caption": ""
+    },
+    {
+      "image": "images/mill-valley-cottage-0419.jpg",
       "project": "Mill Valley Cottage",
-      "caption": "Breakfast nook with a view of the garden"
+      "caption": ""
     },
     {
-      "image": "images/2-bailey-mcallister-interiors-0419-cover-shot-for-project.jpg",
+      "image": "images/mill-valley-cottage-0494.jpg",
       "project": "Mill Valley Cottage",
-      "caption": "Green sectional, framed prints, plenty of pillows"
+      "caption": ""
     },
     {
-      "image": "images/7-bailey-mcallister-interiors-luce-5408-1.jpg",
+      "image": "images/mill-valley-cottage-5408.jpg",
       "project": "Mill Valley Cottage",
-      "caption": "A reading corner that went all in on wallpaper"
+      "caption": ""
+    },
+    {
+      "image": "images/mill-valley-cottage-1555.jpg",
+      "project": "Mill Valley Cottage",
+      "caption": ""
     },
     {
       "image": "images/8814web.jpg",
@@ -51,54 +66,49 @@
       "caption": "Dining room anchored by a bold abstract"
     },
     {
-      "image": "images/13.jpg",
+      "image": "images/san-francisco-nursery.jpg",
       "project": "San Francisco Nursery",
-      "caption": "Changing station with woven storage"
+      "caption": ""
     },
     {
-      "image": "images/18.jpg",
-      "project": "San Francisco Nursery",
-      "caption": "Quiet grays and a sculptural white lamp"
-    },
-    {
-      "image": "images/nursery-cover.jpg",
-      "project": "San Francisco Nursery",
-      "caption": "Crib, glider, and room to grow"
-    },
-    {
-      "image": "images/2-0386aweb-cover-page-for-project.jpg",
+      "image": "images/kentfield-ranch-0073.jpg",
       "project": "Kentfield Ranch",
-      "caption": "Floral drapes frame a family dining room"
+      "caption": ""
     },
     {
-      "image": "images/3-0073aweb.jpg",
+      "image": "images/kentfield-ranch-0017.jpg",
       "project": "Kentfield Ranch",
-      "caption": "Kitchen island under a pair of lanterns"
+      "caption": ""
     },
     {
-      "image": "images/7-0664aweb.jpg",
+      "image": "images/kentfield-ranch-0664.jpg",
       "project": "Kentfield Ranch",
-      "caption": "Powder room in a forest of wallpaper"
+      "caption": ""
     },
     {
-      "image": "images/10-0137aweb.jpg",
+      "image": "images/kentfield-ranch-0137.jpg",
       "project": "Kentfield Ranch",
-      "caption": "Bright bath with brass fittings"
+      "caption": ""
     },
     {
-      "image": "images/1-baileymcallisterinteriors-23rdave1322-final.jpg",
+      "image": "images/kentfield-ranch-0615.jpg",
+      "project": "Kentfield Ranch",
+      "caption": ""
+    },
+    {
+      "image": "images/lake-district-1395.jpg",
       "project": "Lake District",
-      "caption": "Living room with pattern at the windows"
+      "caption": ""
     },
     {
-      "image": "images/6-baileymcallisterinteriors-23rdave1407-final-1.jpg",
+      "image": "images/lake-district-1407.jpg",
       "project": "Lake District",
-      "caption": "Marble backsplash behind glass-front cabinets"
+      "caption": ""
     },
     {
-      "image": "images/8-baileymcallisterinteriors-23rdave1249-final.jpg",
+      "image": "images/lake-district-1436.jpg",
       "project": "Lake District",
-      "caption": "Embroidered linens and a calm palette"
+      "caption": ""
     }
   ]
 }
