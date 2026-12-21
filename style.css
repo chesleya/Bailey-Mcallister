@@ -38,7 +38,7 @@ img { display: block; max-width: 100%; }
 }
 .slot { text-align: center; }
 .logo { padding: 0 2rem; }
-.logo img { height: 76px; width: auto; mix-blend-mode: multiply; }
+.logo img { height: 92px; width: auto; mix-blend-mode: multiply; }
 .nav .slot a {
   text-decoration: none;
   font-size: .72rem;
@@ -79,7 +79,7 @@ body.lb-open { overflow: hidden; }
 /* guard for stale cached pages from the first version */
 .site-header svg { width: 18px; height: 18px; }
 
-main { max-width: 1240px; margin: 0 auto; padding: calc(76px + 1.8rem + 3.5rem) 1.5rem 5rem; }
+main { max-width: 1240px; margin: 0 auto; padding: calc(92px + 1.8rem + 3.5rem) 1.5rem 5rem; }
 
 /* Home gallery */
 .intro {
@@ -187,9 +187,9 @@ main { max-width: 1240px; margin: 0 auto; padding: calc(76px + 1.8rem + 3.5rem) 
     row-gap: .55rem;
   }
   .logo { grid-area: logo; justify-self: center; padding: 0; }
-  .logo img { height: 66px; }
+  .logo img { height: 80px; }
   .nav .slot a { font-size: .66rem; letter-spacing: .12em; }
-  main { padding: calc(66px + 1.4rem + 1.6rem + 2.5rem) 1.1rem 3.5rem; }
+  main { padding: calc(80px + 1.4rem + 1.6rem + 2.5rem) 1.1rem 3.5rem; }
   .intro { margin-bottom: 2.25rem; }
   .gallery { columns: 1; }
   .gallery figure { margin-bottom: 1.75rem; }
@@ -200,7 +200,7 @@ main { max-width: 1240px; margin: 0 auto; padding: calc(76px + 1.8rem + 3.5rem) 
 
 /* Home carousel (carousel.html) — one photo at a time, thumbnails beneath.
    The carousel is sized to the screen so photo, caption and thumbnails all sit above the fold. */
-.home-carousel { --top: calc(76px + 1.8rem + .5rem); }
+.home-carousel { --top: calc(92px + 1.8rem + .5rem); }
 .home-carousel main { padding-top: var(--top); padding-bottom: 2.5rem; }
 
 .carousel {
@@ -247,7 +247,7 @@ main { max-width: 1240px; margin: 0 auto; padding: calc(76px + 1.8rem + 3.5rem) 
 .cz-thumbs img { height: 58px; width: auto; }
 @media (max-height: 700px) { .cz-thumbs img { height: 46px; } .cz-cap { margin: .5rem 0 .6rem; } }
 @media (max-width: 600px) {
-  .home-carousel { --top: calc(66px + 1.4rem + 1.6rem + 1.25rem); }
+  .home-carousel { --top: calc(80px + 1.4rem + 1.6rem + 1.25rem); }
   .carousel { height: auto; min-height: 0; }
   .cz-stage { flex: none; }
   .cz-slides { height: 70vw; transition: height .35s ease; }
