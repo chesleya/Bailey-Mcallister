@@ -133,7 +133,7 @@
   // so wide photos don't float in empty space.
   const phone = matchMedia("(max-width: 600px)"), stage = root.querySelector(".cz-stage");
   const fit = () => {
-    if (!phone.matches) { slides.style.height = ""; return; }
+    if (!phone.matches || document.body.classList.contains("fullbleed")) { slides.style.height = ""; return; }
     const im = imgs[i];
     if (!im || !im.naturalWidth) return;
     const top = stage.getBoundingClientRect().top + scrollY;
