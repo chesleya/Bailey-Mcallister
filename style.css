@@ -302,3 +302,6 @@ main { padding-top: calc(92px + 1.8rem + .5rem); }
 
 /* Footer order (Dec 2026): email first, Bedford, NY on its own line beneath it. */
 .site-footer .loc { display: block; margin-top: .45rem; }
+
+/* Body copy a touch lighter (Dec 2026); still passes contrast for reading (about 4.9 to 1). */
+main p, .contact p { color: #5f7151; }
