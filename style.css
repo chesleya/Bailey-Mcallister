@@ -149,13 +149,15 @@ main { max-width: 1240px; margin: 0 auto; padding: calc(92px + 1.8rem + 3.5rem) 
   margin-top: 1.5rem;
   padding: .95rem 2.2rem;
   border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
   text-decoration: none;
   font-size: .78rem;
   letter-spacing: .22em;
   text-transform: uppercase;
-  transition: background .2s, color .2s;
+  transition: background .2s, border-color .2s;
 }
-.button:hover { background: var(--ink); color: var(--bg); }
+.button:hover { background: var(--muted); border-color: var(--muted); }
 
 /* Footer */
 .site-footer {
@@ -313,4 +315,11 @@ main p, .contact p { color: #5f7151; }
   .about > img { max-width: none; }
   .about > div p:first-child { margin-top: -.35em; }  /* first line level with the top of the photo */
   .about > div p:last-child { margin-bottom: 0; }
+}
+
+/* Laptops and up (Dec 2026): footer sits at the bottom of the window when a page is short. */
+@media (min-width: 1024px) {
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  main { flex: 1 0 auto; width: 100%; }
+  .site-footer { flex: none; }
 }
