@@ -262,3 +262,15 @@ main { max-width: 1240px; margin: 0 auto; padding: calc(92px + 1.8rem + 3.5rem) 
 /* About page with no photo: text only, centered */
 .about:has(> img[hidden]) { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
 .about img[hidden] { display: none; }
+
+/* Even vertical spacing (Dec 2026): header, photo, thumbnails and footer sit at a steady rhythm,
+   without the big empty band above the footer. */
+.site-footer { padding: 1.75rem 1.5rem 2.25rem; }
+.home-carousel main { padding-bottom: 1.5rem; }
+@media (max-width: 600px) {
+  .home-carousel { --top: calc(80px + 1.4rem + 1.6rem + 2rem); }
+  .cz-thumbs { margin-top: 1rem; }
+  .home-carousel main { padding-bottom: 1.25rem; }
+  .site-footer { padding: 1.5rem 1rem 2rem; }
+  .site-footer .sep { height: .2rem; }
+}
