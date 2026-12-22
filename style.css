@@ -296,3 +296,6 @@ main { padding-top: calc(92px + 1.8rem + .5rem); }
 
 /* About heading above the photo */
 .about > h1 { margin: 0; text-align: center; }
+
+/* Copyright line in a lighter sage (Dec 2026) */
+.site-footer small { color: #9aa58a; }
