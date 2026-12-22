@@ -305,3 +305,12 @@ main { padding-top: calc(92px + 1.8rem + .5rem); }
 
 /* Body copy a touch lighter (Dec 2026); still passes contrast for reading (about 4.9 to 1). */
 main p, .contact p { color: #5f7151; }
+
+/* About page on larger screens (Dec 2026): photo beside the text. Stays stacked on phones and small tablets. */
+@media (min-width: 861px) {
+  .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; max-width: 1080px; }
+  .about > h1 { grid-column: 1 / -1; }
+  .about > img { max-width: none; }
+  .about > div p:first-child { margin-top: -.35em; }  /* first line level with the top of the photo */
+  .about > div p:last-child { margin-bottom: 0; }
+}
