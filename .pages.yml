@@ -58,3 +58,7 @@ content:
       - name: instagram
         label: Instagram link
         type: string
+      - name: contact_form
+        label: Contact form link (Formspree)
+        description: Paste the form link from Formspree, like https://formspree.io/f/abcd1234. Leave blank to show only the email button.
+        type: string
