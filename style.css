@@ -159,7 +159,6 @@ main { max-width: 1240px; margin: 0 auto; padding: calc(92px + 1.8rem + 3.5rem) 
 
 /* Footer */
 .site-footer {
-  border-top: 1px solid var(--line);
   padding: 2.25rem 1.5rem 2.75rem;
   text-align: center;
   font-size: .72rem;
