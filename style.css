@@ -293,3 +293,6 @@ main { padding-top: calc(92px + 1.8rem + .5rem); }
   main { padding-top: calc(80px + 1.4rem + 1.6rem + 2rem); }
   .about, .contact { margin-top: 0; }
 }
+
+/* About heading above the photo */
+.about > h1 { margin: 0; text-align: center; }
