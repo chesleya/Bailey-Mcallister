@@ -274,3 +274,11 @@ main { max-width: 1240px; margin: 0 auto; padding: calc(92px + 1.8rem + 3.5rem) 
   .site-footer { padding: 1.5rem 1rem 2rem; }
   .site-footer .sep { height: .2rem; }
 }
+
+/* About page (Dec 2026): photo sits under the header, smaller and centered, text below */
+.about { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 2.25rem; }
+.about > img { width: 100%; max-width: 340px; justify-self: center; }
+@media (max-width: 600px) {
+  .about { gap: 1.75rem; margin-top: 0; }
+  .about > img { max-width: 240px; }
+}
