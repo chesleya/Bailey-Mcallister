@@ -303,8 +303,8 @@ main { padding-top: calc(92px + 1.8rem + .5rem); }
 /* Copyright line in a lighter sage (Dec 2026) */
 .site-footer small { color: #9aa58a; }
 
-/* Footer order (Dec 2026): email first, Bedford, NY on its own line beneath it. */
-.site-footer .loc { display: block; margin-top: .45rem; }
+/* Footer order (Dec 2026): email, copyright, then Bedford, NY in the same small, light style. */
+.site-footer .loc { display: block; margin-top: .2rem; font-size: .64rem; font-weight: 400; color: #9aa58a; }
 
 /* Body copy a touch lighter (Dec 2026); still passes contrast for reading (about 4.9 to 1). */
 main p, .contact p { color: #5f7151; }
