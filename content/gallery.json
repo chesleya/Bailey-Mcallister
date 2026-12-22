@@ -6,16 +6,6 @@
       "caption": ""
     },
     {
-      "image": "images/ross-classic-1352.jpg",
-      "project": "Ross Classic",
-      "caption": ""
-    },
-    {
-      "image": "images/ross-classic-1230.jpg",
-      "project": "Ross Classic",
-      "caption": ""
-    },
-    {
       "image": "images/mill-valley-cottage-0494.jpg",
       "project": "Mill Valley Cottage",
       "caption": ""
@@ -38,6 +28,16 @@
     {
       "image": "images/lake-district-1395.jpg",
       "project": "Lake District",
+      "caption": ""
+    },
+    {
+      "image": "images/ross-classic-1352.jpg",
+      "project": "Ross Classic",
+      "caption": ""
+    },
+    {
+      "image": "images/ross-classic-1230.jpg",
+      "project": "Ross Classic",
       "caption": ""
     },
     {
