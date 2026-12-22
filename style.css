@@ -315,3 +315,16 @@ main { padding-top: calc(92px + 1.8rem + .5rem); }
   .fullbleed .cz-stage { flex: 1; }
   .fullbleed .cz-slides { height: 100%; }
 }
+
+/* Full-screen preview, take 2 (Dec 2026): each photo fits whole in the space below the header,
+   with the site's cream filling any leftover bands, so nothing is cropped. */
+.fullbleed { --hdr: calc(92px + 1.8rem); }
+.fullbleed .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.fullbleed main { padding-top: var(--hdr); }
+.fullbleed .carousel { height: calc(100vh - var(--hdr)); height: calc(100svh - var(--hdr)); padding: .5rem 0 1rem; }
+.fullbleed .cz-slides img { object-fit: contain; }
+.fullbleed .cz-prev, .fullbleed .cz-next { top: 50%; }
+@media (max-width: 600px) { .fullbleed { --hdr: calc(80px + 1.4rem + 1.6rem); } }
+@media (max-width: 600px) {
+  .fullbleed .carousel { height: calc(100vh - var(--hdr)); height: calc(100svh - var(--hdr)); }
+}
