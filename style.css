@@ -339,4 +339,9 @@ main { flex: 1 0 auto; width: 100%; }
   .about > div p:last-child { margin-bottom: 0; }
   .site-footer { padding: 1.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom)); }
   .home-carousel main { padding-bottom: 1rem; }
+  /* Short pages: the photos and the contact block sit centred between the header and the footer,
+     so there is no empty band at the bottom of the screen. */
+  .home-carousel main, main:has(> .contact) { display: flex; flex-direction: column; justify-content: center; }
+  .home-carousel .carousel { width: 100%; }
+  main:has(> .contact) { padding-bottom: calc(80px + 1.4rem + 1.6rem); }
 }
