@@ -4,14 +4,17 @@
   try { d = await (await fetch("content/site.json?t=" + Date.now(), { cache: "no-store" })).json(); } catch (e) { return; }
   const sized = (src, w) => /squarespace-cdn\.com/.test(src) ? `${src.split("?")[0]}?format=${w}w` : src;
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // keep the last two words together, so a line never ends with one word on its own
+  const nowidow = s => String(s).trim().replace(/\s+(\S+)$/, "\u00a0$1");
   document.querySelectorAll("[data-field]").forEach(el => {
     const k = el.dataset.field, v = d[k];
     if (!v) return;
     if (k === "about_photo") { el.src = sized(v, 1000); el.hidden = false; }
-    else if (k === "about_text") el.innerHTML = String(v).split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
+    else if (k === "about_text") el.innerHTML = String(v).split(/\n\s*\n/).map(p => `<p>${esc(nowidow(p))}</p>`).join("");
     else if (k === "email") { el.href = "mailto:" + v; el.textContent = v; }
     else if (k === "instagram") el.href = v;
-    else el.textContent = v;
+    else if (k === "location") el.textContent = v;
+    else el.textContent = nowidow(v);
   });
 })();
 

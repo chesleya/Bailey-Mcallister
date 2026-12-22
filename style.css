@@ -345,3 +345,8 @@ main { flex: 1 0 auto; width: 100%; }
   .home-carousel .carousel { width: 100%; }
   main:has(> .contact) { padding-bottom: calc(80px + 1.4rem + 1.6rem); }
 }
+
+/* No lone last words (Dec 2026): short centred lines split evenly, and longer paragraphs avoid
+   leaving a single word on the last line. site.js also keeps the last two words together. */
+h1, .contact p { text-wrap: balance; }
+main p { text-wrap: pretty; }
