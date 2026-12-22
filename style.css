@@ -282,3 +282,14 @@ main { max-width: 1240px; margin: 0 auto; padding: calc(92px + 1.8rem + 3.5rem) 
   .about { gap: 1.75rem; margin-top: 0; }
   .about > img { max-width: 240px; }
 }
+
+/* Same header spacing on every page (Dec 2026): About, Contact and the grid start the same
+   distance under the header as the home carousel. Page titles centered alike. */
+main { padding-top: calc(92px + 1.8rem + .5rem); }
+.about, .contact { margin-top: 0; }
+.contact { margin-bottom: 3rem; }
+.about h1 { text-align: center; }
+@media (max-width: 600px) {
+  main { padding-top: calc(80px + 1.4rem + 1.6rem + 2rem); }
+  .about, .contact { margin-top: 0; }
+}
