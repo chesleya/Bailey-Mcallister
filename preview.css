@@ -84,7 +84,7 @@
   box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
 }
 .pv-switch span { margin-right: .35rem; opacity: .7; }
-.pv-switch a { color: inherit; text-decoration: none; padding: .5rem .6rem; border-radius: 999px; }
+.pv-switch a { white-space: nowrap; color: inherit; text-decoration: none; padding: .5rem .6rem; border-radius: 999px; }
 .pv-switch a[aria-current="page"] { background: var(--accent); color: var(--ink); }
 .pv-switch a:hover { background: color-mix(in srgb, var(--bg) 18%, transparent); }
 
