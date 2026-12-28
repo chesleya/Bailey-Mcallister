@@ -372,11 +372,12 @@ body:not(.preview) .site-footer { font-size: .92rem; letter-spacing: .12em; }
 body:not(.preview) :is(.site-footer small, .site-footer .loc) { font-size: .82rem; letter-spacing: .1em; }
 body:not(.preview) .button { font-size: 1rem; letter-spacing: .14em; }
 
-/* Phones: the four menu links sit with even gaps between them, whatever each word's width,
-   so Contact and Instagram no longer crowd each other. */
+/* Phones: the four menu links sit in fixed columns sized to each word (Instagram gets the widest),
+   so the gaps between them are even and the links never move as the fonts load or between pages. */
 @media (max-width: 600px) {
-  body:not(.preview) .nav { grid-template-columns: repeat(4, auto); justify-content: space-evenly; column-gap: .25rem; }
-  body:not(.preview) .nav .slot a { font-size: .92rem; letter-spacing: .07em; }
+  body:not(.preview) .nav { grid-template-columns: .85fr .95fr 1.1fr 1.3fr; justify-content: stretch; column-gap: 0; }
+  body:not(.preview) .nav .slot { text-align: center; white-space: nowrap; }
+  body:not(.preview) .nav .slot a { font-size: .9rem; letter-spacing: .06em; }
   body:not(.preview) :is(.about h1, .contact h1) { font-size: 2.1rem; }
 }
 @media (max-width: 380px) {
