@@ -350,3 +350,34 @@ main { flex: 1 0 auto; width: 100%; }
    leaving a single word on the last line. site.js also keeps the last two words together. */
 h1, .contact p { text-wrap: balance; }
 main p { text-wrap: pretty; }
+
+/* New fonts (Dec 28, 2026): small-caps sans for the menu, headings, labels and footer
+   (Alegreya Sans SC set in lowercase, so every letter is a small cap of the same size and weight),
+   and EB Garamond for reading text. Colors are unchanged. The design preview pages (body.preview)
+   keep their own fonts. */
+body:not(.preview) {
+  --head: "Alegreya Sans SC", "Gill Sans", "Helvetica Neue", Arial, sans-serif;
+  --text: "EB Garamond", Georgia, serif;
+  --serif: var(--text);
+  font-family: var(--text); font-size: 18.5px; font-weight: 500; line-height: 1.65;
+}
+body:not(.preview) :is(.nav .slot a, h1, .site-footer, .site-footer small, .site-footer .loc, .button,
+  .gallery figcaption strong, .lightbox .lb-cap strong, .cz-cap strong) {
+  font-family: var(--head); text-transform: lowercase; font-weight: 500;
+}
+body:not(.preview) .nav .slot a { font-size: 1.02rem; letter-spacing: .12em; }
+body:not(.preview) :is(.about h1, .contact h1) { font-size: 2.6rem; letter-spacing: .06em; line-height: 1.1; }
+body:not(.preview) .site-footer { font-size: .92rem; letter-spacing: .12em; }
+body:not(.preview) :is(.site-footer small, .site-footer .loc) { font-size: .82rem; letter-spacing: .1em; }
+body:not(.preview) .button { font-size: 1rem; letter-spacing: .14em; }
+
+/* Phones: the four menu links sit with even gaps between them, whatever each word's width,
+   so Contact and Instagram no longer crowd each other. */
+@media (max-width: 600px) {
+  body:not(.preview) .nav { grid-template-columns: repeat(4, auto); justify-content: space-evenly; column-gap: .25rem; }
+  body:not(.preview) .nav .slot a { font-size: .92rem; letter-spacing: .07em; }
+  body:not(.preview) :is(.about h1, .contact h1) { font-size: 2.1rem; }
+}
+@media (max-width: 380px) {
+  body:not(.preview) .nav .slot a { font-size: .86rem; letter-spacing: .04em; }
+}
