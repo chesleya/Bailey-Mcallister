@@ -395,3 +395,8 @@ html { scrollbar-gutter: stable; }
   body:not(.preview) .about:not(:has(> img[hidden])) > h1 { grid-row: 2; margin-top: 0; }
   body:not(.preview) .about:not(:has(> img[hidden])) > div { grid-row: 3; }
 }
+
+/* About page on phones and small tablets: the title sits halfway between the menu and the photo. */
+@media (max-width: 860px) {
+  body:not(.preview) .about > h1 { margin-top: .5rem; }
+}
