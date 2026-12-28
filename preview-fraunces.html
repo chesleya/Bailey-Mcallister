@@ -106,6 +106,15 @@ body.fr .fr-right { justify-content: flex-start; padding-left: calc(clamp(1.5rem
   body.fr .logo { order: -1; flex: 0 0 100%; justify-content: center; }
   body.fr .nav .slot { white-space: nowrap; }
 }
+/* Desktop: the slideshow fills as much of the window as it can */
+@media (min-width: 601px) {
+  body.fr.home-carousel main { padding-left: 1rem; padding-right: 1rem; padding-bottom: .75rem; }
+  body.fr.home-carousel { --top: calc(150px + 1.8rem); }
+  body.fr .carousel { max-width: none; height: calc(100vh - var(--top) - .5rem); height: calc(100svh - var(--top) - .5rem); }
+  body.fr .cz-slides img { padding: 10px; max-width: calc(100% - 22px); max-height: calc(100% - 22px); }
+  body.fr .cz-thumbs { margin-top: .6rem; }
+  body.fr .cz-thumbs img { height: 48px; }
+}
 .fr-pill { position: fixed; right: 12px; bottom: 12px; z-index: 50; font: 500 .7rem/1 "Montserrat", sans-serif;
   letter-spacing: .14em; text-transform: uppercase; background: #33436E; color: #fff; padding: .6em 1em; border-radius: 99px; }
 .fr-pill a { color: #fff; margin-left: .8em; text-decoration: underline; }
