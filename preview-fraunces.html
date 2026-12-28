@@ -72,7 +72,9 @@ body.fr .lightbox { background: rgba(246, 238, 226, .97); }
 body.fr .cz-prev, body.fr .cz-next { background: rgba(246, 238, 226, .55); color: var(--logo); }
 body.fr :is(.cz-prev, .cz-next):hover { background: rgba(246, 238, 226, .9); }
 /* About photo: a little smaller, with a double line 4px out */
-body.fr .about > img { outline: 3px double var(--logo); outline-offset: 4px; }
+body.fr .about > img { outline: 3px double var(--logo); outline-offset: 2px; }
+body.fr .about { margin-top: 3.5rem; margin-bottom: 4.5rem; }
+@media (max-width: 600px) { body.fr .about { margin-top: 1.75rem; margin-bottom: 3rem; } }
 @media (min-width: 861px) {
   body.fr .about:not(:has(> img[hidden])) > img { width: 85%; justify-self: center; align-self: center; }
 }
