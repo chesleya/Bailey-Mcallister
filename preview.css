@@ -18,6 +18,7 @@
 .wm-bg { fill: var(--bg); }
 .wm-ring, .wm-stem, .wm-stroke { stroke: var(--ink); }
 .wm-bstroke { stroke: var(--accent); }
+.wm-thick { stroke: var(--ink); stroke-linejoin: round; }  /* thickens a light typeface a touch */
 
 /* Carousel arrows pick up the new background */
 .preview .cz-prev, .preview .cz-next { background: color-mix(in srgb, var(--bg) 55%, transparent); color: var(--ink); }
@@ -57,6 +58,7 @@
 .pv-dark { background: var(--ink); border-color: var(--ink); }
 .pv-dark .wm-a { fill: var(--bg); }
 .pv-dark .wm-bg { fill: var(--ink); }
+.pv-dark .wm-thick { stroke: var(--bg); }
 .pv-dark figcaption { color: color-mix(in srgb, var(--bg) 70%, var(--ink)); }
 .pv-mono { background: var(--soft); border-color: var(--soft); }
 
