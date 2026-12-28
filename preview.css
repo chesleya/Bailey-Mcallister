@@ -4,9 +4,9 @@
 .preview { color: var(--ink); }
 .preview main p, .preview .contact p { color: var(--muted); }
 
-/* Header: a thin stripe of the accent color, logo drawn as SVG */
+/* Header: plain background, logo drawn as SVG */
 .preview .site-header {
-  background: linear-gradient(var(--accent), var(--accent)) top / 100% 5px no-repeat, var(--bg);
+  background: var(--bg);
 }
 .site-header .logo svg { display: block; height: 92px; width: auto; }
 .preview .nav .slot a { color: var(--ink); }
