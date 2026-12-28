@@ -1,8 +1,0 @@
-/* Private preview (Dec 2026): fresh green, matching logo, clean bolder sans, no serifs.
-   Loaded after style.css on the preview-green pages only; the live site doesn't use this file. */
-:root { --ink: #3a8436; --logo: #48993f; --muted: #2f722c; --sans: "Outfit", "Helvetica Neue", Arial, sans-serif; --serif: var(--sans); }
-.nav .slot a { color: var(--ink); }  /* small text: a touch deeper than the logo so it stays readable */
-main p, .contact p { font-weight: 400; color: #3a8036; }
-.about h1, .contact h1 { font-weight: 500; letter-spacing: -.01em; }
-.site-footer small, .site-footer .loc { color: #558a50; }
-.cz-prev, .cz-next, .lightbox button { font-family: "Helvetica Neue", Arial, sans-serif; }
