@@ -386,3 +386,12 @@ body:not(.preview) .button { font-size: .74rem; letter-spacing: .2em; }
 /* Every page keeps room for the scrollbar, so the header and menu sit in exactly the same place
    on short pages (Home, Contact) and long ones (About). */
 html { scrollbar-gutter: stable; }
+
+/* About page on larger screens: the title and text sit as one block, centred top to bottom
+   against the photo beside them. */
+@media (min-width: 861px) {
+  body:not(.preview) .about:not(:has(> img[hidden])) { grid-template-rows: 1fr auto auto 1fr; row-gap: 1.25rem; }
+  body:not(.preview) .about:not(:has(> img[hidden])) > img { grid-row: 1 / 5; }
+  body:not(.preview) .about:not(:has(> img[hidden])) > h1 { grid-row: 2; margin-top: 0; }
+  body:not(.preview) .about:not(:has(> img[hidden])) > div { grid-row: 3; }
+}
