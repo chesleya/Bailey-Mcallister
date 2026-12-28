@@ -58,10 +58,13 @@ body.fr.home-carousel { --top: calc(150px + 1.8rem + .5rem); }
 /* Contact wording larger */
 body.fr .contact p { font-size: 1.75rem; line-height: 1.3; }
 body.fr .fr-two span { display: block; }
-body.fr .fr-two .fr-l2 { font-size: .62em; margin-top: .35em; }
+body.fr .contact p.fr-two { font-size: 18.5px; line-height: 1.5; }
+body.fr .fr-two .fr-l1 { font-size: 1.65rem; line-height: 1.25; }  /* subheadline size */
+body.fr .fr-two .fr-l2 { font-size: 18.5px; margin-top: .4em; }  /* body copy size */
 body.fr .contact .button { font-size: .95rem; padding: .7em 1.3em; }
 @media (max-width: 600px) {
   body.fr .contact p { font-size: 1.4rem; }
+  body.fr .fr-two .fr-l1 { font-size: 1.4rem; }
   body.fr .contact .button { font-size: .9rem; }
 }
 body.fr { background: var(--bg); }
@@ -100,7 +103,13 @@ body.fr :is(.cz-prev, .cz-next):hover { background: rgba(246, 238, 226, .9); }
   <small>&copy; <span class="yr">2026</span> Bailey McAllister Interiors</small>
   <span class="loc" data-field="location">Bedford, NY</span>
   <script>document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());</script>
-  <script src="site.js?v=12" defer></script>
+  <script>/* Preview only: show the second photo first */
+(() => { const f = window.fetch; window.fetch = async (u, o) => { const r = await f(u, o);
+  if (String(u).startsWith("content/gallery.json")) { const d = await r.clone().json();
+    if (Array.isArray(d.photos) && d.photos.length > 1) { [d.photos[0], d.photos[1]] = [d.photos[1], d.photos[0]];
+      return new Response(JSON.stringify(d), { headers: { "Content-Type": "application/json" } }); } }
+  return r; }; })();</script>
+<script src="site.js?v=12" defer></script>
 </footer>
 <div class="fr-pill">Blue preview<a href="index.html">Live site</a></div>
 </body>
