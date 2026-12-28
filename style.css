@@ -359,6 +359,7 @@ body:not(.preview) {
   --head: "Alegreya Sans SC", "Gill Sans", "Helvetica Neue", Arial, sans-serif;
   --text: "EB Garamond", Georgia, serif;
   --serif: var(--text);
+  --logo: #5B7246;  /* menu links and page titles match the darker logo */
   font-family: var(--text); font-size: 18.5px; font-weight: 500; line-height: 1.65;
 }
 body:not(.preview) :is(.nav .slot a, h1, .site-footer, .site-footer small, .site-footer .loc, .button,
