@@ -9,7 +9,7 @@
 <link rel="icon" href="images/bmi-logo.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,100,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,100,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=51">
 <style>
 /* Fraunces preview: headings, menu, footer and buttons in Fraunces (soft, wonky), body stays EB Garamond. */
@@ -69,8 +69,8 @@ body.fr .contact .button { font-size: .95rem; padding: .7em 1.3em; }
 }
 body.fr { background: var(--bg); }
 body.fr .lightbox { background: rgba(246, 238, 226, .97); }
-body.fr .cz-prev, body.fr .cz-next { background: rgba(246, 238, 226, .55); color: var(--logo); }
-body.fr :is(.cz-prev, .cz-next):hover { background: rgba(246, 238, 226, .9); }
+body.fr .cz-prev, body.fr .cz-next { background: var(--mat); color: var(--logo); }
+body.fr :is(.cz-prev, .cz-next):hover { background: #E4D7C2; }
 /* About photo: a little smaller, with a double line 4px out */
 /* Picture-mat framing on every photo: a band of deeper linen, a faint hairline and a soft lift */
 body.fr { --mat: #ECE1CF; }
@@ -94,6 +94,18 @@ body.fr .about { margin-top: 3.5rem; margin-bottom: 4.5rem; }
 }
 @media (max-width: 860px) { body.fr .about > img { max-width: 290px; } }
 @media (max-width: 600px) { body.fr .about > img { max-width: 205px; } }
+/* Menu: equal space between every item, logo kept centred */
+body.fr .nav { grid-template-columns: 1fr auto 1fr; }
+body.fr .logo { padding: 0; }
+body.fr .fr-side { display: flex; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+body.fr .fr-left { justify-content: flex-end; padding-right: clamp(1.5rem, 5vw, 5rem); }
+body.fr .fr-right { justify-content: flex-start; padding-left: clamp(1.5rem, 5vw, 5rem); }
+@media (max-width: 600px) {
+  body.fr .nav { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: .55rem; padding: 0 .5rem; }
+  body.fr .fr-side { display: contents; }
+  body.fr .logo { order: -1; flex: 0 0 100%; justify-content: center; }
+  body.fr .nav .slot { white-space: nowrap; }
+}
 .fr-pill { position: fixed; right: 12px; bottom: 12px; z-index: 50; font: 500 .7rem/1 "Montserrat", sans-serif;
   letter-spacing: .14em; text-transform: uppercase; background: #33436E; color: #fff; padding: .6em 1em; border-radius: 99px; }
 .fr-pill a { color: #fff; margin-left: .8em; text-decoration: underline; }
@@ -103,11 +115,11 @@ body.fr .about { margin-top: 3.5rem; margin-bottom: 4.5rem; }
 <!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
 <header class="site-header">
   <nav class="nav">
-    <span class="slot"><a href="preview-fraunces.html" aria-current="page">Home</a></span>
-    <span class="slot"><a href="about-fraunces.html">About</a></span>
+    <span class="fr-side fr-left"><span class="slot"><a href="preview-fraunces.html" aria-current="page">Home</a></span>
+    <span class="slot"><a href="about-fraunces.html">About</a></span></span>
     <a class="logo fr-logo" href="preview-fraunces.html" aria-label="Bailey McAllister Interiors"><img src="images/bm-cartouche-blue.png?v=2" alt=""></a>
-    <span class="slot"><a href="contact-fraunces.html">Contact</a></span>
-    <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span>
+    <span class="fr-side fr-right"><span class="slot"><a href="contact-fraunces.html">Contact</a></span>
+    <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
   </nav>
 </header>
 <main>
