@@ -374,13 +374,13 @@ body:not(.preview) .button { font-size: .74rem; letter-spacing: .2em; }
 /* Phones: the four menu links sit in fixed columns sized to each word (Instagram gets the widest),
    so the gaps between them are even and the links never move as the fonts load or between pages. */
 @media (max-width: 600px) {
-  body:not(.preview) .nav { grid-template-columns: minmax(0, .85fr) minmax(0, .95fr) minmax(0, 1.1fr) minmax(0, 1.3fr); justify-content: stretch; column-gap: 0; }
+  body:not(.preview) .nav { grid-template-columns: minmax(0, .65fr) minmax(0, .74fr) minmax(0, .97fr) minmax(0, 1.14fr); justify-content: stretch; column-gap: 0; }
   body:not(.preview) .nav .slot { text-align: center; white-space: nowrap; }
-  body:not(.preview) .nav .slot a { font-size: .66rem; letter-spacing: .14em; }
+  body:not(.preview) .nav .slot a { font-size: .76rem; letter-spacing: .1em; }
   body:not(.preview) :is(.about h1, .contact h1) { font-size: 1.6rem; }
 }
 @media (max-width: 380px) {
-  body:not(.preview) .nav .slot a { font-size: .62rem; letter-spacing: .1em; }
+  body:not(.preview) .nav .slot a { font-size: .72rem; letter-spacing: .08em; }
 }
 
 /* Every page keeps room for the scrollbar, so the header and menu sit in exactly the same place
