@@ -13,7 +13,11 @@
 <link rel="stylesheet" href="style.css?v=51">
 <style>
 /* Fraunces preview: headings, menu, footer and buttons in Fraunces (soft, wonky), body stays EB Garamond. */
-body.fr { --head: "Fraunces", Georgia, serif; }
+body.fr { --head: "Fraunces", Georgia, serif;
+  /* Navy in place of the greens: deep navy for titles and button, mid navy for menu, softer navy for text and footer */
+  --ink: #1C2B4A; --logo: #233A63; --muted: #3A4E74; }
+body.fr :is(main p, .contact p) { color: #2E4068; }
+body.fr :is(.site-footer small, .site-footer .loc) { color: #8792AA; }
 body.fr :is(.nav .slot a, h1, .site-footer, .site-footer small, .site-footer .loc, .button,
   .gallery figcaption strong, .lightbox .lb-cap strong, .cz-cap strong) {
   font-family: var(--head); font-variation-settings: "SOFT" 100, "WONK" 1; font-optical-sizing: auto;
@@ -29,7 +33,7 @@ body.fr .button { font-size: 1.02rem; letter-spacing: .02em; }
 }
 @media (max-width: 380px) { body.fr .nav .slot a { font-size: .95rem; } }
 .fr-pill { position: fixed; right: 12px; bottom: 12px; z-index: 50; font: 500 .7rem/1 "Montserrat", sans-serif;
-  letter-spacing: .14em; text-transform: uppercase; background: #5B7246; color: #fff; padding: .6em 1em; border-radius: 99px; }
+  letter-spacing: .14em; text-transform: uppercase; background: #1C2B4A; color: #fff; padding: .6em 1em; border-radius: 99px; }
 .fr-pill a { color: #fff; margin-left: .8em; text-decoration: underline; }
 </style>
 </head>
@@ -57,6 +61,6 @@ body.fr .button { font-size: 1.02rem; letter-spacing: .02em; }
   <script>document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());</script>
   <script src="site.js?v=12" defer></script>
 </footer>
-<div class="fr-pill">Fraunces preview<a href="contact.html">Live site</a></div>
+<div class="fr-pill">Fraunces &amp; navy preview<a href="contact.html">Live site</a></div>
 </body>
 </html>
