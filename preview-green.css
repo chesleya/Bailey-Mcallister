@@ -1,6 +1,7 @@
 /* Private preview (Dec 2026): richer green, matching logo, bolder sans.
    Loaded after style.css on the preview-green pages only; the live site doesn't use this file. */
-:root { --ink: #335a2a; --logo: #3a6630; --muted: #477340; --sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; }
-main p, .contact p { font-weight: 500; color: #3a5c31; }
-.site-footer small, .site-footer .loc { color: #6b8362; }
+:root { --ink: #2c7029; --logo: #337c2f; --muted: #3d8638; --sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; --serif: var(--sans); }
+main p, .contact p { font-weight: 500; color: #2f6b2b; }
+.site-footer small, .site-footer .loc { color: #55854e; }
 .cz-prev, .cz-next, .lightbox button { font-family: "Helvetica Neue", Arial, sans-serif; }  /* the new font draws these arrows tiny */
+.about h1, .contact h1 { font-weight: 500; letter-spacing: -.01em; }
