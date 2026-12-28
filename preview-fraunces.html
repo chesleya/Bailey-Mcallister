@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bailey McAllister Interiors | Interior Designer in Bedford, NY</title>
+<meta name="description" content="Bailey McAllister Interiors is an interior design studio in Bedford, NY, creating homes that are well-edited, personal, comfortable and a bit lighthearted.">
+<link rel="icon" href="images/bmi-logo.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,100,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=51">
+<style>
+/* Fraunces preview: headings, menu, footer and buttons in Fraunces (soft, wonky), body stays EB Garamond. */
+body.fr { --head: "Fraunces", Georgia, serif; }
+body.fr :is(.nav .slot a, h1, .site-footer, .site-footer small, .site-footer .loc, .button,
+  .gallery figcaption strong, .lightbox .lb-cap strong, .cz-cap strong) {
+  font-family: var(--head); font-variation-settings: "SOFT" 100, "WONK" 1; font-optical-sizing: auto;
+  text-transform: none; font-weight: 400; }
+body.fr .nav .slot a { font-size: 1.12rem; letter-spacing: .01em; }
+body.fr :is(.about h1, .contact h1) { font-size: 2.6rem; letter-spacing: 0; line-height: 1.1; font-weight: 450; }
+body.fr .site-footer { font-size: .95rem; letter-spacing: .01em; }
+body.fr :is(.site-footer small, .site-footer .loc) { font-size: .85rem; letter-spacing: .01em; }
+body.fr .button { font-size: 1.02rem; letter-spacing: .02em; }
+@media (max-width: 600px) {
+  body.fr .nav .slot a { font-size: 1.02rem; letter-spacing: 0; }
+  body.fr :is(.about h1, .contact h1) { font-size: 2.1rem; }
+}
+@media (max-width: 380px) { body.fr .nav .slot a { font-size: .95rem; } }
+.fr-pill { position: fixed; right: 12px; bottom: 12px; z-index: 50; font: 500 .7rem/1 "Montserrat", sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; background: #5B7246; color: #fff; padding: .6em 1em; border-radius: 99px; }
+.fr-pill a { color: #fff; margin-left: .8em; text-decoration: underline; }
+</style>
+</head>
+<body class="home-carousel fr">
+<!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
+<header class="site-header">
+  <nav class="nav">
+    <span class="slot"><a href="preview-fraunces.html" aria-current="page">Home</a></span>
+    <span class="slot"><a href="about-fraunces.html">About</a></span>
+    <a class="logo" href="preview-fraunces.html"><img src="images/bmi-logo.png?v=4" alt="Bailey McAllister Interiors"></a>
+    <span class="slot"><a href="contact-fraunces.html">Contact</a></span>
+    <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span>
+  </nav>
+</header>
+<main>
+<section class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Project photos">
+  <div class="cz-stage">
+    <div class="cz-slides"></div>
+    <button class="cz-prev" aria-label="Previous photo">&#8249;</button>
+    <button class="cz-next" aria-label="Next photo">&#8250;</button>
+  </div>
+  <p class="cz-cap" aria-live="polite"></p>
+  <div class="cz-thumbs" role="tablist" aria-label="Choose a photo"></div>
+</section>
+</main>
+<footer class="site-footer">
+  <a href="mailto:info@baileyminteriors.com" data-field="email">info@baileyminteriors.com</a>
+  <small>&copy; <span class="yr">2026</span> Bailey McAllister Interiors</small>
+  <span class="loc" data-field="location">Bedford, NY</span>
+  <script>document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());</script>
+  <script src="site.js?v=12" defer></script>
+</footer>
+<div class="fr-pill">Fraunces preview<a href="index.html">Live site</a></div>
+</body>
+</html>
