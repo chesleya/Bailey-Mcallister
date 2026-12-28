@@ -42,17 +42,17 @@ body.fr main h1 { position: absolute !important; width: 1px; height: 1px; overfl
 }
 /* Bigger cartouche with the name either side of it */
 body.fr .fr-logo { display: flex; align-items: center; gap: clamp(.7rem, 1.4vw, 1.25rem); text-decoration: none; }
-body.fr .fr-logo img { height: 120px; }
+body.fr .fr-logo img { height: 150px; }
 body.fr .fr-n { font-family: var(--head); font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 400;
   font-size: clamp(1.35rem, 2.3vw, 2.1rem); letter-spacing: .01em; color: var(--ink); line-height: 1; white-space: nowrap; }
-body.fr main { padding-top: calc(120px + 1.8rem + .5rem); }
-body.fr.home-carousel { --top: calc(120px + 1.8rem + .5rem); }
+body.fr main { padding-top: calc(150px + 1.8rem + .5rem); }
+body.fr.home-carousel { --top: calc(150px + 1.8rem + .5rem); }
 @media (max-width: 600px) {
-  body.fr .fr-logo img { height: 96px; }
+  body.fr .fr-logo img { height: 116px; }
   body.fr .fr-n { font-size: clamp(1.2rem, 5.6vw, 1.6rem); }
-  body.fr main { padding-top: calc(96px + 1.4rem + 1.6rem + 1.5rem); }
-  body.fr.home-carousel { --top: calc(96px + 1.4rem + 1.6rem + 2rem); }
-  body.fr main:has(> .contact) { padding-bottom: calc(96px + 1.4rem + 1.6rem); }
+  body.fr main { padding-top: calc(116px + 1.4rem + 1.6rem + 1.5rem); }
+  body.fr.home-carousel { --top: calc(116px + 1.4rem + 1.6rem + 2rem); }
+  body.fr main:has(> .contact) { padding-bottom: calc(116px + 1.4rem + 1.6rem); }
 }
 /* Thin navy line just outside each photo, 2px clear of it */
 body.fr :is(.about > img, .cz-slides img) { outline: 1px solid #233A63; outline-offset: 6px; }
