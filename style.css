@@ -375,7 +375,7 @@ body:not(.preview) .button { font-size: 1rem; letter-spacing: .14em; }
 /* Phones: the four menu links sit in fixed columns sized to each word (Instagram gets the widest),
    so the gaps between them are even and the links never move as the fonts load or between pages. */
 @media (max-width: 600px) {
-  body:not(.preview) .nav { grid-template-columns: .85fr .95fr 1.1fr 1.3fr; justify-content: stretch; column-gap: 0; }
+  body:not(.preview) .nav { grid-template-columns: minmax(0, .85fr) minmax(0, .95fr) minmax(0, 1.1fr) minmax(0, 1.3fr); justify-content: stretch; column-gap: 0; }
   body:not(.preview) .nav .slot { text-align: center; white-space: nowrap; }
   body:not(.preview) .nav .slot a { font-size: .9rem; letter-spacing: .06em; }
   body:not(.preview) :is(.about h1, .contact h1) { font-size: 2.1rem; }
