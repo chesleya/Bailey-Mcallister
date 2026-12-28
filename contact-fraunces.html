@@ -72,7 +72,18 @@ body.fr .lightbox { background: rgba(246, 238, 226, .97); }
 body.fr .cz-prev, body.fr .cz-next { background: rgba(246, 238, 226, .55); color: var(--logo); }
 body.fr :is(.cz-prev, .cz-next):hover { background: rgba(246, 238, 226, .9); }
 /* About photo: a little smaller, with a double line 4px out */
-body.fr .about > img { outline: 3px double #959CB8; outline-offset: 2px; }
+/* Picture-mat framing on every photo: a band of deeper linen, a faint hairline and a soft lift */
+body.fr { --mat: #ECE1CF; }
+body.fr :is(.about > img, .cz-slides img[src], .cz-thumbs img) {
+  background: var(--mat); box-shadow: 0 0 0 1px rgba(51, 67, 110, .07), 0 2px 10px rgba(51, 50, 40, .07); }
+body.fr .about > img { padding: 12px; box-sizing: border-box; }
+body.fr .cz-slides img { width: auto; height: auto; max-width: calc(100% - 30px); max-height: calc(100% - 30px); margin: auto; padding: 12px; }
+body.fr .cz-thumbs img { padding: 3px; }
+@media (max-width: 600px) {
+  body.fr .about > img { padding: 8px; }
+  body.fr .cz-slides img { padding: 7px; max-width: calc(100% - 18px); max-height: calc(100% - 18px); }
+  body.fr .cz-thumbs img { padding: 2px; }
+}
 body.fr .about { margin-top: 3.5rem; margin-bottom: 4.5rem; }
 @media (max-width: 600px) { body.fr .about { margin-top: 1.75rem; margin-bottom: 3rem; } }
 @media (min-width: 861px) {
