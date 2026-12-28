@@ -55,10 +55,12 @@ body.fr.home-carousel { --top: calc(150px + 1.8rem + .5rem); }
   body.fr main:has(> .contact) { padding-bottom: calc(116px + 1.4rem + 1.6rem); }
 }
 /* Thin navy line just outside each photo, 2px clear of it */
-body.fr :is(.about > img, .cz-slides img) { outline: 1px solid #233A63; outline-offset: 6px; }
+body.fr :is(.about > img, .cz-slides img) { outline: 3px double #233A63; outline-offset: 4px; }
 body.fr .cz-slides img { width: auto; height: auto; max-width: calc(100% - 16px); max-height: calc(100% - 16px); margin: auto; }
 /* Contact wording larger */
 body.fr .contact p { font-size: 2.1rem; line-height: 1.3; }
+body.fr .fr-two span { display: block; }
+body.fr .fr-two .fr-l2 { font-size: .62em; margin-top: .35em; }
 body.fr .contact .button { font-size: .95rem; padding: .7em 1.3em; }
 @media (max-width: 600px) {
   body.fr .contact p { font-size: 1.65rem; }
@@ -83,7 +85,7 @@ body.fr .contact .button { font-size: .95rem; padding: .7em 1.3em; }
 <main>
 <section class="contact">
   <h1>Contact</h1>
-  <p data-field="contact_text">Have a project in mind? I'd love to hear about&nbsp;it!</p>
+  <p class="fr-two"><span class="fr-l1">Have a project in mind?</span> <span class="fr-l2">I'd love to hear about&nbsp;it!</span></p>
   <a class="button" href="mailto:info@baileyminteriors.com" data-field="email">info@baileyminteriors.com</a>
 </section>
 </main>
