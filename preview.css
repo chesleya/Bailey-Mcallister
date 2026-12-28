@@ -16,7 +16,8 @@
 .wm-a { fill: var(--ink); }
 .wm-b, .wm-c { fill: var(--accent); }
 .wm-bg { fill: var(--bg); }
-.wm-ring { stroke: var(--ink); }
+.wm-ring, .wm-stem, .wm-stroke { stroke: var(--ink); }
+.wm-bstroke { stroke: var(--accent); }
 
 /* Carousel arrows pick up the new background */
 .preview .cz-prev, .preview .cz-next { background: color-mix(in srgb, var(--bg) 55%, transparent); color: var(--ink); }
@@ -29,11 +30,8 @@
 .preview .button { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .preview .button:hover { background: var(--muted); border-color: var(--muted); }
 
-/* Direction A: the soft, wobbly italic for display text */
-.preview-a .pv-sheet h2, .preview-a .pv-display, .preview-a .pv-aa {
-  font-style: italic; font-weight: 600; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
-}
-.preview-c .pv-sheet h2, .preview-c .pv-aa { font-weight: 600; }
+/* Direction A: Garamond italic for display text */
+.preview-a .pv-sheet h2, .preview-a .pv-display, .preview-a .pv-aa { font-style: italic; font-weight: 500; }
 
 /* Brand sheet under the carousel */
 .pv-sheet { max-width: 1080px; margin: 5rem auto 1rem; text-align: center; }
@@ -58,6 +56,7 @@
 }
 .pv-dark { background: var(--ink); border-color: var(--ink); }
 .pv-dark .wm-a { fill: var(--bg); }
+.pv-dark .wm-bg { fill: var(--ink); }
 .pv-dark figcaption { color: color-mix(in srgb, var(--bg) 70%, var(--ink)); }
 .pv-mono { background: var(--soft); border-color: var(--soft); }
 
