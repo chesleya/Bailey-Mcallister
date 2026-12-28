@@ -383,3 +383,7 @@ body:not(.preview) .button { font-size: 1rem; letter-spacing: .14em; }
 @media (max-width: 380px) {
   body:not(.preview) .nav .slot a { font-size: .86rem; letter-spacing: .04em; }
 }
+
+/* Every page keeps room for the scrollbar, so the header and menu sit in exactly the same place
+   on short pages (Home, Contact) and long ones (About). */
+html { scrollbar-gutter: stable; }
