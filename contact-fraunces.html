@@ -15,7 +15,8 @@
 /* Fraunces preview: headings, menu, footer and buttons in Fraunces (soft, wonky), body stays EB Garamond. */
 body.fr { --head: "Fraunces", Georgia, serif;
   /* Navy in place of the greens: deep navy for titles and button, mid navy for menu, softer navy for text and footer */
-  --ink: #33436E; --logo: #3D5283; --muted: #56679A; }
+  --ink: #33436E; --logo: #3D5283; --muted: #56679A;
+  --bg: #F6EEE2;  /* warmer linen */ }
 body.fr :is(main p, .contact p) { color: #415282; }
 body.fr :is(.site-footer small, .site-footer .loc) { color: #959CB8; }
 body.fr :is(.nav .slot a, h1, .site-footer, .site-footer small, .site-footer .loc, .button,
@@ -63,6 +64,10 @@ body.fr .contact .button { font-size: .95rem; padding: .7em 1.3em; }
   body.fr .contact p { font-size: 1.4rem; }
   body.fr .contact .button { font-size: .9rem; }
 }
+body.fr { background: var(--bg); }
+body.fr .lightbox { background: rgba(246, 238, 226, .97); }
+body.fr .cz-prev, body.fr .cz-next { background: rgba(246, 238, 226, .55); }
+body.fr :is(.cz-prev, .cz-next):hover { background: rgba(246, 238, 226, .9); }
 .fr-pill { position: fixed; right: 12px; bottom: 12px; z-index: 50; font: 500 .7rem/1 "Montserrat", sans-serif;
   letter-spacing: .14em; text-transform: uppercase; background: #33436E; color: #fff; padding: .6em 1em; border-radius: 99px; }
 .fr-pill a { color: #fff; margin-left: .8em; text-decoration: underline; }
