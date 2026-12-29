@@ -119,18 +119,20 @@
     const left = Math.min(-B.l, x - M.l), right = Math.max(B.r, x + M.r), top = Math.min(-B.t, y - M.t), bottom = Math.max(B.b, y + M.b);
     return { B: B.size, M: M.size, x, y, w: right - left, h: bottom - top, cx: (left + right) / 2, cy: (top + bottom) / 2 };
   };
-  let icon;
+  let icon, drawn;
   const monogram = (family, weight) => {
     const oval = $(".monogram"); if (!oval) return;
     const W = oval.clientWidth, H = oval.clientHeight;
     let g = letters(H * 1.16, family, weight);
+    const key = [family, W, H, g.w, g.h].join(); if (key === drawn) return;  // nothing new to draw
+    drawn = key;
     const reach = Math.hypot(g.w / W, g.h / H) / .91;  // 1 = touching the inner line
     if (reach > .9) g = letters(H * 1.16 * .9 / reach, family, weight);
     const x = W / 2 - g.cx, y = H / 2 - g.cy;
     oval.innerHTML = `<svg width="${W}" height="${H}" fill="currentColor"><text x="${x}" y="${y}" font-size="${g.B}">B</text><text x="${x + g.x}" y="${y + g.y}" font-size="${g.M}">M</text></svg>`;
 
     const c = document.createElement("canvas"), p = c.getContext("2d"), i = letters(100, family, weight), k = 60 / Math.max(i.w, i.h);
-    c.width = c.height = 64; p.fillStyle = "#4A4C2F"; p.setTransform(k, 0, 0, k, 32 - k * i.cx, 32 - k * i.cy);
+    c.width = c.height = 64; p.fillStyle = getComputedStyle(root).getPropertyValue("--olive"); p.setTransform(k, 0, 0, k, 32 - k * i.cx, 32 - k * i.cy);
     p.font = `${weight} ${i.B}px ${family}`; p.fillText("B", 0, 0); p.font = `${weight} ${i.M}px ${family}`; p.fillText("M", i.x, i.y);
     if (!icon) { document.querySelectorAll('link[rel="icon"]').forEach(l => l.remove()); icon = document.createElement("link"); icon.rel = "icon"; document.head.append(icon); }
     icon.href = c.toDataURL();
@@ -140,7 +142,9 @@
   fit();
   new ResizeObserver(fit).observe(name);
   document.fonts.addEventListener("loadingdone", fit);
-  addEventListener("resize", fit);
+  addEventListener("logochange", fit);  // sent by the font switcher
+  let width = innerWidth;  // width only: phones also report a resize each time the address bar slides away
+  addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; fit(); } });
 
   addEventListener("DOMContentLoaded", () => {
     fit();

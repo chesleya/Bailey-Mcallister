@@ -17,7 +17,7 @@
     root.style.setProperty("--logo-w", weight);
     root.classList.toggle("accented", !!hex);
     if (hex) root.style.setProperty("--accent", hex); else root.style.removeProperty("--accent");
-    const refit = () => dispatchEvent(new Event("resize"));
+    const refit = () => dispatchEvent(new Event("logochange"));
     document.fonts.load(`${weight} 40px "${FONTS[font]}"`).then(refit, refit);
   };
   apply();
