@@ -14,26 +14,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@300;400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
-<link rel="stylesheet" href="olive.css?v=f186ba32-12291258">
-<link rel="stylesheet" href="ham.css?v=f186ba32-12291258"></head>
+<link rel="stylesheet" href="olive.css?v=7bd36f3e-12291302">
+<link rel="stylesheet" href="ham.css?v=7bd36f3e-12291302"></head>
 <body class="fr dk olive ham ham-home">
 <!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
 <header class="site-header">
   <nav class="nav">
-    <span class="fr-side fr-left"><span class="slot"><a href="ham-interiors.html?v=f186ba32-12291258">Home</a></span>
-    <span class="slot"><a href="ham-about.html?v=f186ba32-12291258" aria-current="page">About</a></span></span>
-    <a class="logo fr-logo fr-word" href="ham-home.html?v=f186ba32-12291258"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
-    <span class="fr-side fr-right"><span class="slot"><a href="ham-contact.html?v=f186ba32-12291258">Contact</a></span>
+    <span class="fr-side fr-left"><span class="slot"><a href="ham-interiors.html?v=7bd36f3e-12291302">Home</a></span>
+    <span class="slot"><a href="ham-about.html?v=7bd36f3e-12291302" aria-current="page">About</a></span></span>
+    <a class="logo fr-logo fr-word" href="ham-home.html?v=7bd36f3e-12291302"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
+    <span class="fr-side fr-right"><span class="slot"><a href="ham-contact.html?v=7bd36f3e-12291302">Contact</a></span>
     <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
   </nav>
 <button class="ham-btn" aria-label="Open menu" aria-expanded="false" aria-controls="ham-menu"><span></span><span></span></button>
-<div class="ham-menu" id="ham-menu" hidden><button class="ham-close" aria-label="Close menu">&times;</button><nav aria-label="Menu"><a href="ham-interiors.html?v=f186ba32-12291258">Interiors</a><a href="ham-about.html?v=f186ba32-12291258">About</a><a href="ham-contact.html?v=f186ba32-12291258">Contact</a><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener">Instagram</a></nav></div>
+<div class="ham-menu" id="ham-menu" hidden><nav aria-label="Menu"><a href="ham-interiors.html?v=7bd36f3e-12291302">Interiors</a><a href="ham-about.html?v=7bd36f3e-12291302">About</a><a href="ham-contact.html?v=7bd36f3e-12291302">Contact</a><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener">Instagram</a></nav></div>
 </header>
 <main>
-<figure class="ham-hero"><img src="images/mill-valley-cottage-0494.jpg" alt="Mill Valley Cottage kitchen and breakfast nook by Bailey McAllister Interiors"></figure>
+<figure class="ham-hero"><img src="images/ross-classic-1185.jpg" alt="Ross Classic living room by Bailey McAllister Interiors"></figure>
 </main>
 <footer class="site-footer fr-foot">
-  <a class="fr-foot-logo" href="ham-home.html?v=f186ba32-12291258"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"></a>
+  <a class="fr-foot-logo" href="ham-home.html?v=7bd36f3e-12291302"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"></a>
   <div class="fr-foot-links">
     <span class="fr-place">Bedford, NY</span>
     <span class="fr-place">Hyannis Port, MA</span>
@@ -51,6 +51,6 @@
     const px = Math.max(16, Math.min(150, 100 * avail / width)); w.style.fontSize = px + "px";
     document.body.style.setProperty("--wm", px + "px"); };
   fit(); if (document.fonts) document.fonts.ready.then(fit); addEventListener("resize", fit); })();</script>
-<script>(() => { const b = document.querySelector(".ham-btn"), m = document.getElementById("ham-menu"), c = document.querySelector(".ham-close"); const set = o => { m.hidden = !o; b.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; if (o) c.focus(); else b.focus(); }; b.addEventListener("click", () => set(true)); c.addEventListener("click", () => set(false)); addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) set(false); }); })();</script>
+<script>(() => { const b = document.querySelector(".ham-btn"), m = document.getElementById("ham-menu"); const set = o => { m.hidden = !o; b.setAttribute("aria-expanded", o); b.setAttribute("aria-label", o ? "Close menu" : "Open menu"); document.body.classList.toggle("menu-open", o); document.body.style.overflow = o ? "hidden" : ""; }; b.addEventListener("click", () => set(m.hidden)); addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) set(false); }); })();</script>
 </body>
 </html>
