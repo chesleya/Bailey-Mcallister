@@ -436,3 +436,10 @@ html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { f
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(60, 66, 36, .28) !important; text-shadow: 0 0 5px rgba(34, 38, 26, .75); } }  /* over the photo, so the arrow stays readable */
 /* phones: the logo a little higher, everything under it following (Chesley, Dec 29) */
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .site-header { padding-top: 2rem !important; } }
+/* footer text bigger; the copyright still a step under the towns (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham) .fr-foot-links .fr-place { font-size: .96rem !important; }
+html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .84rem !important; }
+@media (max-width: 600px) {
+  html body.fr.dk.olive:not(.ham) .fr-foot-links .fr-place { font-size: .88rem !important; }
+  html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .78rem !important; }
+}
