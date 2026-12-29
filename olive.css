@@ -265,3 +265,7 @@ body.fr.dk.olive .contact p .fr-l1 { font-size: 1.85rem !important; }
     box-sizing: border-box; padding-bottom: 2.5rem !important; }
   body.fr.dk.olive main > .contact { margin: 0 !important; }
 }
+/* email button in Jost caps, spaced like the menu */
+body.fr.dk.olive .contact .button { font-family: "Jost", system-ui, sans-serif !important; text-transform: uppercase; font-size: .82rem !important;
+  letter-spacing: .24em !important; -webkit-text-stroke: 0 !important; }
+@media (max-width: 600px) { body.fr.dk.olive .contact .button { font-size: .74rem !important; letter-spacing: .16em !important; } }
