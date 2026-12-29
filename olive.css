@@ -327,8 +327,9 @@ body.fr.dk.olive .cz-thumbs img { width: auto !important; aspect-ratio: 1 / 1; o
 body.fr.dk.olive:not(.ham) .fr-word { color: #F0E0BE !important; }  /* a richer cream for the name (Dec 29) */
 body.fr.dk.olive:not(.ham) .fr-foot-logo { margin-bottom: .6rem; }
 body.fr.dk.olive:not(.ham) .fr-foot-links small { opacity: 1; }
-/* copyright in a quiet green a few shades up from the footer, with every accent (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham):not(.x) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x) .fr-foot-links small * { color: #6F7450 !important; }
+/* footer in one colour, the logo's cream, with every accent; the copyright the same cream, softer (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links .fr-place { color: #F0E0BE !important; }
+html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { color: rgba(240, 224, 190, .6) !important; }
 /* more room under the thumbnails before the footer (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham).home-carousel main { padding-bottom: 2.75rem !important; }
 body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(34, 36, 24, .45) !important; }
