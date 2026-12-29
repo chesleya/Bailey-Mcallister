@@ -379,6 +379,7 @@ html:has(body.fr.dk.olive) { background: #22261A !important; }
   body.fr.dk.olive:not(.ham) main { padding-top: calc(var(--hh, 160px) + 1.75rem) !important; }
   body.fr.dk.olive:not(.ham) .nav { row-gap: 1.9rem !important; }
   body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { width: 2.6rem; }
+  body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .84rem !important; letter-spacing: .14em !important; }
 }
 /* no white flash when tapping on phones; a quiet accent ring only for keyboard focus (Chesley, Dec 29) */
 html:has(body.fr.dk.olive:not(.ham)), body.fr.dk.olive:not(.ham) * { -webkit-tap-highlight-color: transparent; }
