@@ -434,3 +434,5 @@ html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):hover { background: rgba
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .7rem !important; }
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .65rem !important; } }
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(60, 66, 36, .72) !important; } }  /* over the photo, so the arrow stays readable */
+/* phones: the logo a little higher, everything under it following (Chesley, Dec 29) */
+@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .site-header { padding-top: 2rem !important; } }
