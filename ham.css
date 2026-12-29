@@ -45,7 +45,7 @@ body.fr.dk.olive.ham.ham-home .site-header { padding-bottom: calc(44px + 2.5rem)
 .ham-btn span { height: 1.25px !important; background: var(--logo, #EADFCC) !important; }
 /* home: a soft shade over the top of the photo so the name and menu icon read */
 .ham-hero { position: relative; }
-.ham-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 46%; z-index: 1; pointer-events: none;
-  background: linear-gradient(rgba(18, 20, 12, .78), rgba(18, 20, 12, .45) 55%, rgba(18, 20, 12, 0)); }
+.ham-hero::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 50%; z-index: 2; pointer-events: none;
+  background: linear-gradient(rgba(18, 20, 12, .82), rgba(18, 20, 12, .55) 45%, rgba(18, 20, 12, 0)); }
 body.fr.dk.olive.ham.ham-home .site-header { background: transparent !important; }
 body.ham-home .ham-btn span { box-shadow: 0 0 6px rgba(0, 0, 0, .35); }
