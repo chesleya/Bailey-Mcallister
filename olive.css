@@ -488,3 +488,4 @@ html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .fr-foot-
   html body.fr.dk.olive:not(.ham) .site-footer.fr-foot { padding-top: 1.25rem !important; }
 }
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .fr-bm { --h: 70px !important; } }  /* phones: the oval a little smaller (Chesley, Dec 29) */
+@media (min-width: 601px) { html body.fr.dk.olive:not(.ham) .fr-bm { --h: 84px !important; } }  /* desktop: the oval smaller (Chesley, Dec 29) */
