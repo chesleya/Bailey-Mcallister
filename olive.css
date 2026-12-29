@@ -450,12 +450,12 @@ html body.fr.dk.olive:not(.ham):not(.x) .site-footer.fr-foot { background: trans
 @media (min-width: 1024px) { html body.fr.dk.olive:not(.ham) .cz-prev { transition: left .3s ease, background .2s; } html body.fr.dk.olive:not(.ham) .cz-next { transition: right .3s ease, background .2s; } }
 /* desktop: a bigger photo, closer under the logo; the logo a touch higher to give it room; arrows always beside the photo (Chesley, Dec 29) */
 @media (min-width: 1024px) {
-  html body.fr.dk.olive:not(.ham) .site-header { padding-top: 2.5rem !important; }
+  html body.fr.dk.olive:not(.ham) .site-header { padding-top: 3.1rem !important; }
   html body.fr.dk.olive:not(.ham).home-carousel .site-header { padding-bottom: 2.5rem !important; }
   html body.fr.dk.olive:not(.ham).home-carousel { --top: var(--hh, 8.2rem) !important; }  /* the same space under the logo as above it */
   html body.fr.dk.olive:not(.ham) .cz-slides img { max-width: calc(100% - 116px); }
   html body.fr.dk.olive:not(.ham) .cz-thumbs { margin-top: .4rem; }
-  html body.fr.dk.olive:not(.ham) main:has(> .about) { padding-top: 9.6rem !important; }
+  html body.fr.dk.olive:not(.ham) main:has(> .about) { padding-top: 10.2rem !important; }
 }
 /* phones, home: the footer follows right under the thumbnails instead of sitting at the bottom of the screen (Chesley, Dec 29) */
 @media (max-width: 600px) {
