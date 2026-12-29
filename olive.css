@@ -327,9 +327,9 @@ body.fr.dk.olive .cz-thumbs img { width: auto !important; aspect-ratio: 1 / 1; o
 body.fr.dk.olive:not(.ham) .fr-word { color: #F0E0BE !important; }  /* a richer cream for the name (Dec 29) */
 body.fr.dk.olive:not(.ham) .fr-foot-logo { margin-bottom: .6rem; }
 body.fr.dk.olive:not(.ham) .fr-foot-links small { opacity: 1; }
-/* footer in one colour, the logo's cream, with every accent; the copyright the same cream, softer (Chesley, Dec 29) */
+/* footer in one colour, the logo's cream, with every accent (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links .fr-place { color: #F0E0BE !important; }
-html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { color: rgba(240, 224, 190, .6) !important; }
+html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { color: #F0E0BE !important; }
 /* more room under the thumbnails before the footer (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham).home-carousel main { padding-bottom: 2.75rem !important; }
 body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(34, 36, 24, .45) !important; }
@@ -394,8 +394,22 @@ body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):active { background: rgba(34,
 /* bigger tap area on the menu links without moving them */
 body.fr.dk.olive:not(.ham) .nav .slot a { position: relative; }
 body.fr.dk.olive:not(.ham) .nav .slot a::before { content: ""; position: absolute; inset: -14px -10px -10px; }
-/* the current page's underline close under the word, the same distance in every font (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) .nav .slot a[aria-current="page"] { border-bottom-color: transparent !important; text-decoration: underline 1px currentColor !important; text-underline-offset: 4px !important; text-decoration-skip-ink: none; }
+/* the current page's underline: close under the word and only as wide as its letters; placed by the script in the page (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham) .nav .slot a[aria-current="page"] { border-bottom-color: transparent !important; }
+html body.fr.dk.olive:not(.ham) .nav .slot a[aria-current="page"]::after { content: ""; position: absolute; height: 1px; background: currentColor; left: var(--ul-l, 0); right: var(--ul-r, .14em); top: var(--ul-t, 100%); }
 /* the email button and the copyright in a sans: the one paired with the logo font in the switcher, Jost elsewhere (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { font-family: var(--sans, "Jost"), "Jost", system-ui, sans-serif !important; font-weight: 400 !important; -webkit-text-stroke: 0 !important; }
 html body.fr.dk.olive:not(.ham) { --sans: "Jost"; }
+/* menu hover: a shade of the colour it already is, never white: a lighter accent, or a quieter cream without one (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham) .nav .slot a { transition: color .2s; }
+html body.fr.dk.olive:not(.ham) .nav .slot a:hover { border-color: transparent !important; text-decoration: none !important; }
+@media (hover: hover) {
+  html body.fr.dk.olive:not(.ham):not(.acc-on) .nav .slot a:hover { color: #C6B998 !important; }
+  html body.fr.dk.olive.acc-on:not(.ham) .nav .slot a:hover { color: color-mix(in srgb, var(--acc) 74%, #fff) !important; }
+}
+/* everything that is not in the accent is the logo's cream (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham) main :is(p, h1, .fr-l1, .fr-l2) { color: #F0E0BE !important; }
+html body.fr.dk.olive:not(.ham):not(.acc-on) :is(.nav .slot a:not(:hover), .cz-prev, .cz-next, .contact .button) { color: #F0E0BE !important; }
+/* contact page: the lines and the button sit higher (Chesley, Dec 29) */
+@media (min-width: 1024px) { html body.fr.dk.olive:not(.ham) main > .contact { position: relative; top: calc(-1 * min(4.5rem, 9vh)); } }
+@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) main > .contact { position: relative; top: calc(-1 * min(3rem, 6vh)); } }
