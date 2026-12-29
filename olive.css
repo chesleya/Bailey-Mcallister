@@ -443,3 +443,7 @@ html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { f
   html body.fr.dk.olive:not(.ham) .fr-foot-links .fr-place { font-size: .88rem !important; }
   html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .78rem !important; }
 }
+/* TRIAL: no dark footer, the page's olive all the way down. Delete this block to bring the dark footer back (Chesley, Dec 29) */
+html:has(body.fr.dk.olive:not(.ham):not(.x)), html body.fr.dk.olive:not(.ham):not(.x) { background: #4A4C2F !important; }
+html body.fr.dk.olive:not(.ham):not(.x) .site-footer.fr-foot { background: transparent !important; }
+/* end of trial */
