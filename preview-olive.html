@@ -15,15 +15,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@300;400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&display=swap">
-<link rel="stylesheet" href="olive.css?v=60c5f03e-12291833"></head>
+<link rel="stylesheet" href="olive.css?v=2b7e7c53-12291835"></head>
 <body class="home-carousel fr dk olive">
 <!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
 <header class="site-header">
   <nav class="nav">
-    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=60c5f03e-12291833" aria-current="page">Home</a></span>
-    <span class="slot"><a href="about-olive.html?v=60c5f03e-12291833">About</a></span></span>
-    <a class="logo fr-logo fr-word" href="preview-olive.html?v=60c5f03e-12291833"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
-    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=60c5f03e-12291833">Contact</a></span>
+    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=2b7e7c53-12291835" aria-current="page">Home</a></span>
+    <span class="slot"><a href="about-olive.html?v=2b7e7c53-12291835">About</a></span></span>
+    <a class="logo fr-logo fr-word" href="preview-olive.html?v=2b7e7c53-12291835"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
+    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=2b7e7c53-12291835">Contact</a></span>
     <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
   </nav>
 </header>
@@ -39,7 +39,7 @@
 </section>
 </main>
 <footer class="site-footer fr-foot">
-  <a class="fr-foot-logo" href="preview-olive.html?v=60c5f03e-12291833"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
+  <a class="fr-foot-logo" href="preview-olive.html?v=2b7e7c53-12291835"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
   <div class="fr-foot-links">
     <span class="fr-place">Bedford, NY</span>
     <span class="fr-place">Hyannis Port, MA</span>
@@ -64,7 +64,12 @@
     x.font = `${wt} 200px ${fam}`; x.fillText("H", 20, 210); const ch = x.measureText("H").actualBoundingBoxAscent || 140;
     const d = x.getImageData(0, Math.round(210 - ch * .75), 320, 1).data; let a = -1, b = -1;
     for (let i = 0; i < 320; i++) { if (d[i * 4 + 3] > 127) { if (a < 0) a = i; b = i; } else if (a >= 0) break; }
-    return (SC[key] = a < 0 ? .1 : (b - a + 1) / ch); };
+    // the thin crossbar of the H, measured down its middle
+    const mid = x.measureText("H"), cx = Math.round(20 + (mid.actualBoundingBoxRight - mid.actualBoundingBoxLeft) / 2);
+    const cd = x.getImageData(cx, 0, 1, 240).data; let top = -1, bot = -1;
+    for (let y = Math.round(210 - ch * .85); y < 210 - ch * .15; y++) { if (cd[y * 4 + 3] > 127) { if (top < 0) top = y; bot = y; } else if (top >= 0) break; }
+    const bar = top < 0 ? .06 : (bot - top + 1) / ch, st = a < 0 ? .1 : (b - a + 1) / ch;
+    return (SC[key] = { st, bar }); };
   const capH = (fam, wt) => { cv.font = `${wt} 100px ${fam}`; return cv.measureText("H").actualBoundingBoxAscent || 70; };
   const spanW = sp => { const rs = [...sp].map(e => e.getBoundingClientRect()); return Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left)); };
   const fit = () => { const cs = getComputedStyle(n), avail = n.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -110,8 +115,8 @@
     trim(nm, 0);
     if (it) { it.style.setProperty("font-size", (k * ref * 100 / capH(fam, wt)) + "px", "important"); trim(it, G); }
     w.style.setProperty("height", (ref + (it ? G + k * ref : 0)) + "px", "important");
-    // thin fonts made a little heavier with a hairline outline in the same colour, so every stem is at least 13% of the cap height (Chesley, Dec 29)
-    const r = stem(fam, wt), add = Math.min(.04, Math.max(0, .13 - r));
+    // thin fonts made a little heavier with an outline in the same colour: stems at least 13% of the cap height, hairlines at least 5% (Chesley, Dec 29)
+    const r = stem(fam, wt), add = Math.min(.045, Math.max(0, .13 - r.st, .05 - r.bar));
     nm.style.setProperty("-webkit-text-stroke", (add * ref) + "px currentColor", "important");
     if (it) it.style.setProperty("-webkit-text-stroke", (add * k * ref) + "px currentColor", "important"); w.style.setProperty("justify-content", "center", "important");
     // the menu in the logo font too, at the same cap height Jost had, never wider than its row (Chesley, Dec 29)
@@ -123,6 +128,12 @@
       if (!desk) { const row = links.reduce((t, a) => t + a.getBoundingClientRect().width, 0), room = avail * .9;
         if (row > room) { lp *= room / row; links.forEach(a => a.style.setProperty("font-size", lp + "px", "important")); } }
       links.forEach(a => a.style.setProperty("-webkit-text-stroke", (add * lp * .7) + "px currentColor", "important")); }
+    // no sans anywhere (Chesley, Dec 29): footer lines, the contact lines and the email button in the logo font too, each at the cap height it had
+    document.querySelectorAll(".fr-foot-links .fr-place, .fr-foot-links small, .contact .button, .contact p .fr-l1, .contact p .fr-l2").forEach(el => {
+      const kids = [el, ...el.querySelectorAll("*")]; kids.forEach(e => { e.style.removeProperty("font-family"); e.style.removeProperty("font-size"); });
+      const c = getComputedStyle(el), was = capH(c.fontFamily, c.fontWeight), fz = parseFloat(c.fontSize) * was / capH(fam, wt);
+      kids.forEach(e => { e.style.setProperty("font-family", "var(--logo)", "important"); e.style.setProperty("font-weight", "var(--logo-w)", "important"); });
+      el.style.setProperty("font-size", fz + "px", "important"); el.style.setProperty("-webkit-text-stroke", (add * fz * .7) + "px currentColor", "important"); });
     // desktop: line the menu up with the middle of the name's capitals
     const sides = document.querySelectorAll(".nav .fr-side"), link = document.querySelector(".nav .fr-side a");
     sides.forEach(e => e.style.transform = "");

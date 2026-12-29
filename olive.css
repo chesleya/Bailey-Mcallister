@@ -326,6 +326,7 @@ body.fr.dk.olive:not(.ham) .fr-bm text { font-family: var(--logo) !important; fo
 body.fr.dk.olive .cz-thumbs img { width: auto !important; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
 body.fr.dk.olive:not(.ham) .fr-word { color: #F0E0BE !important; }  /* a richer cream for the name (Dec 29) */
 body.fr.dk.olive:not(.ham) .fr-foot-logo { margin-bottom: .6rem; }
+body.fr.dk.olive:not(.ham) .fr-bm { opacity: .6; }  /* the oval sits back with the rest of the footer (Chesley, Dec 29) */
 body.fr.dk.olive:not(.ham) .fr-foot-links small { opacity: .6; }
 body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(34, 36, 24, .45) !important; }
 body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):hover { background: rgba(34, 36, 24, .7) !important; }
