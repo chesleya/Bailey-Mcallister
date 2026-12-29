@@ -323,6 +323,7 @@ body.fr.dk.olive:not(.ham) .fr-bm b { font-size: calc(var(--h) * .34); left: 18%
 body.fr.dk.olive:not(.ham) .fr-bm i { font-size: calc(var(--h) * .30); left: 43%; top: 38%; }
 @media (max-width: 600px) { body.fr.dk.olive:not(.ham) .fr-bm { --h: 98px; } }
 body.fr.dk.olive:not(.ham) .fr-bm text { font-family: var(--logo) !important; font-weight: var(--logo-w) !important; font-style: normal !important; }
+body.fr.dk.olive .cz-thumbs img { width: auto !important; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
 body.fr.dk.olive:not(.ham) .fr-int { font-family: var(--logo) !important; font-size: .62em !important; letter-spacing: .22em !important; margin: .27em 0 0 !important; padding-left: .22em !important; }
 body.fr.dk.olive:not(.ham) main { padding-top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3.5rem) !important; }
 body.fr.dk.olive:not(.ham).home-carousel { --top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3rem) !important; }
