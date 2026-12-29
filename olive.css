@@ -350,7 +350,7 @@ html:has(body.fr.dk.olive) { background: #22261A !important; }
   body.fr.dk.olive:not(.ham) .nav .fr-side { display: flex; justify-content: space-evenly; gap: 1rem; padding: 0; }
   body.fr.dk.olive:not(.ham) .fr-word { order: 0; flex: none; font-size: 34px !important; }
   body.fr.dk.olive:not(.ham) .fr-int { font-size: .55em !important; margin-top: .3em !important; }
-  body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .74rem !important; }
+  body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .9rem !important; }
   body.fr.dk.olive:not(.ham) main { padding-top: 13rem !important; }
   body.fr.dk.olive:not(.ham).home-carousel { --top: 10.1rem !important; }
   body.fr.dk.olive:not(.ham).home-carousel main { max-width: none; padding-top: var(--top) !important; padding-bottom: .5rem; }
@@ -371,7 +371,7 @@ html:has(body.fr.dk.olive) { background: #22261A !important; }
 @media (min-width: 601px) and (max-width: 1023px) {
   body.fr.dk.olive:not(.ham) .site-header { padding-top: 3rem !important; padding-bottom: .75rem; }
   body.fr.dk.olive:not(.ham) .nav { max-width: 660px !important; row-gap: 1.9rem !important; }
-  body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .78rem !important; }
+  body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .94rem !important; }
   /* the photo sized to its own width, with the photo and thumbnails centred between header and footer like on phones */
   body.fr.dk.olive:not(.ham).home-carousel main { display: flex; flex-direction: column; justify-content: center; }
   body.fr.dk.olive:not(.ham) .carousel { height: auto !important; min-height: 0; width: 100%; }
@@ -383,7 +383,7 @@ html:has(body.fr.dk.olive) { background: #22261A !important; }
   body.fr.dk.olive:not(.ham) main { padding-top: calc(var(--hh, 160px) + 1.75rem) !important; }
   body.fr.dk.olive:not(.ham) .nav { row-gap: 1.9rem !important; }
   body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { width: 2.6rem; }
-  body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .84rem !important; letter-spacing: .14em !important; }
+  body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .93rem !important; letter-spacing: .12em !important; }
 }
 /* no white flash when tapping on phones; a quiet accent ring only for keyboard focus (Chesley, Dec 29) */
 html:has(body.fr.dk.olive:not(.ham)), body.fr.dk.olive:not(.ham) * { -webkit-tap-highlight-color: transparent; }
