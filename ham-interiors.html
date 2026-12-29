@@ -15,20 +15,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@300;400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&display=swap">
-<link rel="stylesheet" href="olive.css?v=adec1a30-12291846">
-<link rel="stylesheet" href="ham.css?v=adec1a30-12291846"></head>
+<link rel="stylesheet" href="olive.css?v=adec1a30-12291848">
+<link rel="stylesheet" href="ham.css?v=adec1a30-12291848"></head>
 <body class="home-carousel fr dk olive ham">
 <!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
 <header class="site-header">
   <nav class="nav">
-    <span class="fr-side fr-left"><span class="slot"><a href="ham-interiors.html?v=adec1a30-12291846" aria-current="page">Home</a></span>
-    <span class="slot"><a href="ham-about.html?v=adec1a30-12291846">About</a></span></span>
-    <a class="logo fr-logo fr-word" href="ham-home.html?v=adec1a30-12291846"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
-    <span class="fr-side fr-right"><span class="slot"><a href="ham-contact.html?v=adec1a30-12291846">Contact</a></span>
+    <span class="fr-side fr-left"><span class="slot"><a href="ham-interiors.html?v=adec1a30-12291848" aria-current="page">Home</a></span>
+    <span class="slot"><a href="ham-about.html?v=adec1a30-12291848">About</a></span></span>
+    <a class="logo fr-logo fr-word" href="ham-home.html?v=adec1a30-12291848"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
+    <span class="fr-side fr-right"><span class="slot"><a href="ham-contact.html?v=adec1a30-12291848">Contact</a></span>
     <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
   </nav>
 <button class="ham-btn" aria-label="Open menu" aria-expanded="false" aria-controls="ham-menu"><span></span><span></span></button>
-<div class="ham-menu" id="ham-menu" hidden><nav aria-label="Menu"><a href="ham-interiors.html?v=adec1a30-12291846" aria-current="page">Interiors</a><a href="ham-about.html?v=adec1a30-12291846">About</a><a href="ham-contact.html?v=adec1a30-12291846">Contact</a><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener">Instagram</a></nav></div>
+<div class="ham-menu" id="ham-menu" hidden><nav aria-label="Menu"><a href="ham-interiors.html?v=adec1a30-12291848" aria-current="page">Interiors</a><a href="ham-about.html?v=adec1a30-12291848">About</a><a href="ham-contact.html?v=adec1a30-12291848">Contact</a><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener">Instagram</a></nav></div>
 </header>
 <main>
 <section class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Project photos">
@@ -42,11 +42,11 @@
 </section>
 </main>
 <footer class="site-footer fr-foot">
-  <a class="fr-foot-logo" href="ham-home.html?v=adec1a30-12291846"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
+  <a class="fr-foot-logo" href="ham-home.html?v=adec1a30-12291848"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
   <div class="fr-foot-links">
     <span class="fr-place">Bedford, NY</span>
     <span class="fr-place">Hyannis Port, MA</span>
-    <nav class="ham-foot-nav" aria-label="Footer"><a href="ham-contact.html?v=adec1a30-12291846">Contact</a><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener">Instagram</a></nav>
+    <nav class="ham-foot-nav" aria-label="Footer"><a href="ham-contact.html?v=adec1a30-12291848">Contact</a><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener">Instagram</a></nav>
     <small>&copy;Bailey McAllister <span class="yr">2026</span></small>
   </div>
   <script>document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());</script>
@@ -73,7 +73,7 @@
     const cd = x.getImageData(cx, 0, 1, 240).data; let top = -1, bot = -1;
     for (let y = Math.round(210 - ch * .85); y < 210 - ch * .15; y++) { if (cd[y * 4 + 3] > 127) { if (top < 0) top = y; bot = y; } else if (top >= 0) break; }
     const bar = top < 0 ? .06 : (bot - top + 1) / ch, st = a < 0 ? .1 : (b - a + 1) / ch;
-    return (SC[key] = { st, bar }); };
+    const res = { st, bar }; if (document.fonts.check(`${wt} 20px ${fam}`)) SC[key] = res; return res; };
   // the gap a font leaves between two straight letters, and its word space, in em (for even spacing across fonts)
   const GC = {}, gaps = (fam, wt) => { const key = wt + fam; if (key in GC) return GC[key];
     const c = document.createElement("canvas"); c.width = 640; c.height = 240; const x = c.getContext("2d", { willReadFrequently: true });
@@ -81,7 +81,7 @@
     const d = x.getImageData(0, Math.round(210 - ch * .25), 640, 1).data, runs = []; let on = false;
     for (let i = 0; i < 640; i++) { const ink = d[i * 4 + 3] > 127; if (ink && !on) runs.push([i, i]); if (ink) runs[runs.length - 1][1] = i; on = ink; }
     const g = runs.length >= 3 ? (runs[2][0] - runs[1][1] - 1) / 200 : .1, hw = runs.length >= 2 ? (runs[1][1] - runs[0][0] + 1) / 200 : .6;
-    return (GC[key] = { g, hw, sp: x.measureText(" ").width / 200 }); };
+    const res = { g, hw, sp: x.measureText(" ").width / 200 }; if (document.fonts.check(`${wt} 20px ${fam}`)) GC[key] = res; return res; };
   const capH = (fam, wt) => { cv.font = `${wt} 100px ${fam}`; return cv.measureText("H").actualBoundingBoxAscent || 70; };
   const spanW = sp => { const rs = [...sp].map(e => e.getBoundingClientRect()); return Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left)); };
   const fit = () => { const cs = getComputedStyle(n), avail = n.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
