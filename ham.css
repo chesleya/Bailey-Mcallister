@@ -1,8 +1,8 @@
 /* Hamburger alternate of the olive preview (built by build_fraunces.py); loads after olive.css */
-body.ham .nav .slot { display: none !important; }
-body.ham .nav { padding: 0 clamp(3.75rem, 7vw, 5.5rem) !important; }
-body.ham main { padding-top: calc(3.25rem + var(--wm, 64px) + 2.75rem) !important; }
-body.ham.home-carousel { --top: calc(3.25rem + var(--wm, 64px) + 2.25rem) !important; }
+body.fr.dk.olive.ham .nav .slot { display: none !important; }
+body.fr.dk.olive.ham .nav { padding: 0 clamp(3.75rem, 7vw, 5.5rem) !important; }
+body.fr.dk.olive.ham main { padding-top: calc(3.25rem + var(--wm, 64px) + 2.75rem) !important; }
+body.fr.dk.olive.ham.home-carousel { --top: calc(3.25rem + var(--wm, 64px) + 2.25rem) !important; }
 .ham-btn { position: fixed; top: calc(3.25rem + var(--wm, 64px) / 2); right: clamp(1.1rem, 3vw, 2.25rem); transform: translateY(-50%);
   z-index: 30; width: 44px; height: 44px; border: 0; background: none; padding: 10px 8px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
 .ham-btn span { display: block; height: 1.5px; background: #F6F0E5; }
@@ -15,15 +15,15 @@ body.ham.home-carousel { --top: calc(3.25rem + var(--wm, 64px) + 2.25rem) !impor
 .ham-close { position: absolute; top: 1.25rem; right: clamp(1.1rem, 3vw, 2.25rem); width: 44px; height: 44px; border: 0; background: none;
   color: #F6F0E5; font: 300 2.4rem/1 "Jost", sans-serif; cursor: pointer; }
 /* Home: one photo filling the screen, the name over it */
-body.ham-home .site-header { background: linear-gradient(rgba(20,22,14,.55), rgba(20,22,14,0)) !important; padding-bottom: 3rem !important; }
-body.ham-home main { padding: 0 !important; }
+body.fr.dk.olive.ham.ham-home .site-header { background: linear-gradient(rgba(20,22,14,.55), rgba(20,22,14,0)) !important; padding-bottom: 3rem !important; }
+body.fr.dk.olive.ham.ham-home main { padding: 0 !important; }
 .ham-hero { height: 100svh; margin: 0; }
 .ham-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-body.ham-home .site-footer.fr-foot { margin-top: 0 !important; }
+body.fr.dk.olive.ham.ham-home .site-footer.fr-foot { margin-top: 0 !important; }
 @media (max-width: 600px) {
-  body.ham .nav { padding: 0 3.4rem !important; }
-  body.ham main { padding-top: calc(2.75rem + var(--wm, 30px) + 2.5rem) !important; }
-  body.ham.home-carousel { --top: calc(2.75rem + var(--wm, 30px) + 2rem) !important; }
+  body.fr.dk.olive.ham .nav { padding: 0 3.4rem !important; }
+  body.fr.dk.olive.ham main { padding-top: calc(2.75rem + var(--wm, 30px) + 2.5rem) !important; }
+  body.fr.dk.olive.ham.home-carousel { --top: calc(2.75rem + var(--wm, 30px) + 2rem) !important; }
   .ham-btn { top: calc(2.75rem + var(--wm, 30px) / 2); right: .6rem; }
   .ham-menu nav a { font-size: 1rem; }
 }
