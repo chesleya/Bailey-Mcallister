@@ -489,10 +489,9 @@ html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .fr-foot-
 }
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .fr-bm { --h: 70px !important; } }  /* phones: the oval a little smaller (Chesley, Dec 29) */
 @media (min-width: 601px) { html body.fr.dk.olive:not(.ham) .fr-bm { --h: 84px !important; } }  /* desktop: the oval smaller (Chesley, Dec 29) */
-/* TRIAL: footer content in a brighter green than the page, with every accent. Delete this block to go back to the accent color (Chesley, Dec 29) */
+/* footer content in a brighter green than the page, the same with every accent (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z):not(.w):not(.v) .site-footer { --fa: #B3C46F !important; }
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z):not(.w):not(.v) .site-footer :is(.fr-place, .fr-bm, .fr-bm *, .fr-foot-links small, .fr-foot-links small *) { color: var(--fa) !important; border-color: var(--fa) !important; }
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z):not(.w):not(.v) .site-footer .fr-bm text { fill: var(--fa) !important; }
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z):not(.w):not(.v) .site-footer .fr-bm::before { border-color: color-mix(in srgb, var(--fa) 55%, transparent) !important; }
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z):not(.w):not(.v):not(.u) .fr-foot-links :is(small, small *) { color: color-mix(in srgb, var(--fa) 76%, transparent) !important; }
-/* end of trial */
