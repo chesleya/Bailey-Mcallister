@@ -27,3 +27,16 @@ body.fr.dk.olive.ham.ham-home .site-footer.fr-foot { margin-top: 0 !important; }
   .ham-btn { top: calc(2.75rem + var(--wm, 30px) / 2); right: .6rem; }
   .ham-menu nav a { font-size: 1rem; }
 }
+/* Dec 29: name big across the page, menu icon centred under it */
+body.fr.dk.olive.ham .nav { padding: 0 clamp(1rem, 3vw, 2.25rem) !important; }
+.ham-btn { top: calc(3.25rem + var(--wm, 64px) * 1.05 + 1.1rem) !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
+body.fr.dk.olive.ham main { padding-top: calc(3.25rem + var(--wm, 64px) * 1.05 + 1.1rem + 44px + 2.5rem) !important; }
+body.fr.dk.olive.ham.home-carousel { --top: calc(3.25rem + var(--wm, 64px) * 1.05 + 1.1rem + 44px + 2rem) !important; }
+body.fr.dk.olive.ham.ham-home main { padding-top: 0 !important; }
+body.fr.dk.olive.ham.ham-home .site-header { padding-bottom: calc(44px + 2.5rem) !important; }
+@media (max-width: 600px) {
+  body.fr.dk.olive.ham .nav { padding: 0 .85rem !important; }
+  .ham-btn { top: calc(2.75rem + var(--wm, 30px) * 1.05 + .9rem) !important; }
+  body.fr.dk.olive.ham main { padding-top: calc(2.75rem + var(--wm, 30px) * 1.05 + .9rem + 44px + 2rem) !important; }
+  body.fr.dk.olive.ham.home-carousel { --top: calc(2.75rem + var(--wm, 30px) * 1.05 + .9rem + 44px + 1.75rem) !important; }
+}
