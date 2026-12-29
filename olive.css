@@ -289,3 +289,5 @@ body.fr.dk.olive .site-footer.fr-foot { gap: .85rem !important; }
 body.fr.dk.olive .fr-foot-logo img { height: 128px !important; }
 body.fr.dk.olive .fr-foot-links { gap: .65rem !important; }
 @media (max-width: 600px) { body.fr.dk.olive .fr-foot-logo img { height: 98px !important; } }
+/* all footer text one soft cream */
+body.fr.dk.olive .fr-foot-links :is(.fr-place, small), body.fr.dk.olive .fr-foot-links small * { color: #E0D9CB !important; }
