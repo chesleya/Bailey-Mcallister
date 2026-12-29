@@ -304,6 +304,10 @@ body.fr.dk.olive:not(.ham) { --bg: #3F4127; --mat: #51543A; }
 body.fr.dk.olive:not(.ham) > :is(header, main) { background-color: #3F4127; }
 body.fr.dk.olive:not(.ham) > main { box-shadow: 0 0 0 100vmax #3F4127; }
 body.fr.dk.olive:not(.ham) .fr-word { flex-direction: column !important; align-items: center !important; }
+/* softer dark green for the footer, the area past it and the email button (Dec 29) */
+html:has(body.fr.dk.olive:not(.ham)), body.fr.dk.olive:not(.ham) { background: #2D2F20 !important; }
+body.fr.dk.olive:not(.ham) .site-footer.fr-foot { background: #2D2F20 !important; }
+body.fr.dk.olive:not(.ham) .button { background: #2D2F20 !important; border-color: #2D2F20 !important; }
 body.fr.dk.olive:not(.ham) .fr-name { font-family: "Italiana", "Instrument Serif", serif !important; letter-spacing: .04em !important; }
 body.fr.dk.olive:not(.ham) .fr-int { font-family: "Italiana", "Instrument Serif", serif !important; font-size: .62em !important; letter-spacing: .22em !important; margin: .2em 0 0 !important; padding-left: .22em !important; }
 body.fr.dk.olive:not(.ham) main { padding-top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3.5rem) !important; }
