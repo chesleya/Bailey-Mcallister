@@ -315,18 +315,17 @@ body.fr.dk.olive:not(.ham) .fr-name { font-family: var(--logo) !important; lette
 body.fr.dk.olive:not(.ham) .about [data-field="about_text"] p { font-family: var(--logo) !important; font-weight: var(--logo-w) !important; font-size: 1.12em; line-height: 1.6; letter-spacing: .01em; }
 body.fr.dk.olive .fr-bm { display: none; }
 body.fr.dk.olive:not(.ham) .fr-foot-logo img { display: none !important; }
-body.fr.dk.olive:not(.ham) .fr-bm { --h: 112px; display: block; position: relative; height: var(--h); width: calc(var(--h) * .76); box-sizing: border-box;
+body.fr.dk.olive:not(.ham) .fr-bm { --h: 128px; display: block; position: relative; height: var(--h); width: calc(var(--h) * .76); box-sizing: border-box;
   border: 1px solid #E9E0CF; border-radius: 50%; color: #E9E0CF; }
 body.fr.dk.olive:not(.ham) .fr-bm::before { content: ""; position: absolute; inset: 4.5%; border: 1.6px solid #E9E0CF; border-radius: 50%; }
 body.fr.dk.olive:not(.ham) .fr-bm :is(b, i) { position: absolute; font-family: var(--logo) !important; font-weight: var(--logo-w); font-style: normal; line-height: 1; }
 body.fr.dk.olive:not(.ham) .fr-bm b { font-size: calc(var(--h) * .34); left: 18%; top: 25%; }
 body.fr.dk.olive:not(.ham) .fr-bm i { font-size: calc(var(--h) * .30); left: 43%; top: 38%; }
-@media (max-width: 600px) { body.fr.dk.olive:not(.ham) .fr-bm { --h: 86px; } }
+@media (max-width: 600px) { body.fr.dk.olive:not(.ham) .fr-bm { --h: 98px; } }
 body.fr.dk.olive:not(.ham) .fr-bm text { font-family: var(--logo) !important; font-weight: var(--logo-w) !important; font-style: normal !important; }
 body.fr.dk.olive .cz-thumbs img { width: auto !important; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
 body.fr.dk.olive:not(.ham) .fr-word { color: #F0E0BE !important; }  /* a richer cream for the name (Dec 29) */
 body.fr.dk.olive:not(.ham) .fr-foot-logo { margin-bottom: .6rem; }
-body.fr.dk.olive:not(.ham) .fr-bm { opacity: .6; }  /* the oval sits back with the rest of the footer (Chesley, Dec 29) */
 body.fr.dk.olive:not(.ham) .fr-foot-links small { opacity: .6; }
 body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(34, 36, 24, .45) !important; }
 body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):hover { background: rgba(34, 36, 24, .7) !important; }
