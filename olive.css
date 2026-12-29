@@ -261,7 +261,7 @@ body.fr.dk.olive .contact p .fr-l1 { font-size: 1.85rem !important; }
 @media (max-width: 600px) {
   body.fr.dk.olive .fr-foot-links .fr-place { font-size: .86rem !important; }
   body.fr.dk.olive .contact p .fr-l1 { font-size: 1.5rem !important; }
-  body.fr.dk.olive main:has(> .contact) { display: flex; flex-direction: column; justify-content: center; min-height: 100svh;
-    box-sizing: border-box; padding-bottom: 3rem !important; }
+  body.fr.dk.olive main:has(> .contact) { display: flex; flex-direction: column; justify-content: center; min-height: 72svh;
+    box-sizing: border-box; padding-bottom: 2.5rem !important; }
   body.fr.dk.olive main > .contact { margin: 0 !important; }
 }
