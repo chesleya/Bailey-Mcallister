@@ -427,3 +427,6 @@ html body.fr.dk.olive:not(.ham) .fr-bm::before { border-color: rgba(240, 224, 19
 /* menu letters a touch further apart (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham) .nav .slot a { letter-spacing: .29em !important; }
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .nav .slot a { letter-spacing: .18em !important; } }
+/* carousel arrows on a clear green, not near-black (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(60, 66, 36, .92) !important; }
+html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):hover { background: #5A6139 !important; }
