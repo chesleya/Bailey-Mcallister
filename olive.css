@@ -293,3 +293,5 @@ body.fr.dk.olive .fr-foot-links { gap: .65rem !important; }
 body.fr.dk.olive .fr-foot-links :is(.fr-place, small), body.fr.dk.olive .fr-foot-links small * { color: #E0D9CB !important; }
 /* footer band always edge to edge */
 body.fr.dk.olive .site-footer.fr-foot { max-width: none !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; align-self: stretch; }
+/* footer text falls back: cream at about 55% against the dark green */
+body.fr.dk.olive .fr-foot-links :is(.fr-place, small), body.fr.dk.olive .fr-foot-links small * { color: rgba(224, 217, 203, .55) !important; }
