@@ -469,3 +469,6 @@ html body.fr.dk.olive:not(.ham):not(.x) .site-footer.fr-foot { background: trans
   html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { width: 1.75rem !important; height: 2.4rem !important; font-size: 1.3rem !important; }
   html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next)::after { content: ""; position: absolute; inset: -12px; }
 }
+/* contact: the footer follows the email button instead of sitting at the bottom of the screen (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham) main:has(> .contact) { flex: 0 0 auto !important; min-height: 0 !important; padding-bottom: 2.5rem !important; }
+@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) main:has(> .contact) { padding-bottom: 4rem !important; } }
