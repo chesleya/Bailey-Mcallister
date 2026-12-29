@@ -414,8 +414,8 @@ html body.fr.dk.olive:not(.ham):not(.acc-on) :is(.nav .slot a:not(:hover), .cz-p
 html body.fr.dk.olive:not(.ham) main:has(> .contact) { justify-content: flex-start !important; padding-top: calc(var(--hh, 136px) + 4rem) !important; }
 html body.fr.dk.olive:not(.ham) main > .contact { margin-top: 0 !important; }
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) main:has(> .contact) { padding-top: calc(var(--hh, 157px) + 2.75rem) !important; } }
-/* the sans is not spaced out (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { letter-spacing: .02em !important; }
+/* the sans spaced out just a little (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { letter-spacing: .07em !important; }
 /* that sans is Federo, with every logo font: thick-thin and a little odd, like the logo fonts (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .contact .button, html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small * { font-family: "Federo", "Jost", sans-serif !important; }
 html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button { font-size: .95rem !important; }
