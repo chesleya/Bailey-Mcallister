@@ -309,8 +309,20 @@ body.fr.dk.olive:not(.ham) .fr-word { flex-direction: column !important; align-i
 html:has(body.fr.dk.olive:not(.ham)), body.fr.dk.olive:not(.ham) { background: #2D2F20 !important; }
 body.fr.dk.olive:not(.ham) .site-footer.fr-foot { background: #2D2F20 !important; }
 body.fr.dk.olive:not(.ham) .button { background: #2D2F20 !important; border-color: #2D2F20 !important; }
-body.fr.dk.olive:not(.ham) .fr-name { font-family: "Italiana", "Instrument Serif", serif !important; letter-spacing: .04em !important; }
-body.fr.dk.olive:not(.ham) .fr-int { font-family: "Italiana", "Instrument Serif", serif !important; font-size: .62em !important; letter-spacing: .22em !important; margin: .27em 0 0 !important; padding-left: .22em !important; }
+/* one logo font (Dec 29): the name, Interiors, the About text and the footer BM all follow --logo */
+body.fr.dk.olive { --logo: "Italiana", "Instrument Serif", serif; --logo-w: 400; }
+body.fr.dk.olive:not(.ham) .fr-name { font-family: var(--logo) !important; letter-spacing: .04em !important; }
+body.fr.dk.olive:not(.ham) .about [data-field="about_text"] p { font-family: var(--logo) !important; font-weight: var(--logo-w) !important; font-size: 1.12em; line-height: 1.6; letter-spacing: .01em; }
+body.fr.dk.olive .fr-bm { display: none; }
+body.fr.dk.olive:not(.ham) .fr-foot-logo img { display: none !important; }
+body.fr.dk.olive:not(.ham) .fr-bm { --h: 128px; display: block; position: relative; height: var(--h); width: calc(var(--h) * .76); box-sizing: border-box;
+  border: 1px solid #E9E0CF; border-radius: 50%; color: #E9E0CF; }
+body.fr.dk.olive:not(.ham) .fr-bm::before { content: ""; position: absolute; inset: 4.5%; border: 1.6px solid #E9E0CF; border-radius: 50%; }
+body.fr.dk.olive:not(.ham) .fr-bm :is(b, i) { position: absolute; font-family: var(--logo) !important; font-weight: var(--logo-w); font-style: normal; line-height: 1; }
+body.fr.dk.olive:not(.ham) .fr-bm b { font-size: calc(var(--h) * .33); left: 19%; top: 27%; }
+body.fr.dk.olive:not(.ham) .fr-bm i { font-size: calc(var(--h) * .26); left: 45%; top: 40%; }
+@media (max-width: 600px) { body.fr.dk.olive:not(.ham) .fr-bm { --h: 98px; } }
+body.fr.dk.olive:not(.ham) .fr-int { font-family: var(--logo) !important; font-size: .62em !important; letter-spacing: .22em !important; margin: .27em 0 0 !important; padding-left: .22em !important; }
 body.fr.dk.olive:not(.ham) main { padding-top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3.5rem) !important; }
 body.fr.dk.olive:not(.ham).home-carousel { --top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3rem) !important; }
 @media (max-width: 600px) {
