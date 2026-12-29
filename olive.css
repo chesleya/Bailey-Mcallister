@@ -284,3 +284,8 @@ body.fr.dk.olive .nav { max-width: 1260px !important; padding: 0 clamp(1rem, 3vw
   body.fr.dk.olive .fr-foot-links .fr-place { font-size: .74rem !important; letter-spacing: .18em !important; }
   body.fr.dk.olive .nav { padding: 0 .85rem !important; }
 }
+/* footer: BM logo a little bigger and closer to the towns; towns a hair further apart */
+body.fr.dk.olive .site-footer.fr-foot { gap: .85rem !important; }
+body.fr.dk.olive .fr-foot-logo img { height: 128px !important; }
+body.fr.dk.olive .fr-foot-links { gap: .65rem !important; }
+@media (max-width: 600px) { body.fr.dk.olive .fr-foot-logo img { height: 98px !important; } }
