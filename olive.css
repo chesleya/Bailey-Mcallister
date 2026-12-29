@@ -368,6 +368,11 @@ html:has(body.fr.dk.olive) { background: #22261A !important; }
   body.fr.dk.olive:not(.ham) .site-header { padding-top: 3rem !important; padding-bottom: .75rem; }
   body.fr.dk.olive:not(.ham) .nav { max-width: 660px !important; row-gap: 1.9rem !important; }
   body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .78rem !important; }
+  /* the photo sized to its own width, with the photo and thumbnails centred between header and footer like on phones */
+  body.fr.dk.olive:not(.ham).home-carousel main { display: flex; flex-direction: column; justify-content: center; }
+  body.fr.dk.olive:not(.ham) .carousel { height: auto !important; min-height: 0; width: 100%; }
+  body.fr.dk.olive:not(.ham) .cz-stage { flex: none; }
+  body.fr.dk.olive:not(.ham) .cz-slides { height: min(64vw, calc(100svh - var(--top) - 9rem)); }
 }
 @media (max-width: 600px) {
   body.fr.dk.olive:not(.ham).home-carousel { --top: calc(var(--hh, 160px) + 1.25rem) !important; }
