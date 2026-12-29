@@ -172,9 +172,9 @@ body.fr.dk.olive .fr-pill { background: #1C1F12; }
 </style>
 <style>
 /* Olive (Dec 29): the name in type at the top, the BM oval in the footer */
-body.fr.dk.olive .fr-word { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--logo); line-height: 1; padding: 0 .5rem; }
+body.fr.dk.olive .fr-word { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--logo); line-height: 1; padding: 0 2.25rem; }
 body.fr.dk.olive .fr-name { font-family: var(--head); font-size: 2.75rem; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
-body.fr.dk.olive .fr-int { font-family: var(--head); font-size: 1.05rem; letter-spacing: .42em; text-transform: uppercase; margin-top: .45rem; padding-left: .42em; }
+body.fr.dk.olive .fr-int { font-family: var(--head); font-size: 1.05rem; letter-spacing: .42em; text-transform: uppercase; margin-top: .12rem; padding-left: .42em; }
 body.fr.dk.olive main { padding-top: calc(76px + 1.8rem + .5rem); }
 body.fr.dk.olive.home-carousel { --top: calc(76px + 1.8rem + .5rem); }
 /* Footer: three spaced-out lines on the left, the BM oval on the right */
@@ -192,9 +192,11 @@ body.fr.dk.olive .fr-foot-logo img { height: 112px; width: auto; display: block;
 @media (min-width: 861px) { body.fr.dk.olive.home-carousel { --top: calc(76px + 1.8rem); } }
 @media (max-width: 600px) {
   body.fr.dk.olive .fr-name { font-size: 2.05rem; letter-spacing: .04em; }
-  body.fr.dk.olive .fr-int { font-size: .85rem; margin-top: .35rem; }
-  body.fr.dk.olive main { padding-top: calc(58px + 1.4rem + 1.6rem + 1.5rem); }
-  body.fr.dk.olive.home-carousel { --top: calc(58px + 1.4rem + 1.6rem + 2rem); }
+  body.fr.dk.olive .fr-int { font-size: .85rem; margin-top: .08rem; }
+  body.fr.dk.olive .fr-word { padding: 0 0 .7rem; }
+  body.fr.dk.olive .nav { row-gap: .9rem; }
+  body.fr.dk.olive main { padding-top: calc(58px + 1.4rem + 1.6rem + 2.6rem); }
+  body.fr.dk.olive.home-carousel { --top: calc(58px + 1.4rem + 1.6rem + 3.1rem); }
   body.fr.dk.olive main:has(> .contact) { padding-bottom: calc(58px + 1.4rem + 1.6rem); }
   body.fr.dk.olive .site-footer.fr-foot { padding: 2.5rem 1.5rem calc(3.25rem + env(safe-area-inset-bottom)); gap: 1rem; }
   body.fr.dk.olive .fr-foot-links { gap: 1rem; }
