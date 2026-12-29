@@ -177,8 +177,18 @@ body.fr.dk.olive .fr-name { font-family: var(--head); font-size: 2.75rem; letter
 body.fr.dk.olive .fr-int { font-family: var(--head); font-size: 1.05rem; letter-spacing: .42em; text-transform: uppercase; margin-top: .45rem; padding-left: .42em; }
 body.fr.dk.olive main { padding-top: calc(76px + 1.8rem + .5rem); }
 body.fr.dk.olive.home-carousel { --top: calc(76px + 1.8rem + .5rem); }
-body.fr.dk.olive .fr-foot-logo { display: block; width: max-content; margin: 0 auto 1.1rem; }
-body.fr.dk.olive .fr-foot-logo img { height: 84px; width: auto; display: block; }
+/* Footer: three spaced-out lines on the left, the BM oval on the right */
+body.fr.dk.olive .site-footer.fr-foot { display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  max-width: 1180px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 3.25rem clamp(1.5rem, 5vw, 4rem) 3.5rem; text-align: left; }
+body.fr.dk.olive .fr-foot-links { display: flex; flex-direction: column; gap: 1.15rem; }
+body.fr.dk.olive .fr-foot-links :is(a, small) { font-family: var(--head); text-transform: uppercase; letter-spacing: .3em;
+  font-size: 1.15rem; line-height: 1; margin: 0; text-decoration: none; -webkit-text-stroke: .3px currentColor; }
+body.fr.dk.olive .fr-foot-links a { color: #F6F0E5; }
+body.fr.dk.olive .fr-foot-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+body.fr.dk.olive .fr-foot-links small { color: #C9C0B0; display: block; }
+body.fr.dk.olive .fr-foot-logo { display: block; flex: none; order: -1; }
+body.fr.dk.olive .fr-foot-links { align-items: flex-end; text-align: right; }
+body.fr.dk.olive .fr-foot-logo img { height: 112px; width: auto; display: block; }
 @media (min-width: 861px) { body.fr.dk.olive.home-carousel { --top: calc(76px + 1.8rem); } }
 @media (max-width: 600px) {
   body.fr.dk.olive .fr-name { font-size: 2.05rem; letter-spacing: .04em; }
@@ -186,7 +196,10 @@ body.fr.dk.olive .fr-foot-logo img { height: 84px; width: auto; display: block; 
   body.fr.dk.olive main { padding-top: calc(58px + 1.4rem + 1.6rem + 1.5rem); }
   body.fr.dk.olive.home-carousel { --top: calc(58px + 1.4rem + 1.6rem + 2rem); }
   body.fr.dk.olive main:has(> .contact) { padding-bottom: calc(58px + 1.4rem + 1.6rem); }
-  body.fr.dk.olive .fr-foot-logo img { height: 70px; }
+  body.fr.dk.olive .site-footer.fr-foot { padding: 2.5rem 1.5rem calc(3.25rem + env(safe-area-inset-bottom)); gap: 1rem; }
+  body.fr.dk.olive .fr-foot-links { gap: 1rem; }
+  body.fr.dk.olive .fr-foot-links :is(a, small) { font-size: .98rem; letter-spacing: .24em; }
+  body.fr.dk.olive .fr-foot-logo img { height: 84px; }
 }
 @media (max-width: 380px) { body.fr.dk.olive .fr-name { font-size: 1.75rem; } }
 </style>
@@ -215,11 +228,13 @@ body.fr.dk.olive .fr-foot-logo img { height: 84px; width: auto; display: block; 
   </div>
 </section>
 </main>
-<footer class="site-footer">
+<footer class="site-footer fr-foot">
+  <nav class="fr-foot-links" aria-label="Footer">
+    <a href="contact-olive.html">Contact</a>
+    <a href="https://www.instagram.com/baileymcallisterinteriors/">Instagram</a>
+    <small>&copy;Bailey McAllister <span class="yr">2026</span></small>
+  </nav>
   <a class="fr-foot-logo" href="preview-olive.html"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"></a>
-  <a href="mailto:info@baileyminteriors.com" data-field="email">info@baileyminteriors.com</a>
-  <small>&copy; <span class="yr">2026</span> Bailey McAllister Interiors</small>
-  <span class="loc" data-field="location">Bedford, NY</span>
   <script>document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());</script>
   <script src="site.js?v=13" defer></script>
 </footer>
