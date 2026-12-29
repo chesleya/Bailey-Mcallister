@@ -424,3 +424,6 @@ html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small { font-size
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small * { color: rgba(240, 224, 190, .62) !important; }
 /* oval: the inner line lighter than the outer (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham) .fr-bm::before { border-color: rgba(240, 224, 190, .45); }
+/* menu letters a touch further apart (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham) .nav .slot a { letter-spacing: .29em !important; }
+@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .nav .slot a { letter-spacing: .18em !important; } }
