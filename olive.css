@@ -457,3 +457,8 @@ html body.fr.dk.olive:not(.ham):not(.x) .site-footer.fr-foot { background: trans
   html body.fr.dk.olive:not(.ham) .cz-thumbs { margin-top: .4rem; }
   html body.fr.dk.olive:not(.ham) main:has(> .about) { padding-top: 9.6rem !important; }
 }
+/* phones, home: the footer follows right under the thumbnails instead of sitting at the bottom of the screen (Chesley, Dec 29) */
+@media (max-width: 600px) {
+  html body.fr.dk.olive:not(.ham).home-carousel main { flex: 0 0 auto; justify-content: flex-start; padding-bottom: .75rem !important; }
+  html body.fr.dk.olive:not(.ham).home-carousel .site-footer.fr-foot { padding-top: 1.1rem !important; }
+}
