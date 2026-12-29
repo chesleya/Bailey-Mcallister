@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bailey McAllister Interiors | Interior Designer in Bedford, NY</title>
+<meta name="description" content="Bailey McAllister Interiors is an interior design studio in Bedford, NY, creating homes that are well-edited, personal, comfortable and a bit lighthearted.">
+<link rel="icon" href="images/bm-dk-favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/bm-dk-favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="images/bm-dk-favicon-16.png?v=2">
+<link rel="apple-touch-icon" href="images/bm-dk-apple-touch-180.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@300;400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&display=swap">
+<link rel="stylesheet" href="olive.css?v=87fbbb14-12291602"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@300&display=swap">
+<style>body.fr.dk.olive:not(.ham) .fr-name { font-family: "Zodiak", serif !important; font-style: normal !important; font-weight: 300 !important; font-variation-settings: normal !important; letter-spacing: .02em !important; } body.fr.dk.olive:not(.ham) .fr-int { font-family: "Zodiak", serif !important; font-style: normal !important; font-weight: 300 !important; font-variation-settings: normal !important; }</style>
+</head>
+<body class="home-carousel fr dk olive">
+<!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
+<header class="site-header">
+  <nav class="nav">
+    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=87fbbb14-12291602" aria-current="page">Home</a></span>
+    <span class="slot"><a href="about-olive.html?v=87fbbb14-12291602">About</a></span></span>
+    <a class="logo fr-logo fr-word" href="preview-olive.html?v=87fbbb14-12291602"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
+    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=87fbbb14-12291602">Contact</a></span>
+    <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
+  </nav>
+</header>
+<main>
+<section class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Project photos">
+  <div class="cz-stage">
+    <div class="cz-slides"></div>
+    <button class="cz-prev" aria-label="Previous photo">&#8249;</button>
+    <button class="cz-next" aria-label="Next photo">&#8250;</button>
+  </div>
+  <p class="cz-cap" aria-live="polite"></p>
+  <div class="cz-thumbs" role="tablist" aria-label="Choose a photo"></div>
+</section>
+</main>
+<footer class="site-footer fr-foot">
+  <a class="fr-foot-logo" href="preview-olive.html?v=87fbbb14-12291602"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"></a>
+  <div class="fr-foot-links">
+    <span class="fr-place">Bedford, NY</span>
+    <span class="fr-place">Hyannis Port, MA</span>
+    <small>&copy;Bailey McAllister <span class="yr">2026</span></small>
+  </div>
+  <script>document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());</script>
+  <script>/* Preview only: show the second photo first */
+(() => { const f = window.fetch; window.fetch = async (u, o) => { const r = await f(u, o);
+  if (String(u).startsWith("content/gallery.json")) { const d = await r.clone().json();
+    if (Array.isArray(d.photos) && d.photos.length > 1) { [d.photos[0], d.photos[1]] = [d.photos[1], d.photos[0]];
+      return new Response(JSON.stringify(d), { headers: { "Content-Type": "application/json" } }); } }
+  return r; }; })();</script>
+<script src="site.js?v=13" defer></script>
+</footer>
+<script>/* size the name so it spans the menu's width */
+(() => { const n = document.querySelector(".nav"), w = document.querySelector(".fr-word");
+  if (!n || !w) return;
+  const fit = () => { const cs = getComputedStyle(n), avail = n.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    w.style.fontSize = "100px"; const sp = w.querySelectorAll("span"); if (!sp.length) return;
+    const rs = [...sp].map(e => e.getBoundingClientRect()), width = Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left));
+    const ham = document.body.classList.contains("ham"), k = ham ? 1 : .8, cap = 150, px = Math.max(16, Math.min(cap, 100 * k * avail / width)); w.style.fontSize = px + "px";
+    document.body.style.setProperty("--wm", px + "px"); document.body.style.setProperty("--nw", (width * px / 100) + "px"); };
+  fit(); if (document.fonts) document.fonts.ready.then(fit); addEventListener("resize", fit); })();</script>
+</body>
+</html>
