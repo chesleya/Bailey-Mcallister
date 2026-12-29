@@ -269,3 +269,9 @@ body.fr.dk.olive .contact p .fr-l1 { font-size: 1.85rem !important; }
 body.fr.dk.olive .contact .button { font-family: "Jost", system-ui, sans-serif !important; text-transform: uppercase; font-size: .82rem !important;
   letter-spacing: .24em !important; -webkit-text-stroke: 0 !important; }
 @media (max-width: 600px) { body.fr.dk.olive .contact .button { font-size: .74rem !important; letter-spacing: .16em !important; } }
+/* nothing lighter below the footer, even when a phone bounces past the end */
+html:has(body.fr.dk.olive) { background: #22261A; }
+body.fr.dk.olive { background: var(--bg); }
+/* towns closer together */
+body.fr.dk.olive .fr-foot-links { gap: .45rem !important; }
+body.fr.dk.olive .fr-foot-links small { margin-top: .55rem !important; }
