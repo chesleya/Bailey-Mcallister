@@ -14,15 +14,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@300;400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
-<link rel="stylesheet" href="olive.css?v=5b3b7a31-12291319"></head>
+<link rel="stylesheet" href="olive.css?v=360c58f5-12291321"></head>
 <body class="fr dk olive">
 <!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
 <header class="site-header">
   <nav class="nav">
-    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=5b3b7a31-12291319">Home</a></span>
-    <span class="slot"><a href="about-olive.html?v=5b3b7a31-12291319" aria-current="page">About</a></span></span>
-    <a class="logo fr-logo fr-word" href="preview-olive.html?v=5b3b7a31-12291319"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
-    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=5b3b7a31-12291319">Contact</a></span>
+    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=360c58f5-12291321">Home</a></span>
+    <span class="slot"><a href="about-olive.html?v=360c58f5-12291321" aria-current="page">About</a></span></span>
+    <a class="logo fr-logo fr-word" href="preview-olive.html?v=360c58f5-12291321"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
+    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=360c58f5-12291321">Contact</a></span>
     <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
   </nav>
 </header>
@@ -40,7 +40,7 @@
 </section>
 </main>
 <footer class="site-footer fr-foot">
-  <a class="fr-foot-logo" href="preview-olive.html?v=5b3b7a31-12291319"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"></a>
+  <a class="fr-foot-logo" href="preview-olive.html?v=360c58f5-12291321"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"></a>
   <div class="fr-foot-links">
     <span class="fr-place">Bedford, NY</span>
     <span class="fr-place">Hyannis Port, MA</span>
@@ -54,7 +54,7 @@
   if (!n || !w) return;
   const fit = () => { const cs = getComputedStyle(n), avail = n.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     w.style.fontSize = "100px"; const sp = w.querySelectorAll("span"); if (!sp.length) return;
-    const width = sp[sp.length - 1].getBoundingClientRect().right - sp[0].getBoundingClientRect().left;
+    const rs = [...sp].map(e => e.getBoundingClientRect()), width = Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left));
     const px = Math.max(16, Math.min(150, 100 * avail / width)); w.style.fontSize = px + "px";
     document.body.style.setProperty("--wm", px + "px"); };
   fit(); if (document.fonts) document.fonts.ready.then(fit); addEventListener("resize", fit); })();</script>

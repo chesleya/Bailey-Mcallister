@@ -299,5 +299,18 @@ body.fr.dk.olive .fr-foot-links :is(.fr-place, small), body.fr.dk.olive .fr-foot
 body.fr.dk.olive { background: #22261A !important; }
 body.fr.dk.olive > :is(header, main) { background-color: #2F3320; }
 body.fr.dk.olive > main { flex: 1 0 auto; width: 100%; box-sizing: border-box; box-shadow: 0 0 0 100vmax #2F3320; clip-path: inset(0 -100vmax); }
+/* Exposed-menu version (Dec 29): a touch lighter olive, and Interiors set small under her name like her logo */
+body.fr.dk.olive:not(.ham) { --bg: #383C27; --mat: #4A5035; }
+body.fr.dk.olive:not(.ham) > :is(header, main) { background-color: #383C27; }
+body.fr.dk.olive:not(.ham) > main { box-shadow: 0 0 0 100vmax #383C27; }
+body.fr.dk.olive:not(.ham) .fr-word { flex-direction: column !important; align-items: center !important; }
+body.fr.dk.olive:not(.ham) .fr-int { font-size: .3em !important; letter-spacing: .5em !important; margin: .32em 0 0 !important; padding-left: .5em !important; }
+body.fr.dk.olive:not(.ham) main { padding-top: calc(3.25rem + var(--wm, 64px) * 1.62 + 2.6rem + 1rem + 3.5rem) !important; }
+body.fr.dk.olive:not(.ham).home-carousel { --top: calc(3.25rem + var(--wm, 64px) * 1.62 + 2.6rem + 1rem + 3rem) !important; }
+@media (max-width: 600px) {
+  body.fr.dk.olive:not(.ham) .fr-int { font-size: .34em !important; letter-spacing: .42em !important; padding-left: .42em !important; }
+  body.fr.dk.olive:not(.ham) main { padding-top: calc(2.75rem + var(--wm, 30px) * 1.7 + 2.25rem + 1rem + 3rem) !important; }
+  body.fr.dk.olive:not(.ham).home-carousel { --top: calc(2.75rem + var(--wm, 30px) * 1.7 + 2.25rem + 1rem + 3rem) !important; }
+}
 body.fr.dk.olive .site-footer.fr-foot { margin-top: 0 !important; }
 html:has(body.fr.dk.olive) { background: #22261A !important; }
