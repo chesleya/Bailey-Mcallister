@@ -326,7 +326,11 @@ body.fr.dk.olive:not(.ham) .fr-bm text { font-family: var(--logo) !important; fo
 body.fr.dk.olive .cz-thumbs img { width: auto !important; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
 body.fr.dk.olive:not(.ham) .fr-word { color: #F0E0BE !important; }  /* a richer cream for the name (Dec 29) */
 body.fr.dk.olive:not(.ham) .fr-foot-logo { margin-bottom: .6rem; }
-body.fr.dk.olive:not(.ham) .fr-foot-links small { opacity: .6; }
+body.fr.dk.olive:not(.ham) .fr-foot-links small { opacity: 1; }
+/* copyright in a quiet green a few shades up from the footer, with every accent (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham):not(.x) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x) .fr-foot-links small * { color: #6F7450 !important; }
+/* more room under the thumbnails before the footer (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham).home-carousel main { padding-bottom: 2.75rem !important; }
 body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(34, 36, 24, .45) !important; }
 body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):hover { background: rgba(34, 36, 24, .7) !important; }
 body.fr.dk.olive:not(.ham) .fr-int { font-family: var(--logo) !important; font-size: .62em !important; letter-spacing: .22em !important; margin: .27em 0 0 !important; padding-left: .22em !important; }

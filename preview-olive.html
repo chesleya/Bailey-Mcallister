@@ -15,15 +15,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@300;400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&display=swap">
-<link rel="stylesheet" href="olive.css?v=0d64be7e-12291853"></head>
+<link rel="stylesheet" href="olive.css?v=2138f1c0-12291855"></head>
 <body class="home-carousel fr dk olive">
 <!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
 <header class="site-header">
   <nav class="nav">
-    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=0d64be7e-12291853" aria-current="page">Home</a></span>
-    <span class="slot"><a href="about-olive.html?v=0d64be7e-12291853">About</a></span></span>
-    <a class="logo fr-logo fr-word" href="preview-olive.html?v=0d64be7e-12291853"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
-    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=0d64be7e-12291853">Contact</a></span>
+    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=2138f1c0-12291855" aria-current="page">Home</a></span>
+    <span class="slot"><a href="about-olive.html?v=2138f1c0-12291855">About</a></span></span>
+    <a class="logo fr-logo fr-word" href="preview-olive.html?v=2138f1c0-12291855"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
+    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=2138f1c0-12291855">Contact</a></span>
     <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
   </nav>
 </header>
@@ -39,7 +39,7 @@
 </section>
 </main>
 <footer class="site-footer fr-foot">
-  <a class="fr-foot-logo" href="preview-olive.html?v=0d64be7e-12291853"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
+  <a class="fr-foot-logo" href="preview-olive.html?v=2138f1c0-12291855"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
   <div class="fr-foot-links">
     <span class="fr-place">Bedford, NY</span>
     <span class="fr-place">Hyannis Port, MA</span>
@@ -91,7 +91,7 @@
     // the same spacing by eye in every font: letters, the word gap and Interiors' tracking matched to Italiana's (Chesley, Dec 29)
     // gaps scale with the letters' own width, so narrow fonts are not spaced like wide ones
     const gI = gaps('"Italiana", serif', 400), gF = gaps(fam, wt), q = gF.hw / gI.hw;
-    const lsN = Math.max(.025, Math.min(.11, (gI.g + .075) * q - gF.g));  // open but not airy (Chesley, Dec 29)
+    const lsN = Math.max(.045, Math.min(.14, (gI.g + .1) * q - gF.g));  // open but not airy (Chesley, Dec 29)
     nm.style.setProperty("letter-spacing", lsN + "em", "important");
     nm.style.setProperty("word-spacing", Math.max(-.05, Math.min(.18, (gI.sp + .16 + .052) * q - gF.sp - lsN)) + "em", "important");
     const itr = w.querySelector(".fr-int"); if (itr) { const lsI = Math.max(.08, Math.min(.3, (gI.g + .22) * q - gF.g));
