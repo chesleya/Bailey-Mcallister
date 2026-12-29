@@ -428,11 +428,11 @@ html body.fr.dk.olive:not(.ham) .fr-bm::before { border-color: rgba(240, 224, 19
 html body.fr.dk.olive:not(.ham) .nav .slot a { letter-spacing: .29em !important; }
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .nav .slot a { letter-spacing: .18em !important; } }
 /* carousel arrows on a clear green, not near-black (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(60, 66, 36, .55) !important; }
-html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):hover { background: rgba(90, 97, 57, .75) !important; }
+html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(60, 66, 36, .2) !important; }
+html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):hover { background: rgba(90, 97, 57, .4) !important; }
 /* copyright smaller than the towns (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .7rem !important; }
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .65rem !important; } }
-@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(60, 66, 36, .72) !important; } }  /* over the photo, so the arrow stays readable */
+@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(60, 66, 36, .28) !important; text-shadow: 0 0 5px rgba(34, 38, 26, .75); } }  /* over the photo, so the arrow stays readable */
 /* phones: the logo a little higher, everything under it following (Chesley, Dec 29) */
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .site-header { padding-top: 2rem !important; } }
