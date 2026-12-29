@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="images/bm-dk-apple-touch-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
 <style>
 /* Fraunces preview: headings, menu, footer and buttons in Fraunces (soft, wonky), body stays EB Garamond. */
@@ -177,23 +177,23 @@ body.fr.dk.olive .fr-name { font-family: var(--head); font-size: 2.3rem; letter-
 body.fr.dk.olive .fr-int { font-family: var(--head); font-size: 1.4rem; letter-spacing: .32em; text-transform: uppercase; margin-top: -.1rem; padding-left: .42em; line-height: 1; }
 body.fr.dk.olive .site-header { padding-top: 2.4rem; }
 body.fr.dk.olive main { padding-top: calc(76px + 1.8rem + 2rem); }
-body.fr.dk.olive :is(main p, .contact p .fr-l2, .fr-foot-links :is(a, small), .button) { font-family: "Instrument Sans", system-ui, sans-serif; -webkit-text-stroke: 0; }
-body.fr.dk.olive main p { font-size: 1.02rem; line-height: 1.75; }
-body.fr.dk.olive .contact p .fr-l2 { font-size: 1.05rem; }
-body.fr.dk.olive .button { font-size: .95rem; letter-spacing: .04em; }
-body.fr.dk.olive .fr-foot-links :is(a, small) { font-size: .9rem; letter-spacing: .3em; }
+/* everything in Instrument Serif for now (Chesley, Dec 29) */
+body.fr.dk.olive :is(main p, .contact p .fr-l2, .button) { font-family: var(--head); font-style: normal; -webkit-text-stroke: 0; }
+body.fr.dk.olive main p { font-size: 1.3rem; line-height: 1.55; }
+body.fr.dk.olive .contact p .fr-l2 { font-size: 1.35rem; }
+body.fr.dk.olive .button { font-size: 1.15rem; letter-spacing: .05em; }
 body.fr.dk.olive.home-carousel { --top: calc(76px + 1.8rem + 2rem); }
 /* Footer: three spaced-out lines on the left, the BM oval on the right */
-body.fr.dk.olive .site-footer.fr-foot { display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-  max-width: 1180px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 3.25rem clamp(1.5rem, 5vw, 4rem) 3.5rem; text-align: left; }
-body.fr.dk.olive .fr-foot-links { display: flex; flex-direction: column; gap: 1.15rem; }
-body.fr.dk.olive .fr-foot-links :is(a, small) { font-family: var(--head); text-transform: uppercase; letter-spacing: .3em;
+body.fr.dk.olive .site-header, body.fr.dk.olive .site-footer.fr-foot { background: #22261A; }
+body.fr.dk.olive .site-footer.fr-foot { display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+  width: 100%; box-sizing: border-box; padding: 3.5rem 1.5rem 3.75rem; text-align: center; margin-top: 3rem; }
+body.fr.dk.olive .fr-foot-links { display: flex; flex-direction: column; align-items: center; gap: .9rem; }
+body.fr.dk.olive .fr-foot-links :is(small, .fr-place) { font-family: var(--head); text-transform: uppercase; letter-spacing: .3em;
   font-size: 1.15rem; line-height: 1; margin: 0; text-decoration: none; -webkit-text-stroke: .3px currentColor; }
-body.fr.dk.olive .fr-foot-links a { color: #F6F0E5; }
+body.fr.dk.olive .fr-foot-links .fr-place { color: #F6F0E5; }
 body.fr.dk.olive .fr-foot-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 body.fr.dk.olive .fr-foot-links small { color: #C9C0B0; display: block; }
-body.fr.dk.olive .fr-foot-logo { display: block; flex: none; order: -1; }
-body.fr.dk.olive .fr-foot-links { align-items: flex-end; text-align: right; }
+body.fr.dk.olive .fr-foot-logo { display: block; flex: none; }
 body.fr.dk.olive .fr-foot-logo img { height: 112px; width: auto; display: block; }
 @media (min-width: 861px) { body.fr.dk.olive.home-carousel { --top: calc(76px + 1.8rem + 1.5rem); } }
 @media (max-width: 600px) {
@@ -208,9 +208,10 @@ body.fr.dk.olive .fr-foot-logo img { height: 112px; width: auto; display: block;
   body.fr.dk.olive main p + p { margin-top: 1.5rem; }
   body.fr.dk.olive.home-carousel { --top: calc(58px + 1.4rem + 1.6rem + 5.75rem); }
   body.fr.dk.olive main:has(> .contact) { padding-bottom: calc(58px + 1.4rem + 1.6rem); }
-  body.fr.dk.olive .site-footer.fr-foot { padding: 3rem 1.5rem calc(3.75rem + env(safe-area-inset-bottom)); gap: 1.5rem; margin-top: 1.5rem; }
+  body.fr.dk.olive .site-footer.fr-foot { padding: 3rem 1.5rem calc(3.75rem + env(safe-area-inset-bottom)); gap: 1.5rem; margin-top: 3rem; }
+  body.fr.dk.olive main p { font-size: 1.2rem; }
   body.fr.dk.olive .fr-foot-links { gap: 1rem; }
-  body.fr.dk.olive .fr-foot-links :is(a, small) { font-size: .8rem; letter-spacing: .24em; }
+  body.fr.dk.olive .fr-foot-links :is(small, .fr-place) { font-size: .98rem; letter-spacing: .24em; }
   body.fr.dk.olive .fr-foot-logo img { height: 84px; }
 }
 @media (max-width: 380px) { body.fr.dk.olive .fr-name { font-size: 1.75rem; } }
@@ -239,11 +240,12 @@ body.fr.dk.olive .fr-foot-logo img { height: 112px; width: auto; display: block;
 </section>
 </main>
 <footer class="site-footer fr-foot">
-  <nav class="fr-foot-links" aria-label="Footer">
-    <a href="contact-olive.html">Contact</a>
-    <small>&copy;Bailey McAllister <span class="yr">2026</span></small>
-  </nav>
   <a class="fr-foot-logo" href="preview-olive.html"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"></a>
+  <div class="fr-foot-links">
+    <span class="fr-place">Bedford, NY</span>
+    <span class="fr-place">Hyannis Port, MA</span>
+    <small>&copy;Bailey McAllister <span class="yr">2026</span></small>
+  </div>
   <script>document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());</script>
   <script>/* Preview only: show the second photo first */
 (() => { const f = window.fetch; window.fetch = async (u, o) => { const r = await f(u, o);
