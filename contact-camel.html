@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="images/bm-dk-apple-touch-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
 <style>
 /* Fraunces preview: headings, menu, footer and buttons in Fraunces (soft, wonky), body stays EB Garamond. */
@@ -129,6 +129,22 @@ body.fr .fr-right { justify-content: flex-start; padding-left: calc(clamp(1.5rem
 .fr-pill a { color: #fff; margin-left: .8em; text-decoration: underline; }
 </style>
 <style>
+/* All previews (Dec 29): Instrument Serif, a tall narrow high-contrast serif, for menu, headlines and footer; italic as the flourish */
+body.fr { --head: "Instrument Serif", "Times New Roman", serif; }
+body.fr :is(.nav .slot a, h1, .site-footer, .site-footer small, .site-footer .loc, .button, .fr-n, .contact p .fr-l1) {
+  font-family: var(--head); font-variation-settings: normal; font-weight: 400; }
+body.fr .nav .slot a { font-size: 1.3rem; letter-spacing: .14em; -webkit-text-stroke: .35px currentColor; }
+body.fr .contact p .fr-l1 { font-size: 2.6rem; line-height: 1.1; font-weight: 400; letter-spacing: .01em; }
+body.fr .button { font-size: 1.15rem; letter-spacing: .06em; font-weight: 400; }
+body.fr .site-footer { font-size: 1.1rem; letter-spacing: .04em; }
+body.fr :is(.site-footer small, .site-footer .loc) { font-size: 1rem; }
+@media (max-width: 600px) {
+  body.fr .nav .slot a { font-size: 1.08rem; letter-spacing: .1em; }
+  body.fr .contact p .fr-l1 { font-size: 2.1rem; }
+}
+@media (max-width: 380px) { body.fr .nav .slot a { font-size: .98rem; letter-spacing: .07em; } }
+</style>
+<style>
 /* Dec 29: footer text a lighter tint of the body text blue */
 body.fr .site-footer, body.fr .site-footer a, body.fr :is(.site-footer small, .site-footer .loc) { color: #7F8BB2; }
 body.fr.dk { --bg: #1F2943; --ink: #F3EADB; --logo: #EADFCC; --muted: #CFC3B1; --mat: #2C3958; color: #EADFCC; }
@@ -151,41 +167,26 @@ body.fr.dk.camel { --bg: #C48F55; --mat: #B57F47; }
 body.fr.dk.camel .cz-prev, body.fr.dk.camel .cz-next { background: rgba(181, 127, 71, .65); }
 body.fr.dk.camel :is(.cz-prev, .cz-next):hover { background: rgba(181, 127, 71, .9); }
 body.fr.dk.camel .lightbox { background: rgba(196, 143, 85, .97); }
-</style>
-<style>
-/* Olive and camel (Dec 29): Instrument Serif, a tall narrow high-contrast serif, for menu, headlines and footer; italic as the flourish */
-body.fr.dk:is(.olive, .camel) { --head: "Instrument Serif", "Times New Roman", serif; }
-body.fr.dk:is(.olive, .camel) :is(.nav .slot a, h1, .site-footer, .site-footer small, .site-footer .loc, .button, .fr-n, .contact p .fr-l1) {
-  font-family: var(--head); font-variation-settings: normal; font-weight: 400; }
-body.fr.dk:is(.olive, .camel) .nav .slot a { font-size: 1.3rem; letter-spacing: .14em; }
-body.fr.dk:is(.olive, .camel) .contact p .fr-l1 { font-size: 2.6rem; line-height: 1.1; font-weight: 400; letter-spacing: .01em; }
-body.fr.dk:is(.olive, .camel) .contact p .fr-l1 em { font-style: italic; }
-body.fr.dk:is(.olive, .camel) .button { font-size: 1.15rem; letter-spacing: .06em; font-weight: 400; }
-body.fr.dk:is(.olive, .camel) .site-footer { font-size: 1.1rem; letter-spacing: .04em; }
-body.fr.dk:is(.olive, .camel) :is(.site-footer small, .site-footer .loc) { font-size: 1rem; }
-@media (max-width: 600px) {
-  body.fr.dk:is(.olive, .camel) .nav .slot a { font-size: 1.08rem; letter-spacing: .1em; }
-  body.fr.dk:is(.olive, .camel) .contact p .fr-l1 { font-size: 2.1rem; }
-}
-@media (max-width: 380px) { body.fr.dk:is(.olive, .camel) .nav .slot a { font-size: .98rem; letter-spacing: .07em; } }
+body.fr.dk.camel .button { background: #121A2F; border-color: #121A2F; }
+body.fr.dk.camel .fr-pill { background: #121A2F; }
 </style>
 <style>
 /* Camel ground (Dec 29): deep olive type and logo, olive accents, crisper Fraunces */
-body.fr.dk.camel { --ink: #2A2D1B; --logo: #2A2D1B; --muted: #3E4228; --olive: #3A3F24; color: #2A2D1B; }
-body.fr.dk.camel :is(main p, .contact p) { color: #2A2D1B; }
+body.fr.dk.camel { --ink: #2F3320; --logo: #2F3320; --muted: #3E4228; --olive: #2F3320; color: #2F3320; }
+body.fr.dk.camel :is(main p, .contact p) { color: #2F3320; }
 body.fr.dk.camel :is(.nav .slot a, h1, .site-footer, .site-footer small, .site-footer .loc, .button, .fr-n, .contact p .fr-l1, .contact p .fr-l2) {
   font-variation-settings: "SOFT" 0, "WONK" 1; }
-body.fr.dk.camel .nav .slot a { color: #2A2D1B; }
+body.fr.dk.camel .nav .slot a { color: #2F3320; }
 body.fr.dk.camel .nav .slot a:hover, body.fr.dk.camel .nav .slot a[aria-current="page"] { color: var(--olive); border-color: var(--olive); }
-body.fr.dk.camel .contact p .fr-l1 { color: var(--olive); font-weight: 500; font-optical-sizing: none; font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 144; }
-body.fr.dk.camel .button { background: var(--olive); border-color: var(--olive); color: #F3EADB; font-weight: 500; }
-body.fr.dk.camel .button:hover { background: #2A2D1B; border-color: #2A2D1B; }
+body.fr.dk.camel .contact p .fr-l1 { color: var(--olive); }
+body.fr.dk.camel .button { background: #8E5F30; border-color: #8E5F30; color: #F6F0E5; }
+body.fr.dk.camel .button:hover { background: #7A5027; border-color: #7A5027; }
 body.fr.dk.camel .site-footer, body.fr.dk.camel .site-footer a { color: #2F3320; }
 body.fr.dk.camel :is(.site-footer small, .site-footer .loc) { color: #5E5A3A; }
 body.fr.dk.camel .cz-prev, body.fr.dk.camel .cz-next { color: #F3EADB; background: rgba(58, 63, 36, .55); }
 body.fr.dk.camel :is(.cz-prev, .cz-next):hover { background: rgba(58, 63, 36, .8); }
 body.fr.dk.camel .cz-thumbs button[aria-selected="true"] img { outline: 2px solid var(--olive); outline-offset: 1px; }
-body.fr.dk.camel .fr-pill { background: #2A2D1B; }
+body.fr.dk.camel .fr-pill { background: #2F3320; }
 </style>
 </head>
 <body class="fr dk camel">
@@ -194,7 +195,7 @@ body.fr.dk.camel .fr-pill { background: #2A2D1B; }
   <nav class="nav">
     <span class="fr-side fr-left"><span class="slot"><a href="preview-camel.html">Home</a></span>
     <span class="slot"><a href="about-camel.html">About</a></span></span>
-    <a class="logo fr-logo" href="preview-camel.html" aria-label="Bailey McAllister Interiors"><img src="images/bm-oval-olive.png?v=1" alt=""></a>
+    <a class="logo fr-logo" href="preview-camel.html" aria-label="Bailey McAllister Interiors"><img src="images/bm-oval-olive.png?v=2" alt=""></a>
     <span class="fr-side fr-right"><span class="slot"><a href="contact-camel.html" aria-current="page">Contact</a></span>
     <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
   </nav>
@@ -202,7 +203,7 @@ body.fr.dk.camel .fr-pill { background: #2A2D1B; }
 <main>
 <section class="contact">
   <h1>Contact</h1>
-  <p class="fr-two"><span class="fr-l1">Have a project in <em>mind</em>?</span> <span class="fr-l2">I'd love to hear about&nbsp;it!</span></p>
+  <p class="fr-two"><span class="fr-l1">Have a project in mind?</span> <span class="fr-l2">I'd love to hear about&nbsp;it!</span></p>
   <a class="button" href="mailto:info@baileyminteriors.com" data-field="email">info@baileyminteriors.com</a>
 </section>
 </main>
