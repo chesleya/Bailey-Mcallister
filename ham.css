@@ -50,7 +50,9 @@ body.fr.dk.olive.ham.ham-home .site-header { padding-bottom: calc(44px + 2.5rem)
 body.fr.dk.olive.ham.ham-home .site-header { background: transparent !important; }
 body.ham-home .ham-btn span { box-shadow: 0 0 6px rgba(0, 0, 0, .35); }
 /* Menu screen (Dec 29): the name stays put, the icon turns into a thin X under it, quiet spaced-out links */
-.ham-menu { z-index: 9 !important; align-items: flex-start !important; padding-top: calc(3.25rem + var(--wm, 64px) * 1.05 + 1.1rem + 44px + 4.5rem); box-sizing: border-box; }
+.ham-menu { z-index: 9 !important; align-items: flex-start !important; padding-top: calc(3.25rem + var(--wm, 64px) * 1.05 + 1.1rem + 44px + 8rem); box-sizing: border-box; }
+body.fr.dk.olive.ham .site-header .nav { position: relative; z-index: 12; }
+body.fr.dk.olive.ham .ham-btn { z-index: 12 !important; }
 body.menu-open .site-header { background: transparent !important; }
 body.menu-open .ham-hero::after { opacity: 0; }
 .ham-menu nav { gap: 2.4rem !important; }
@@ -60,7 +62,7 @@ body.fr.dk.olive .ham-menu nav a:hover, body.fr.dk.olive .ham-menu nav a[aria-cu
 .ham-btn[aria-expanded="true"] span:first-child { transform: translateY(5.1px) rotate(45deg); }
 .ham-btn[aria-expanded="true"] span:last-child { transform: translateY(-5.1px) rotate(-45deg); }
 @media (max-width: 600px) {
-  .ham-menu { padding-top: calc(2.75rem + var(--wm, 30px) * 1.05 + .9rem + 44px + 3.5rem); }
+  .ham-menu { padding-top: calc(2.75rem + var(--wm, 30px) * 1.05 + .9rem + 44px + 6.5rem); }
   .ham-menu nav { gap: 2.1rem !important; }
   body.fr.dk.olive .ham-menu nav a { font-size: .74rem !important; letter-spacing: .42em !important; }
 }
