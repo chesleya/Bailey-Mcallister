@@ -420,3 +420,5 @@ html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button, html body.fr.d
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .contact .button, html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small * { font-family: "Federo", "Jost", sans-serif !important; }
 html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button { font-size: .95rem !important; }
 html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small { font-size: .84rem !important; }
+/* copyright a lighter, quieter tint of the cream (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small * { color: rgba(240, 224, 190, .62) !important; }
