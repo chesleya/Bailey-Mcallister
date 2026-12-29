@@ -34,7 +34,7 @@
   --hover: color-mix(in srgb, var(--accent) 74%, #fff);
   --button: var(--accent);
   --button-text: var(--deep);
-  --mat: color-mix(in srgb, var(--accent) 55%, var(--cream));  /* trial: photo frames in a light tint of the accent; delete this line for olive frames */
+  --mat: color-mix(in srgb, var(--accent) 35%, transparent);  /* photo frames: a see-through accent over the olive */
 }
 
 /* Page */
