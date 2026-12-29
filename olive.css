@@ -300,10 +300,25 @@ body.fr.dk.olive { background: #22261A !important; }
 body.fr.dk.olive > :is(header, main) { background-color: #2F3320; }
 body.fr.dk.olive > main { flex: 1 0 auto; width: 100%; box-sizing: border-box; box-shadow: 0 0 0 100vmax #2F3320; clip-path: inset(0 -100vmax); }
 /* Exposed-menu version (Dec 29): a touch lighter olive, and Interiors set small under her name like her logo */
-body.fr.dk.olive:not(.ham) { --bg: #3F4127; --mat: #51543A; }
-body.fr.dk.olive:not(.ham) > :is(header, main) { background-color: #3F4127; }
-body.fr.dk.olive:not(.ham) > main { box-shadow: 0 0 0 100vmax #3F4127; }
+body.fr.dk.olive:not(.ham) { --bg: #4A4C2F; --mat: #5B5E40; }
+body.fr.dk.olive:not(.ham) > :is(header, main) { background-color: #4A4C2F; }
+body.fr.dk.olive:not(.ham) > main { box-shadow: 0 0 0 100vmax #4A4C2F; }
 body.fr.dk.olive:not(.ham) .fr-word { flex-direction: column !important; align-items: center !important; }
+}
+/* softer dark green for the footer, the area past it and the email button (Dec 29) */
+html:has(body.fr.dk.olive:not(.ham)), body.fr.dk.olive:not(.ham) { background: #2D2F20 !important; }
+body.fr.dk.olive:not(.ham) .site-footer.fr-foot { background: #2D2F20 !important; }
+body.fr.dk.olive:not(.ham) .button { background: #2D2F20 !important; border-color: #2D2F20 !important; }
+body.fr.dk.olive:not(.ham) .fr-name { font-family: "Italiana", "Instrument Serif", serif !important; letter-spacing: .04em !important; }
+body.fr.dk.olive:not(.ham) .fr-int { font-family: "Italiana", "Instrument Serif", serif !important; font-size: .62em !important; letter-spacing: .22em !important; margin: .2em 0 0 !important; padding-left: .22em !important; }
+body.fr.dk.olive:not(.ham) main { padding-top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3.5rem) !important; }
+body.fr.dk.olive:not(.ham).home-carousel { --top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3rem) !important; }
+@media (max-width: 600px) {
+  body.fr.dk.olive:not(.ham) main { padding-top: calc(2.75rem + var(--wm, 30px) * 1.9 + 2.25rem + 1rem + 3rem) !important; }
+  body.fr.dk.olive:not(.ham).home-carousel { --top: calc(2.75rem + var(--wm, 30px) * 1.9 + 2.25rem + 1rem + 3rem) !important; }
+}
+body.fr.dk.olive .site-footer.fr-foot { margin-top: 0 !important; }
+html:has(body.fr.dk.olive) { background: #22261A !important; }
 /* Desktop (Dec 29): name much smaller, on one row between the menu links, with room above and below, so the photo gets the screen.
    Phones and the hamburger version are unchanged. */
 @media (min-width: 761px) {
@@ -324,18 +339,3 @@ body.fr.dk.olive:not(.ham) .fr-word { flex-direction: column !important; align-i
   body.fr.dk.olive:not(.ham) .about:not(:has(> img[hidden])) > img { width: 100%; }
 }
 @media (min-width: 761px) and (max-width: 960px) { body.fr.dk.olive:not(.ham) .fr-word { font-size: 23px !important; } }
-}
-/* softer dark green for the footer, the area past it and the email button (Dec 29) */
-html:has(body.fr.dk.olive:not(.ham)), body.fr.dk.olive:not(.ham) { background: #2D2F20 !important; }
-body.fr.dk.olive:not(.ham) .site-footer.fr-foot { background: #2D2F20 !important; }
-body.fr.dk.olive:not(.ham) .button { background: #2D2F20 !important; border-color: #2D2F20 !important; }
-body.fr.dk.olive:not(.ham) .fr-name { font-family: "Italiana", "Instrument Serif", serif !important; letter-spacing: .04em !important; }
-body.fr.dk.olive:not(.ham) .fr-int { font-family: "Italiana", "Instrument Serif", serif !important; font-size: .62em !important; letter-spacing: .22em !important; margin: .2em 0 0 !important; padding-left: .22em !important; }
-body.fr.dk.olive:not(.ham) main { padding-top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3.5rem) !important; }
-body.fr.dk.olive:not(.ham).home-carousel { --top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3rem) !important; }
-@media (max-width: 600px) {
-  body.fr.dk.olive:not(.ham) main { padding-top: calc(2.75rem + var(--wm, 30px) * 1.9 + 2.25rem + 1rem + 3rem) !important; }
-  body.fr.dk.olive:not(.ham).home-carousel { --top: calc(2.75rem + var(--wm, 30px) * 1.9 + 2.25rem + 1rem + 3rem) !important; }
-}
-body.fr.dk.olive .site-footer.fr-foot { margin-top: 0 !important; }
-html:has(body.fr.dk.olive) { background: #22261A !important; }
