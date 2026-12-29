@@ -304,6 +304,27 @@ body.fr.dk.olive:not(.ham) { --bg: #3F4127; --mat: #51543A; }
 body.fr.dk.olive:not(.ham) > :is(header, main) { background-color: #3F4127; }
 body.fr.dk.olive:not(.ham) > main { box-shadow: 0 0 0 100vmax #3F4127; }
 body.fr.dk.olive:not(.ham) .fr-word { flex-direction: column !important; align-items: center !important; }
+/* Desktop (Dec 29): name much smaller, on one row between the menu links, with room above and below, so the photo gets the screen.
+   Phones and the hamburger version are unchanged. */
+@media (min-width: 761px) {
+  body.fr.dk.olive:not(.ham) .site-header { padding: 2.4rem 1.25rem 1.9rem !important; }
+  body.fr.dk.olive:not(.ham) .nav { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 0 !important; max-width: 1120px !important; }
+  body.fr.dk.olive:not(.ham) .nav .fr-side { display: flex; justify-content: space-evenly; gap: 1rem; padding: 0; }
+  body.fr.dk.olive:not(.ham) .fr-word { order: 0; flex: none; font-size: 30px !important; }
+  body.fr.dk.olive:not(.ham) .fr-int { font-size: .55em !important; }
+  body.fr.dk.olive:not(.ham) main { padding-top: 11rem !important; }
+  body.fr.dk.olive:not(.ham).home-carousel { --top: 8.1rem !important; }
+  body.fr.dk.olive:not(.ham).home-carousel main { max-width: none; padding-top: var(--top) !important; padding-bottom: .5rem; }
+  body.fr.dk.olive:not(.ham) .cz-slides img { padding: 8px; max-width: 100%; max-height: 100%; }
+  body.fr.dk.olive:not(.ham) .cz-thumbs { margin-top: .5rem; }
+}
+@media (min-width: 861px) {
+  body.fr.dk.olive:not(.ham) main:has(> .about) { padding-top: 8.5rem !important; }
+  body.fr.dk.olive:not(.ham) .about { max-width: 1180px !important; margin-top: 1.5rem; }
+  body.fr.dk.olive:not(.ham) .about:not(:has(> img[hidden])) > img { width: 100%; }
+}
+@media (min-width: 761px) and (max-width: 960px) { body.fr.dk.olive:not(.ham) .fr-word { font-size: 23px !important; } }
+}
 /* softer dark green for the footer, the area past it and the email button (Dec 29) */
 html:has(body.fr.dk.olive:not(.ham)), body.fr.dk.olive:not(.ham) { background: #2D2F20 !important; }
 body.fr.dk.olive:not(.ham) .site-footer.fr-foot { background: #2D2F20 !important; }
@@ -318,23 +339,3 @@ body.fr.dk.olive:not(.ham).home-carousel { --top: calc(3.25rem + var(--wm, 64px)
 }
 body.fr.dk.olive .site-footer.fr-foot { margin-top: 0 !important; }
 html:has(body.fr.dk.olive) { background: #22261A !important; }
-/* Desktop (Dec 29): name much smaller, on one row between the menu links, so the photo gets the screen.
-   Phones and the hamburger version are unchanged. */
-@media (min-width: 761px) {
-  body.fr.dk.olive:not(.ham) .site-header { padding: 1.1rem 1.25rem .7rem !important; }
-  body.fr.dk.olive:not(.ham) .nav { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 0 !important; }
-  body.fr.dk.olive:not(.ham) .nav .fr-side { display: flex; justify-content: space-evenly; gap: 1rem; padding: 0; }
-  body.fr.dk.olive:not(.ham) .fr-word { order: 0; flex: none; font-size: 30px !important; }
-  body.fr.dk.olive:not(.ham) .fr-int { font-size: .55em !important; }
-  body.fr.dk.olive:not(.ham) main { padding-top: 8.5rem !important; }
-  body.fr.dk.olive:not(.ham).home-carousel { --top: 5.6rem !important; }
-  body.fr.dk.olive:not(.ham).home-carousel main { max-width: none; padding-top: var(--top) !important; padding-bottom: .5rem; }
-  body.fr.dk.olive:not(.ham) .cz-slides img { padding: 8px; max-width: 100%; max-height: 100%; }
-  body.fr.dk.olive:not(.ham) .cz-thumbs { margin-top: .5rem; }
-}
-@media (min-width: 861px) {
-  body.fr.dk.olive:not(.ham) main:has(> .about) { padding-top: 6rem !important; }
-  body.fr.dk.olive:not(.ham) .about { max-width: 1180px !important; margin-top: 1.5rem; }
-  body.fr.dk.olive:not(.ham) .about:not(:has(> img[hidden])) > img { width: 100%; }
-}
-@media (min-width: 761px) and (max-width: 960px) { body.fr.dk.olive:not(.ham) .fr-word { font-size: 23px !important; } }
