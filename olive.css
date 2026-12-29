@@ -275,3 +275,12 @@ body.fr.dk.olive { background: var(--bg); }
 /* towns closer together */
 body.fr.dk.olive .fr-foot-links { gap: .45rem !important; }
 body.fr.dk.olive .fr-foot-links small { margin-top: .55rem !important; }
+/* Dec 29 am: towns back in Jost, copyright a touch lighter, name a little bigger (menu still spans it) */
+body.fr.dk.olive .fr-foot-links .fr-place { font-family: "Jost", system-ui, sans-serif !important; font-size: .8rem !important;
+  letter-spacing: .24em !important; -webkit-text-stroke: 0 !important; }
+body.fr.dk.olive .fr-foot-links small, body.fr.dk.olive .fr-foot-links small * { color: #D8D0C0 !important; }
+body.fr.dk.olive .nav { max-width: 1260px !important; padding: 0 clamp(1rem, 3vw, 2.25rem) !important; }
+@media (max-width: 600px) {
+  body.fr.dk.olive .fr-foot-links .fr-place { font-size: .74rem !important; letter-spacing: .18em !important; }
+  body.fr.dk.olive .nav { padding: 0 .85rem !important; }
+}
