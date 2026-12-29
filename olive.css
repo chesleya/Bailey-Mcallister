@@ -471,3 +471,11 @@ html body.fr.dk.olive:not(.ham):not(.x) .site-footer.fr-foot { background: trans
 /* contact: the footer follows the email button instead of sitting at the bottom of the screen (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham) main:has(> .contact) { flex: 0 0 auto !important; min-height: 0 !important; padding-bottom: 2.5rem !important; }
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) main:has(> .contact) { padding-bottom: 4rem !important; } }
+/* TRIAL: with an accent on, the whole footer in a lighter version of it. Delete this block to go back to cream (Chesley, Dec 29) */
+html body.fr.dk.olive.acc-on:not(.ham) .site-footer { --fa: color-mix(in srgb, var(--acc) 58%, #FBF1DE); }
+html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-footer :is(.fr-place, .fr-bm, .fr-bm *) { color: var(--fa) !important; border-color: var(--fa) !important; }
+html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-footer .fr-bm text { fill: var(--fa) !important; }
+html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-footer .fr-bm { border-color: var(--fa) !important; }
+html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-footer .fr-bm::before { border-color: color-mix(in srgb, var(--fa) 45%, transparent) !important; }
+html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .fr-foot-links :is(small, small *) { color: color-mix(in srgb, var(--fa) 72%, transparent) !important; }
+/* end of trial */
