@@ -14,6 +14,11 @@
     else if (k === "email") { el.href = "mailto:" + v; el.textContent = v; }
     else if (k === "instagram") el.href = v;
     else if (k === "location") el.textContent = v;
+    // Contact wording: the first sentence is the larger line, the rest sits under it at body size
+    else if (k === "contact_text") {
+      const m = String(v).trim().match(/^(.*?[?.!])\s+(.+)$/s);
+      el.innerHTML = m ? `<span class="c1">${esc(m[1])}</span> <span class="c2">${esc(nowidow(m[2]))}</span>` : esc(nowidow(v));
+    }
     else el.textContent = nowidow(v);
   });
 })();
