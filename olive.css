@@ -1,4 +1,5 @@
-/* Shared styles for the olive preview pages (built by build_fraunces.py) */
+/* Styles for the hamburger-menu olive pages (ham-*.html, with ham.css).
+   The exposed-menu olive pages use olive-site.css instead. */
 /* Fraunces preview: headings, menu, footer and buttons in Fraunces (soft, wonky), body stays EB Garamond. */
 body.fr { --head: "Fraunces", Georgia, serif;
   /* Navy in place of the greens: deep navy for titles and button, mid navy for menu, softer navy for text and footer */
@@ -19,11 +20,17 @@ body.fr .button { font-size: 1.02rem; letter-spacing: .02em; }
   body.fr .nav .slot a { font-size: 1.02rem; letter-spacing: 0; }
   body.fr :is(.about h1, .contact h1) { font-size: 2.1rem; }
 }
-@media (max-width: 380px) { body.fr .nav .slot a { font-size: .95rem; } }
+@media (max-width: 380px) {
+  body.fr .nav .slot a { font-size: .95rem; }
+}
 /* Dec 29: menu in capitals, a touch smaller with open spacing */
 body.fr .nav .slot a { text-transform: uppercase; font-size: .98rem; letter-spacing: .12em; }
-@media (max-width: 600px) { body.fr .nav .slot a { font-size: .86rem; letter-spacing: .1em; } }
-@media (max-width: 380px) { body.fr .nav .slot a { font-size: .8rem; letter-spacing: .07em; } }
+@media (max-width: 600px) {
+  body.fr .nav .slot a { font-size: .86rem; letter-spacing: .1em; }
+}
+@media (max-width: 380px) {
+  body.fr .nav .slot a { font-size: .8rem; letter-spacing: .07em; }
+}
 /* Page titles removed from view on these previews (kept for screen readers) */
 body.fr main h1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 @media (min-width: 861px) {
@@ -50,8 +57,10 @@ body.fr.home-carousel { --top: calc(150px + 1.8rem + .5rem); }
 body.fr .contact p { font-size: 1.75rem; line-height: 1.3; }
 body.fr .fr-two span { display: block; }
 body.fr .contact p.fr-two { font-size: 18.5px; line-height: 1.5; }
-body.fr .fr-two .fr-l1 { font-size: 1.65rem; line-height: 1.25; }  /* subheadline size */
-body.fr .fr-two .fr-l2 { font-size: 18.5px; margin-top: .4em; }  /* body copy size */
+body.fr .fr-two .fr-l1 { font-size: 1.65rem; line-height: 1.25; }
+/* subheadline size */
+body.fr .fr-two .fr-l2 { font-size: 18.5px; margin-top: .4em; }
+/* body copy size */
 body.fr .contact .button { font-size: .95rem; padding: .7em 1.3em; }
 body.fr .button { background: #1E2A4D; border-color: #1E2A4D; color: #F6EEE2; }
 body.fr .button:hover { background: #2B3966; border-color: #2B3966; }
@@ -64,11 +73,11 @@ body.fr { background: var(--bg); }
 body.fr .lightbox { background: rgba(246, 238, 226, .97); }
 body.fr .cz-prev, body.fr .cz-next { background: rgba(236, 225, 207, .65); color: var(--logo); }
 body.fr :is(.cz-prev, .cz-next):hover { background: rgba(236, 225, 207, .88); }
-/* About photo: a little smaller, with a double line 4px out */
 /* Picture-mat framing on every photo: a band of deeper linen, a faint hairline and a soft lift */
 body.fr { --mat: #ECE1CF; }
 body.fr :is(.about > img, .cz-slides img[src], .cz-thumbs img) {
-  background: var(--mat); box-shadow: none; }  /* flat mat: no shadow, no hairline */
+  background: var(--mat); box-shadow: none; }
+/* flat mat: no shadow, no hairline */
 body.fr .about > img { padding: 12px; box-sizing: border-box; }
 body.fr .cz-slides img { width: auto; height: auto; max-width: calc(100% - 30px); max-height: calc(100% - 30px); margin: auto; padding: 12px; }
 body.fr .cz-thumbs img { padding: 3px; }
@@ -81,12 +90,18 @@ body.fr .cz-thumbs img { padding: 3px; }
   body.fr .cz-thumbs img { padding: 2px; }
 }
 body.fr .about { margin-top: 3.5rem; margin-bottom: 4.5rem; }
-@media (max-width: 600px) { body.fr .about { margin-top: 1.75rem; margin-bottom: 3rem; } }
+@media (max-width: 600px) {
+  body.fr .about { margin-top: 1.75rem; margin-bottom: 3rem; }
+}
 @media (min-width: 861px) {
   body.fr .about:not(:has(> img[hidden])) > img { width: 85%; justify-self: center; align-self: center; }
 }
-@media (max-width: 860px) { body.fr .about > img { max-width: 290px; } }
-@media (max-width: 600px) { body.fr .about > img { max-width: 205px; } }
+@media (max-width: 860px) {
+  body.fr .about > img { max-width: 290px; }
+}
+@media (max-width: 600px) {
+  body.fr .about > img { max-width: 205px; }
+}
 /* Menu: equal space between every item, logo kept centred */
 body.fr .nav { grid-template-columns: 1fr auto 1fr; }
 body.fr .logo { padding: 0; }
@@ -124,7 +139,9 @@ body.fr :is(.site-footer small, .site-footer .loc) { font-size: 1rem; }
   body.fr .nav .slot a { font-size: 1.08rem; letter-spacing: .1em; }
   body.fr .contact p .fr-l1 { font-size: 2.1rem; }
 }
-@media (max-width: 380px) { body.fr .nav .slot a { font-size: .98rem; letter-spacing: .07em; } }
+@media (max-width: 380px) {
+  body.fr .nav .slot a { font-size: .98rem; letter-spacing: .07em; }
+}
 /* Dec 29: footer text a lighter tint of the body text blue */
 body.fr .site-footer, body.fr .site-footer a, body.fr :is(.site-footer small, .site-footer .loc) { color: #7F8BB2; }
 body.fr.dk { --bg: #1F2943; --ink: #F3EADB; --logo: #EADFCC; --muted: #CFC3B1; --mat: #2C3958; color: #EADFCC; }
@@ -171,7 +188,9 @@ body.fr.dk.olive .fr-foot-links a:hover { text-decoration: underline; text-under
 body.fr.dk.olive .fr-foot-links small { color: #C9C0B0; display: block; }
 body.fr.dk.olive .fr-foot-logo { display: block; flex: none; }
 body.fr.dk.olive .fr-foot-logo img { height: 112px; width: auto; display: block; }
-@media (min-width: 861px) { body.fr.dk.olive.home-carousel { --top: calc(76px + 1.8rem + 1.5rem); } }
+@media (min-width: 861px) {
+  body.fr.dk.olive.home-carousel { --top: calc(76px + 1.8rem + 1.5rem); }
+}
 @media (max-width: 600px) {
   body.fr.dk.olive :is(.fr-name, .fr-int) { font-size: clamp(1.1rem, 5.6vw, 1.75rem); letter-spacing: .04em; }
   body.fr.dk.olive .site-header { padding-top: 2.25rem; }
@@ -189,8 +208,6 @@ body.fr.dk.olive .fr-foot-logo img { height: 112px; width: auto; display: block;
   body.fr.dk.olive .fr-foot-links :is(small, .fr-place) { font-size: .98rem; letter-spacing: .24em; }
   body.fr.dk.olive .fr-foot-logo img { height: 84px; }
 }
-
-
 /* Dec 29: the name big on its own line, menu smaller underneath (desktop too) */
 body.fr.dk.olive .nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(2rem, 5vw, 4.5rem); row-gap: 1.4rem; }
 body.fr.dk.olive .nav .fr-side { display: contents; }
@@ -237,14 +254,20 @@ body.fr.dk.olive.home-carousel { --top: calc(3.25rem + var(--wm, 64px) + 2.6rem 
 /* menu in a light, wide-spaced geometric sans like Henley's (Jost) */
 body.fr.dk.olive .nav .slot a { font-family: "Jost", system-ui, sans-serif !important; font-weight: 400; font-size: .82rem !important;
   letter-spacing: .24em !important; -webkit-text-stroke: 0 !important; }
-@media (max-width: 600px) { body.fr.dk.olive .nav .slot a { font-size: .74rem !important; letter-spacing: .16em !important; } }
+@media (max-width: 600px) {
+  body.fr.dk.olive .nav .slot a { font-size: .74rem !important; letter-spacing: .16em !important; }
+}
 /* footer towns and copyright in Jost to match the menu */
 body.fr.dk.olive .fr-foot-links :is(small, .fr-place) { font-family: "Jost", system-ui, sans-serif !important; font-weight: 400;
   font-size: .78rem !important; letter-spacing: .24em !important; -webkit-text-stroke: 0 !important; }
-@media (max-width: 600px) { body.fr.dk.olive .fr-foot-links :is(small, .fr-place) { font-size: .72rem !important; letter-spacing: .18em !important; } }
+@media (max-width: 600px) {
+  body.fr.dk.olive .fr-foot-links :is(small, .fr-place) { font-size: .72rem !important; letter-spacing: .18em !important; }
+}
 /* Contact second line in Jost too */
 body.fr.dk.olive .contact p .fr-l2 { font-family: "Jost", system-ui, sans-serif !important; font-weight: 400; font-size: 1.1rem !important; letter-spacing: .04em; }
-@media (max-width: 600px) { body.fr.dk.olive .contact p .fr-l2 { font-size: 1rem !important; } }
+@media (max-width: 600px) {
+  body.fr.dk.olive .contact p .fr-l2 { font-size: 1rem !important; }
+}
 /* towns back in Instrument Serif; copyright stays in Jost */
 body.fr.dk.olive .fr-foot-links .fr-place { font-family: "Instrument Serif", "Times New Roman", serif !important; font-size: 1.15rem !important;
   letter-spacing: .3em !important; -webkit-text-stroke: .3px currentColor !important; }
@@ -268,7 +291,9 @@ body.fr.dk.olive .contact p .fr-l1 { font-size: 1.85rem !important; }
 /* email button in Jost caps, spaced like the menu */
 body.fr.dk.olive .contact .button { font-family: "Jost", system-ui, sans-serif !important; text-transform: uppercase; font-size: .82rem !important;
   letter-spacing: .24em !important; -webkit-text-stroke: 0 !important; }
-@media (max-width: 600px) { body.fr.dk.olive .contact .button { font-size: .74rem !important; letter-spacing: .16em !important; } }
+@media (max-width: 600px) {
+  body.fr.dk.olive .contact .button { font-size: .74rem !important; letter-spacing: .16em !important; }
+}
 /* nothing lighter below the footer, even when a phone bounces past the end */
 html:has(body.fr.dk.olive) { background: #22261A; }
 body.fr.dk.olive { background: var(--bg); }
@@ -288,7 +313,9 @@ body.fr.dk.olive .nav { max-width: 1260px !important; padding: 0 clamp(1rem, 3vw
 body.fr.dk.olive .site-footer.fr-foot { gap: .85rem !important; }
 body.fr.dk.olive .fr-foot-logo img { height: 128px !important; }
 body.fr.dk.olive .fr-foot-links { gap: .65rem !important; }
-@media (max-width: 600px) { body.fr.dk.olive .fr-foot-logo img { height: 98px !important; } }
+@media (max-width: 600px) {
+  body.fr.dk.olive .fr-foot-logo img { height: 98px !important; }
+}
 /* all footer text one soft cream */
 body.fr.dk.olive .fr-foot-links :is(.fr-place, small), body.fr.dk.olive .fr-foot-links small * { color: #E0D9CB !important; }
 /* footer band always edge to edge */
@@ -299,199 +326,9 @@ body.fr.dk.olive .fr-foot-links :is(.fr-place, small), body.fr.dk.olive .fr-foot
 body.fr.dk.olive { background: #22261A !important; }
 body.fr.dk.olive > :is(header, main) { background-color: #2F3320; }
 body.fr.dk.olive > main { flex: 1 0 auto; width: 100%; box-sizing: border-box; box-shadow: 0 0 0 100vmax #2F3320; clip-path: inset(0 -100vmax); }
-/* Exposed-menu version (Dec 29): a touch lighter olive, and Interiors set small under her name like her logo */
-body.fr.dk.olive:not(.ham) { --bg: #4A4C2F; --mat: #5B5E40; }
-body.fr.dk.olive:not(.ham) > :is(header, main) { background-color: #4A4C2F; }
-body.fr.dk.olive:not(.ham) > main { box-shadow: 0 0 0 100vmax #4A4C2F; }
-body.fr.dk.olive:not(.ham) .fr-word { flex-direction: column !important; align-items: center !important; }
-}
-/* softer dark green for the footer, the area past it and the email button (Dec 29) */
-html:has(body.fr.dk.olive:not(.ham)), body.fr.dk.olive:not(.ham) { background: #2D2F20 !important; }
-body.fr.dk.olive:not(.ham) .site-footer.fr-foot { background: #2D2F20 !important; }
-body.fr.dk.olive:not(.ham) .button { background: #2D2F20 !important; border-color: #2D2F20 !important; }
 /* one logo font (Dec 29): the name, Interiors, the About text and the footer BM all follow --logo */
 body.fr.dk.olive { --logo: "Italiana", "Instrument Serif", serif; --logo-w: 400; }
-body.fr.dk.olive:not(.ham) .fr-name { font-family: var(--logo) !important; letter-spacing: .052em !important; word-spacing: .16em; }
-body.fr.dk.olive:not(.ham) .about [data-field="about_text"] p { font-family: var(--logo) !important; font-weight: var(--logo-w) !important; font-size: 1.12em; line-height: 1.6; letter-spacing: .01em; }
 body.fr.dk.olive .fr-bm { display: none; }
-body.fr.dk.olive:not(.ham) .fr-foot-logo img { display: none !important; }
-body.fr.dk.olive:not(.ham) .fr-bm { --h: 100px; display: block; position: relative; height: var(--h); width: calc(var(--h) * .76); box-sizing: border-box;
-  border: 1px solid #F0E0BE; border-radius: 50%; color: #F0E0BE; }  /* the same cream as the name (Chesley, Dec 29) */
-body.fr.dk.olive:not(.ham) .fr-bm::before { content: ""; position: absolute; inset: 4.5%; border: 1.6px solid #F0E0BE; border-radius: 50%; }
-body.fr.dk.olive:not(.ham) .fr-bm :is(b, i) { position: absolute; font-family: var(--logo) !important; font-weight: var(--logo-w); font-style: normal; line-height: 1; }
-body.fr.dk.olive:not(.ham) .fr-bm b { font-size: calc(var(--h) * .34); left: 18%; top: 25%; }
-body.fr.dk.olive:not(.ham) .fr-bm i { font-size: calc(var(--h) * .30); left: 43%; top: 38%; }
-@media (max-width: 600px) { body.fr.dk.olive:not(.ham) .fr-bm { --h: 77px; } }
-body.fr.dk.olive:not(.ham) .fr-bm text { font-family: var(--logo) !important; font-weight: var(--logo-w) !important; font-style: normal !important; }
 body.fr.dk.olive .cz-thumbs img { width: auto !important; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
-body.fr.dk.olive:not(.ham) .fr-word { color: #F0E0BE !important; }  /* a richer cream for the name (Dec 29) */
-body.fr.dk.olive:not(.ham) .fr-foot-logo { margin-bottom: .6rem; }
-body.fr.dk.olive:not(.ham) .fr-foot-links small { opacity: 1; }
-/* footer in one colour, the logo's cream, with every accent (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links .fr-place { color: #F0E0BE !important; }
-html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { color: #F0E0BE !important; }
-/* more room under the thumbnails before the footer (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham).home-carousel main { padding-bottom: 2.75rem !important; }
-body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(34, 36, 24, .45) !important; }
-body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):hover { background: rgba(34, 36, 24, .7) !important; }
-body.fr.dk.olive:not(.ham) .fr-int { font-family: var(--logo) !important; font-size: .62em !important; letter-spacing: .22em !important; margin: .27em 0 0 !important; padding-left: .22em !important; }
-body.fr.dk.olive:not(.ham) main { padding-top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3.5rem) !important; }
-body.fr.dk.olive:not(.ham).home-carousel { --top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3rem) !important; }
-@media (max-width: 600px) {
-  body.fr.dk.olive:not(.ham) main { padding-top: calc(2.75rem + var(--wm, 30px) * 1.9 + 2.25rem + 1rem + 3rem) !important; }
-  body.fr.dk.olive:not(.ham).home-carousel { --top: calc(2.75rem + var(--wm, 30px) * 1.9 + 2.25rem + 1rem + 3rem) !important; }
-}
 body.fr.dk.olive .site-footer.fr-foot { margin-top: 0 !important; }
 html:has(body.fr.dk.olive) { background: #22261A !important; }
-/* Desktop (Dec 29): name much smaller, on one row between the menu links, with room above and below, so the photo gets the screen.
-   Phones and the hamburger version are unchanged. */
-@media (min-width: 1024px) {
-  body.fr.dk.olive:not(.ham) .site-header { padding: 3.4rem 1.25rem 1.9rem !important; }
-  body.fr.dk.olive:not(.ham) .nav { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 0 !important; max-width: 1120px !important; }
-  body.fr.dk.olive:not(.ham) .nav .fr-side { display: flex; justify-content: space-evenly; gap: 1rem; padding: 0; }
-  body.fr.dk.olive:not(.ham) .fr-word { order: 0; flex: none; font-size: 34px !important; }
-  body.fr.dk.olive:not(.ham) .fr-int { font-size: .55em !important; margin-top: .3em !important; }
-  body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .9rem !important; }
-  body.fr.dk.olive:not(.ham) main { padding-top: 13rem !important; }
-  body.fr.dk.olive:not(.ham).home-carousel { --top: 10.1rem !important; }
-  body.fr.dk.olive:not(.ham).home-carousel main { max-width: none; padding-top: var(--top) !important; padding-bottom: .5rem; }
-  body.fr.dk.olive:not(.ham) .cz-slides img { padding: 8px; max-width: 100%; max-height: 100%; }
-  body.fr.dk.olive:not(.ham) .cz-thumbs { margin-top: .5rem; }
-}
-@media (min-width: 1024px) {
-  body.fr.dk.olive:not(.ham) main:has(> .about) { padding-top: 10.5rem !important; }
-  body.fr.dk.olive:not(.ham) .about { max-width: 1180px !important; margin-top: 1.5rem; }
-  body.fr.dk.olive:not(.ham) .about:not(:has(> img[hidden])) > img { width: 100%; }
-}
-@media (min-width: 1024px) and (max-width: 1199px) { body.fr.dk.olive:not(.ham) .fr-word { font-size: 28px !important; } }
-/* Phones and tablets (Dec 29): the name on its own line, the menu under it, content starting just below the header's real height */
-@media (max-width: 1023px) {
-  body.fr.dk.olive:not(.ham) main { padding-top: calc(var(--hh, 190px) + 2.5rem) !important; }
-  body.fr.dk.olive:not(.ham).home-carousel { --top: calc(var(--hh, 190px) + 1.75rem) !important; }
-}
-@media (min-width: 601px) and (max-width: 1023px) {
-  body.fr.dk.olive:not(.ham) .site-header { padding-top: 3rem !important; padding-bottom: .75rem; }
-  body.fr.dk.olive:not(.ham) .nav { max-width: 660px !important; row-gap: 1.9rem !important; }
-  body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .94rem !important; }
-  /* the photo sized to its own width, with the photo and thumbnails centred between header and footer like on phones */
-  body.fr.dk.olive:not(.ham).home-carousel main { display: flex; flex-direction: column; justify-content: center; }
-  body.fr.dk.olive:not(.ham) .carousel { height: auto !important; min-height: 0; width: 100%; }
-  body.fr.dk.olive:not(.ham) .cz-stage { flex: none; }
-  body.fr.dk.olive:not(.ham) .cz-slides { height: min(64vw, calc(100svh - var(--top) - 9rem)); }
-}
-@media (max-width: 600px) {
-  body.fr.dk.olive:not(.ham).home-carousel { --top: calc(var(--hh, 160px) + 1.25rem) !important; }
-  body.fr.dk.olive:not(.ham) main { padding-top: calc(var(--hh, 160px) + 1.75rem) !important; }
-  body.fr.dk.olive:not(.ham) .nav { row-gap: 1.9rem !important; }
-  body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { width: 2.6rem; }
-  body.fr.dk.olive:not(.ham) .nav .slot a { font-size: .78rem !important; letter-spacing: .14em !important; }
-}
-/* no white flash when tapping on phones; a quiet accent ring only for keyboard focus (Chesley, Dec 29) */
-html:has(body.fr.dk.olive:not(.ham)), body.fr.dk.olive:not(.ham) * { -webkit-tap-highlight-color: transparent; }
-body.fr.dk.olive:not(.ham) :is(a, button):focus { outline: none; }
-body.fr.dk.olive:not(.ham) :is(a, button):focus-visible { outline: 1px solid var(--acc, rgba(240, 224, 190, .6)); outline-offset: 4px; }
-body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):active { background: rgba(34, 36, 24, .55) !important; }
-/* bigger tap area on the menu links without moving them */
-body.fr.dk.olive:not(.ham) .nav .slot a { position: relative; }
-body.fr.dk.olive:not(.ham) .nav .slot a::before { content: ""; position: absolute; inset: -14px -10px -10px; }
-/* the current page's underline: close under the word and only as wide as its letters; placed by the script in the page (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) .nav .slot a[aria-current="page"] { border-bottom-color: transparent !important; }
-html body.fr.dk.olive:not(.ham) .nav .slot a[aria-current="page"]::after { content: ""; position: absolute; height: 1px; background: currentColor; left: var(--ul-l, 0); right: var(--ul-r, .14em); top: var(--ul-t, 100%); }
-/* the email button and the copyright in a sans: the one paired with the logo font in the switcher, Jost elsewhere (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { font-family: var(--sans, "Jost"), "Jost", system-ui, sans-serif !important; font-weight: 400 !important; -webkit-text-stroke: 0 !important; }
-html body.fr.dk.olive:not(.ham) { --sans: "Jost"; }
-/* menu hover: a shade of the colour it already is, never white: a lighter accent, or a quieter cream without one (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) .nav .slot a { transition: color .2s; }
-html body.fr.dk.olive:not(.ham) .nav .slot a:hover { border-color: transparent !important; text-decoration: none !important; }
-@media (hover: hover) {
-  html body.fr.dk.olive:not(.ham):not(.acc-on) .nav .slot a:hover { color: #C6B998 !important; }
-  html body.fr.dk.olive.acc-on:not(.ham) .nav .slot a:hover { color: color-mix(in srgb, var(--acc) 74%, #fff) !important; }
-}
-/* everything that is not in the accent is the logo's cream (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) main :is(p, h1, .fr-l1, .fr-l2) { color: #F0E0BE !important; }
-html body.fr.dk.olive:not(.ham):not(.acc-on) :is(.nav .slot a:not(:hover), .cz-prev, .cz-next, .contact .button) { color: #F0E0BE !important; }
-/* contact page: the lines and the button start a fixed step under the menu, on every screen height (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) main:has(> .contact) { justify-content: flex-start !important; padding-top: calc(var(--hh, 136px) + 4rem) !important; }
-html body.fr.dk.olive:not(.ham) main > .contact { margin-top: 0 !important; }
-@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) main:has(> .contact) { padding-top: calc(var(--hh, 157px) + 2.75rem) !important; } }
-/* the sans spaced out just a little (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { letter-spacing: .07em !important; }
-/* that sans is Federo, with every logo font: thick-thin and a little odd, like the logo fonts (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .contact .button, html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small * { font-family: "Federo", "Jost", sans-serif !important; }
-html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button { font-size: .95rem !important; }
-html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small { font-size: .84rem !important; }
-/* copyright a lighter, quieter tint of the cream (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small * { color: rgba(240, 224, 190, .62) !important; }
-/* oval: the inner line lighter than the outer (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) .fr-bm::before { border-color: rgba(240, 224, 190, .45); }
-/* menu letters a touch further apart (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) .nav .slot a { letter-spacing: .29em !important; }
-@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .nav .slot a { letter-spacing: .18em !important; } }
-/* carousel arrows on a clear green, not near-black (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(60, 66, 36, .2) !important; }
-html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):hover { background: rgba(90, 97, 57, .4) !important; }
-/* copyright smaller than the towns (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .7rem !important; }
-@media (max-width: 600px) { html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .65rem !important; } }
-@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(60, 66, 36, .28) !important; text-shadow: 0 0 5px rgba(34, 38, 26, .75); } }  /* over the photo, so the arrow stays readable */
-/* phones: the logo a little higher, everything under it following (Chesley, Dec 29) */
-@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .site-header { padding-top: 2rem !important; } }
-/* footer text bigger; the copyright still a step under the towns (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) .fr-foot-links .fr-place { font-size: .96rem !important; }
-html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .84rem !important; }
-@media (max-width: 600px) {
-  html body.fr.dk.olive:not(.ham) .fr-foot-links .fr-place { font-size: .88rem !important; }
-  html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small { font-size: .78rem !important; }
-}
-/* no dark footer: the page olive all the way down (Chesley, Dec 29) */
-html:has(body.fr.dk.olive:not(.ham):not(.x)), html body.fr.dk.olive:not(.ham):not(.x) { background: #4A4C2F !important; }
-html body.fr.dk.olive:not(.ham):not(.x) .site-footer.fr-foot { background: transparent !important; }
-@media (min-width: 1024px) { html body.fr.dk.olive:not(.ham) .cz-prev { transition: left .3s ease, background .2s; } html body.fr.dk.olive:not(.ham) .cz-next { transition: right .3s ease, background .2s; } }
-/* desktop: a bigger photo, closer under the logo; the logo a touch higher to give it room; arrows always beside the photo (Chesley, Dec 29) */
-@media (min-width: 1024px) {
-  html body.fr.dk.olive:not(.ham) .site-header { padding-top: 3.1rem !important; }
-  html body.fr.dk.olive:not(.ham).home-carousel .site-header { padding-bottom: 2.5rem !important; }
-  html body.fr.dk.olive:not(.ham).home-carousel { --top: var(--hh, 8.2rem) !important; }  /* the same space under the logo as above it */
-  html body.fr.dk.olive:not(.ham) .cz-slides img { max-width: calc(100% - 116px); }
-  html body.fr.dk.olive:not(.ham) .cz-thumbs { margin-top: .4rem; }
-  html body.fr.dk.olive:not(.ham) main:has(> .about) { padding-top: 10.2rem !important; }
-}
-/* phones, home: the footer follows right under the thumbnails instead of sitting at the bottom of the screen (Chesley, Dec 29) */
-@media (max-width: 600px) {
-  html body.fr.dk.olive:not(.ham).home-carousel main { flex: 0 0 auto; justify-content: flex-start; padding-bottom: .75rem !important; }
-  html body.fr.dk.olive:not(.ham).home-carousel .site-footer.fr-foot { padding-top: 1.1rem !important; }
-}
-/* phones: the photo a little higher (Chesley, Dec 29) */
-@media (max-width: 600px) { html body.fr.dk.olive:not(.ham).home-carousel { --top: calc(var(--hh, 145px) + .8rem) !important; } html body.fr.dk.olive:not(.ham).home-carousel main { padding-top: var(--top) !important; } }
-/* phones: smaller arrows on smaller squares; the tap area stays finger-sized (Chesley, Dec 29) */
-@media (max-width: 600px) {
-  html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { width: 1.75rem !important; height: 2.4rem !important; font-size: 1.3rem !important; }
-  html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next)::after { content: ""; position: absolute; inset: -12px; }
-}
-/* contact: the footer follows the email button instead of sitting at the bottom of the screen (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham) main:has(> .contact) { flex: 0 0 auto !important; min-height: 0 !important; padding-bottom: 2.5rem !important; }
-@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) main:has(> .contact) { padding-bottom: 4rem !important; } }
-/* with an accent on, the whole footer takes it; the accents themselves are the lighter versions (Chesley, Dec 29) */
-html body.fr.dk.olive.acc-on:not(.ham) .site-footer { --fa: var(--acc); }
-html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-footer :is(.fr-place, .fr-bm, .fr-bm *) { color: var(--fa) !important; border-color: var(--fa) !important; }
-html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-footer .fr-bm text { fill: var(--fa) !important; }
-html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-footer .fr-bm { border-color: var(--fa) !important; }
-html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-footer .fr-bm::before { border-color: color-mix(in srgb, var(--fa) 45%, transparent) !important; }
-html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .fr-foot-links :is(small, small *) { color: color-mix(in srgb, var(--fa) 72%, transparent) !important; }
-/* desktop: the footer closer to the content on every page (Chesley, Dec 29) */
-@media (min-width: 1024px) {
-  html body.fr.dk.olive:not(.ham) main { flex: 0 0 auto !important; }
-  html body.fr.dk.olive:not(.ham).home-carousel main { padding-bottom: 1.1rem !important; }
-  html body.fr.dk.olive:not(.ham) main:has(> :is(.about, .contact)) { padding-bottom: 0 !important; }
-  html body.fr.dk.olive:not(.ham) main > .about { margin-bottom: 3.25rem !important; }
-  html body.fr.dk.olive:not(.ham) main > .contact { margin-bottom: 3.25rem !important; }
-  html body.fr.dk.olive:not(.ham) .site-footer.fr-foot { padding-top: 1.25rem !important; }
-}
-@media (max-width: 600px) { html body.fr.dk.olive:not(.ham) .fr-bm { --h: 70px !important; } }  /* phones: the oval a little smaller (Chesley, Dec 29) */
-@media (min-width: 601px) { html body.fr.dk.olive:not(.ham) .fr-bm { --h: 84px !important; } }  /* desktop: the oval smaller (Chesley, Dec 29) */
-/* footer content in a soft sage, the page's own olive hue made pale; the same with every accent (Chesley, Dec 29) */
-html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z):not(.w):not(.v) .site-footer { --fa: #B9BA96 !important; }
-html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z):not(.w):not(.v) .site-footer :is(.fr-place, .fr-bm, .fr-bm *, .fr-foot-links small, .fr-foot-links small *) { color: var(--fa) !important; border-color: var(--fa) !important; }
-html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z):not(.w):not(.v) .site-footer .fr-bm text { fill: var(--fa) !important; }
-html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z):not(.w):not(.v) .site-footer .fr-bm::before { border-color: color-mix(in srgb, var(--fa) 55%, transparent) !important; }
-html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z):not(.w):not(.v):not(.u) .fr-foot-links :is(small, small *) { color: color-mix(in srgb, var(--fa) 80%, transparent) !important; }

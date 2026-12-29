@@ -1,0 +1,167 @@
+/* Bailey McAllister Interiors, olive design: fits the name, menu and BM monogram to the logo font, and places the
+   carousel arrows. The page is laid out by olive-site.css; this sets the values that depend on the font itself.
+   Loaded right after the header, so the name is in place before the rest of the page is drawn. */
+(() => {
+  const root = document.documentElement, $ = s => document.querySelector(s);
+  const nav = $(".nav"), header = $(".site-header"), brand = $(".brand"), name = $(".brand-name"), sub = $(".brand-sub");
+  const links = [...document.querySelectorAll(".nav-link")];
+  const screen = { phone: matchMedia("(max-width: 600px)"), desk: matchMedia("(min-width: 1024px)"), wide: matchMedia("(min-width: 1200px)") };
+  const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const clamp = (lo, v, hi) => Math.max(lo, Math.min(hi, v));
+  const px = (el, prop, v) => el.style.setProperty(prop, v + "px"), em = (el, prop, v) => el.style.setProperty(prop, v + "em");
+  const setVar = (k, v) => root.style.setProperty(k, v);
+
+  /* Each logo font, measured ahead of time so a stand-in font is never measured while the page loads:
+     [stem, hairline] as a share of capital height, then [letter gap, width of H, word space, capital height] in em */
+  const FONTS = {
+    "Aginers": [.0571, .0143, .105, .265, .225, .7], "Antic Didone": [.0929, .0214, .2, .465, .299, .7],
+    "Arapey": [.1349, .0476, .195, .455, .25, .63], "Astrel Madesly": [.125, .0125, .21, .455, .3, .8],
+    "Atavian": [.1739, .0248, .2, .58, .4, .81], "Clayze": [.1232, .0145, .155, .48, .144, .69],
+    "Clustery Royals": [.0634, .0141, .12, .305, .208, .71], "Elegance Natural Valentine": [.1029, .0147, .12, .355, .15, .68],
+    "Emofera": [.1049, .007, .155, .4, .296, .72], "GC Saphone": [.1111, .0347, .18, .49, .25, .72],
+    "Italiana": [.1214, .0071, .1, .49, .299, .7], "Kalnia": [.162, .0211, .23, .58, .343, .71],
+    "Mayfest": [.0714, .0286, .2, .46, .26, .7], "Mefiko": [.0929, .0214, .2, .48, .331, .7],
+    "Mellos": [.1214, .0071, .155, .53, .332, .7], "Morlisse": [.0992, .0305, .145, .425, .248, .66],
+    "Oranienbaum": [.1214, .0286, .21, .375, .24, .7], "Rosehot": [.1286, .0143, .15, .525, .4, .7],
+    "Roxie Rossa": [.1, .0143, .185, .52, .358, .7], "Rozade": [.1071, .0143, .115, .42, .275, .7],
+    "Sellendra": [.1571, .0143, .17, .48, .326, .7], "Transcity": [.2248, .062, .09, .505, .156, .65],
+    "TRT Glanore": [.1143, .0143, .115, .32, .26, .7], "Vidaloka": [.1786, .0429, .22, .515, .2261, .7],
+    "Vielotta": [.1544, .0294, .125, .43, .15, .68], "Willow Starlion": [.1357, .0286, .185, .41, .25, .7],
+    "Zaslia": [.0571, .0071, .215, .38, .145, .7],
+  };
+  /* Exceptions by eye: "Interiors" drawn larger, the name larger on phones, or tighter letters */
+  const TWEAKS = { "Clustery Royals": { sub: 1.3 }, "Aginers": { sub: 1.3, phone: 1.15 }, "Transcity": { tight: true } };
+  const ITALIANA = FONTS.Italiana, ITALIANA_WIDTH = 9.633;  // the name's width in Italiana, in em, before any extra word space
+  const JOST_CAPS = .7;  // the menu, town and contact sizes in the stylesheet are written for this capital height
+
+  /* A font missing from the list is measured from the letters HH, 200px tall */
+  const measure = (family, weight) => {
+    const W = 640, base = 210, c = pen.canvas; c.width = W; c.height = 240;
+    pen.font = `${weight} 200px ${family}`; pen.fillText("HH", 20, base);
+    const m = pen.measureText("H"), cap = m.actualBoundingBoxAscent || 140;
+    const runs = (x, y, w, h) => { const d = pen.getImageData(x, y, w, h).data, out = []; let on = false;
+      for (let i = 0; i < d.length / 4; i++) { const ink = d[i * 4 + 3] > 127; if (ink && !on) out.push([i, i]); if (ink) out[out.length - 1][1] = i; on = ink; }
+      return out; };
+    const row = runs(0, Math.round(base - cap * .25), W, 1), len = r => r[1] - r[0] + 1;
+    const bar = runs(Math.round(20 + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2), Math.round(base - cap * .85), 1, Math.round(cap * .7))[0];
+    return [row[0] ? len(row[0]) / cap : .1, bar ? len(bar) / cap : .06, row[2] ? (row[2][0] - row[1][1] - 1) / 200 : .1,
+      row[1] ? (row[1][1] - row[0][0] + 1) / 200 : .6, pen.measureText(" ").width / 200, cap / 200];
+  };
+
+  /* Where the browser really puts the baseline of an element's text */
+  const baseline = el => { const z = document.createElement("i"); z.style.cssText = "display:inline-block"; el.append(z);
+    const y = z.getBoundingClientRect().bottom; z.remove(); return y; };
+  /* Trim an element to its capitals, `gap` px under whatever is above it */
+  const trim = (el, cap, gap) => { el.style.marginTop = el.style.marginBottom = "";
+    const box = el.getBoundingClientRect(), y = baseline(el);
+    px(el, "margin-top", gap - (y - cap - box.top)); px(el, "margin-bottom", y - box.bottom); };
+
+  const fit = () => {
+    const css = getComputedStyle(root), family = css.getPropertyValue("--logo").trim(), weight = css.getPropertyValue("--logo-w").trim();
+    const font = family.split(",")[0].replace(/["']/g, "").trim(), tweak = TWEAKS[font] || {};
+    const [stem, hair, gap, hWidth, space, cap] = FONTS[font] || measure(family, weight);
+    const phone = screen.phone.matches, desk = screen.desk.matches;
+    const pad = getComputedStyle(nav), room = nav.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+
+    // The same spacing by eye in every font: gaps matched to Italiana's, scaled to how wide the letters are; tighter on phones
+    const scale = hWidth / ITALIANA[3], open = by => (ITALIANA[2] + by) * scale - gap;
+    const letters = phone ? clamp(.01, open(.05), tweak.tight ? .02 : .055) : tweak.tight ? .05 : clamp(.045, open(.1), .14);
+    const words = clamp(-.05, (ITALIANA[4] + (phone ? .112 : .212)) * scale - space - letters, phone ? .06 : tweak.tight ? .1 : .18);
+    const subLetters = clamp(phone ? .05 : .08, open(phone ? .13 : .22), phone || tweak.tight ? .13 : .3);
+    em(name, "letter-spacing", letters); em(name, "word-spacing", words);
+    em(sub, "letter-spacing", subLetters); em(sub, "padding-left", subLetters);
+
+    // The same visual size in every font: the name covers as much area as it would in Italiana, never wider than the menu
+    const italiana = ITALIANA_WIDTH + words;
+    const size0 = desk ? (screen.wide.matches ? 33 : 28) : phone ? clamp(16, .8 * room / italiana, 150) : Math.min(48, .6 * room / italiana);
+    px(brand, "font-size", 100);
+    const width = name.getBoundingClientRect().width / 100;
+    let size = size0 * Math.sqrt(italiana * ITALIANA[5] / (width * cap));
+    if (phone) size *= tweak.phone || 1;
+    if (!desk) size = Math.min(size, room / width);
+    px(brand, "font-size", size);
+
+    // "Interiors" at a fixed height and distance under the name, so nothing moves when the font changes
+    const ref = size0 * ITALIANA[5], subCap = ref * (desk ? .55 : .62) * (tweak.sub || 1), below = .55 * ref + 3;
+    px(sub, "font-size", subCap / cap);
+    trim(name, size * cap, 0); trim(sub, subCap, below);
+    px(brand, "height", ref + below + subCap);
+
+    // Thin fonts get a hairline outline: stems at least 13% of the capital height, hairlines at least 5%
+    const thick = clamp(0, Math.max(.13 - stem, .05 - hair), .045);
+    name.style.webkitTextStrokeWidth = thick * ref + "px"; sub.style.webkitTextStrokeWidth = thick * subCap + "px";
+    setVar("--thick", thick); setVar("--fit", JOST_CAPS / cap);
+
+    // Phones and tablets: the menu fills its row evenly without wrapping
+    setVar("--menu-fit", 1);
+    if (!desk) { const row = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0), up = phone ? clamp(1, .79 * room / row, 1.25) : 1;
+      setVar("--menu-fit", Math.min(up, .86 * room / row)); }
+
+    // Underline: from the first letter's ink to the last's, 4px under the baseline
+    links.filter(a => a.hasAttribute("aria-current")).forEach(a => {
+      const s = getComputedStyle(a), t = a.textContent.trim().toUpperCase(); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      const first = pen.measureText(t[0]), last = pen.measureText(t.at(-1));
+      px(a, "--line-left", -first.actualBoundingBoxLeft); px(a, "--line-right", parseFloat(s.letterSpacing) + last.width - last.actualBoundingBoxRight);
+      px(a, "--line-top", baseline(a) - a.getBoundingClientRect().top + 4); });
+
+    // Desktop: the menu centered on the name's capitals
+    setVar("--menu-shift", "0px");
+    if (desk) setVar("--menu-shift", (baseline(name) - size * cap / 2) - (baseline(links[0]) - parseFloat(getComputedStyle(links[0]).fontSize) * cap / 2) + "px");
+    setVar("--header", header.offsetHeight + "px");
+    monogram(family, weight);
+  };
+
+  /* BM: B high on the left, M low on the right, centered on their ink. Drawn in the footer oval and as the browser-tab icon */
+  const letters = (unit, family, weight) => {
+    const ink = (ch, size) => { pen.font = `${weight} ${size}px ${family}`; const m = pen.measureText(ch);
+      return { size, l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, t: m.actualBoundingBoxAscent, b: m.actualBoundingBoxDescent }; };
+    const B = ink("B", .34 * unit), M = ink("M", .3 * unit), x = B.r - .035 * unit + M.l, y = .12 * unit;
+    const left = Math.min(-B.l, x - M.l), right = Math.max(B.r, x + M.r), top = Math.min(-B.t, y - M.t), bottom = Math.max(B.b, y + M.b);
+    return { B: B.size, M: M.size, x, y, w: right - left, h: bottom - top, cx: (left + right) / 2, cy: (top + bottom) / 2 };
+  };
+  let icon;
+  const monogram = (family, weight) => {
+    const oval = $(".monogram"); if (!oval) return;
+    const W = oval.clientWidth, H = oval.clientHeight;
+    let g = letters(H * 1.16, family, weight);
+    const reach = Math.hypot(g.w / W, g.h / H) / .91;  // 1 = touching the inner line
+    if (reach > .9) g = letters(H * 1.16 * .9 / reach, family, weight);
+    const x = W / 2 - g.cx, y = H / 2 - g.cy;
+    oval.innerHTML = `<svg width="${W}" height="${H}" fill="currentColor"><text x="${x}" y="${y}" font-size="${g.B}">B</text><text x="${x + g.x}" y="${y + g.y}" font-size="${g.M}">M</text></svg>`;
+
+    const c = document.createElement("canvas"), p = c.getContext("2d"), i = letters(100, family, weight), k = 60 / Math.max(i.w, i.h);
+    c.width = c.height = 64; p.fillStyle = "#4A4C2F"; p.setTransform(k, 0, 0, k, 32 - k * i.cx, 32 - k * i.cy);
+    p.font = `${weight} ${i.B}px ${family}`; p.fillText("B", 0, 0); p.font = `${weight} ${i.M}px ${family}`; p.fillText("M", i.x, i.y);
+    if (!icon) { document.querySelectorAll('link[rel="icon"]').forEach(l => l.remove()); icon = document.createElement("link"); icon.rel = "icon"; document.head.append(icon); }
+    icon.href = c.toDataURL();
+  };
+
+  /* Fit now, and again whenever the answer could change: a font arrives (the name changes size), or the window does */
+  fit();
+  new ResizeObserver(fit).observe(name);
+  document.fonts.addEventListener("loadingdone", fit);
+  addEventListener("resize", fit);
+
+  addEventListener("DOMContentLoaded", () => {
+    fit();
+    document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());
+
+    /* Desktop: the arrows sit just outside whichever photo is showing */
+    const stage = $(".cz-stage"), slides = $(".cz-slides"); if (!stage) return;
+    const prev = $(".cz-prev"), next = $(".cz-next"), GAP = 10;
+    const place = () => {
+      if (!screen.desk.matches) { prev.style.left = next.style.right = ""; return; }
+      const photo = slides.querySelector(".on")?.getBoundingClientRect(), box = stage.getBoundingClientRect(); if (!photo || photo.width < 60) return;
+      px(prev, "left", Math.max(0, photo.left - box.left - prev.offsetWidth - GAP)); px(next, "right", Math.max(0, box.right - photo.right - next.offsetWidth - GAP)); };
+    const sizes = new ResizeObserver(place); sizes.observe(stage);
+    new MutationObserver(() => { slides.querySelectorAll("img").forEach(i => sizes.observe(i)); place(); })
+      .observe(slides, { subtree: true, childList: true, attributeFilter: ["class"] });
+  });
+
+  /* Preview only: the second photo in the gallery shows first */
+  const get = window.fetch;
+  window.fetch = async (url, options) => { const res = await get(url, options);
+    if (!String(url).startsWith("content/gallery.json")) return res;
+    const data = await res.json(); if (data.photos?.length > 1) data.photos.unshift(data.photos.splice(1, 1)[0]);
+    return new Response(JSON.stringify(data)); };
+})();
