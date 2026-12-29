@@ -311,7 +311,7 @@ body.fr.dk.olive:not(.ham) .site-footer.fr-foot { background: #2D2F20 !important
 body.fr.dk.olive:not(.ham) .button { background: #2D2F20 !important; border-color: #2D2F20 !important; }
 /* one logo font (Dec 29): the name, Interiors, the About text and the footer BM all follow --logo */
 body.fr.dk.olive { --logo: "Italiana", "Instrument Serif", serif; --logo-w: 400; }
-body.fr.dk.olive:not(.ham) .fr-name { font-family: var(--logo) !important; letter-spacing: .04em !important; }
+body.fr.dk.olive:not(.ham) .fr-name { font-family: var(--logo) !important; letter-spacing: .052em !important; word-spacing: .16em; }
 body.fr.dk.olive:not(.ham) .about [data-field="about_text"] p { font-family: var(--logo) !important; font-weight: var(--logo-w) !important; font-size: 1.12em; line-height: 1.6; letter-spacing: .01em; }
 body.fr.dk.olive .fr-bm { display: none; }
 body.fr.dk.olive:not(.ham) .fr-foot-logo img { display: none !important; }

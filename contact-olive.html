@@ -15,15 +15,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@300;400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&display=swap">
-<link rel="stylesheet" href="olive.css?v=758a71ba-12291732"></head>
+<link rel="stylesheet" href="olive.css?v=83595ce0-12291737"></head>
 <body class="fr dk olive">
 <!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
 <header class="site-header">
   <nav class="nav">
-    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=758a71ba-12291732">Home</a></span>
-    <span class="slot"><a href="about-olive.html?v=758a71ba-12291732">About</a></span></span>
-    <a class="logo fr-logo fr-word" href="preview-olive.html?v=758a71ba-12291732"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
-    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=758a71ba-12291732" aria-current="page">Contact</a></span>
+    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=83595ce0-12291737">Home</a></span>
+    <span class="slot"><a href="about-olive.html?v=83595ce0-12291737">About</a></span></span>
+    <a class="logo fr-logo fr-word" href="preview-olive.html?v=83595ce0-12291737"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
+    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=83595ce0-12291737" aria-current="page">Contact</a></span>
     <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
   </nav>
 </header>
@@ -35,7 +35,7 @@
 </section>
 </main>
 <footer class="site-footer fr-foot">
-  <a class="fr-foot-logo" href="preview-olive.html?v=758a71ba-12291732"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
+  <a class="fr-foot-logo" href="preview-olive.html?v=83595ce0-12291737"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
   <div class="fr-foot-links">
     <span class="fr-place">Bedford, NY</span>
     <span class="fr-place">Hyannis Port, MA</span>
@@ -61,27 +61,33 @@
     const nm = w.querySelector(".fr-name"), fam = getComputedStyle(nm).fontFamily, wt = getComputedStyle(nm).fontWeight;
     // Italiana's size here: what the page would use for it
     const saved = [...sp].map(e => [e.style.getPropertyValue("font-family"), e.style.getPropertyPriority("font-family"), e.style.getPropertyValue("letter-spacing"), e.style.getPropertyPriority("letter-spacing")]);
-    sp.forEach(e => e.style.setProperty("font-family", '"Italiana", serif', "important")); nm.style.setProperty("letter-spacing", ".04em", "important");
+    sp.forEach(e => e.style.setProperty("font-family", '"Italiana", serif', "important")); nm.style.setProperty("letter-spacing", ".052em", "important");
     const w0 = spanW(sp);
     sp.forEach((e, j) => { e.style.setProperty("font-family", saved[j][0], saved[j][1]); e.style.setProperty("letter-spacing", saved[j][2], saved[j][3]); });
     const desk = matchMedia("(min-width: 761px)").matches, mid = matchMedia("(max-width: 960px)").matches;
     const s0 = desk ? (mid ? 26 : 33) : Math.max(16, Math.min(cap, 80 * avail / w0));
     let px = s0 * capH('"Italiana", serif', 400) / capH(fam, wt);            // same cap height as Italiana
     px = Math.min(px, s0 * w0 * (desk ? 1 : 1.12) / width, desk ? 1e9 : 100 * avail / width);
+    px *= parseFloat(document.body.dataset.big) || 1;
     if (!desk) px = Math.min(px * (parseFloat(document.body.dataset.mob) || 1), 100 * avail / width); // never much wider than Italiana, never past the menu
     w.style.setProperty("font-size", px + "px", "important");
     document.body.style.setProperty("--wm", s0 + "px"); document.body.style.setProperty("--nw", (width * px / 100) + "px");
-    // desktop: line the menu up with the middle of the name's capitals, not the middle of the two-line lockup
-    const sides = document.querySelectorAll(".nav .fr-side"), link = document.querySelector(".nav .fr-side a");
-    sides.forEach(e => e.style.transform = "");
-    if (!desk || !link) return;
-    const capMid = el => { const c = getComputedStyle(el), fs = parseFloat(c.fontSize); cv.font = `${c.fontWeight} ${fs}px ${c.fontFamily}`;
+    // baseline and cap height of an element's text, from the font's own metrics
+    const met = el => { const c = getComputedStyle(el), fs = parseFloat(c.fontSize); cv.font = `${c.fontWeight} ${fs}px ${c.fontFamily}`;
       const m = cv.measureText("H"), asc = m.fontBoundingBoxAscent, des = m.fontBoundingBoxDescent, r = el.getBoundingClientRect();
       const top = r.top + parseFloat(c.paddingTop) + parseFloat(c.borderTopWidth);
       const lh = c.lineHeight === "normal" ? asc + des : parseFloat(c.lineHeight);
       const base = c.display.startsWith("inline") && c.display !== "inline-block" ? top + asc : top + (lh - asc - des) / 2 + asc;
-      return base - m.actualBoundingBoxAscent / 2; };
-    const d = capMid(nm) - capMid(link); sides.forEach(e => e.style.transform = `translateY(${d}px)`); };
+      return { base, cap: m.actualBoundingBoxAscent }; };
+    // the same gap under the name for every font: Erode's, 0.74 of the name's cap height (Chesley, Dec 29)
+    const it = w.querySelector(".fr-int");
+    if (it) { it.style.removeProperty("margin-top"); const a = met(nm), b = met(it), gap = (b.base - b.cap) - a.base;
+      it.style.setProperty("margin-top", (parseFloat(getComputedStyle(it).marginTop) + .74 * a.cap - gap) + "px", "important"); }
+    // desktop: the menu sits on the name's baseline
+    const sides = document.querySelectorAll(".nav .fr-side"), link = document.querySelector(".nav .fr-side a");
+    sides.forEach(e => e.style.transform = "");
+    if (!desk || !link) return;
+    const d = met(nm).base - met(link).base;  // the menu shares the name's baseline (Chesley, Dec 29) sides.forEach(e => e.style.transform = `translateY(${d}px)`); };
   const go = () => (document.fonts ? document.fonts.load('400 40px "Italiana"').then(fit, fit) : fit());
   fit(); go(); if (document.fonts) document.fonts.ready.then(go); addEventListener("resize", go); })();</script>
 <script>/* footer BM and favicon drawn in the logo font (Chesley, Dec 29): B high-left, M low-right, the pair centered on its ink */
