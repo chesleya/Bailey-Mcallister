@@ -478,3 +478,12 @@ html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-foo
 html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-footer .fr-bm { border-color: var(--fa) !important; }
 html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .site-footer .fr-bm::before { border-color: color-mix(in srgb, var(--fa) 45%, transparent) !important; }
 html body.fr.dk.olive.acc-on:not(.ham):not(.x):not(.y):not(.z):not(.w) .fr-foot-links :is(small, small *) { color: color-mix(in srgb, var(--fa) 72%, transparent) !important; }
+/* desktop: the footer closer to the content on every page (Chesley, Dec 29) */
+@media (min-width: 1024px) {
+  html body.fr.dk.olive:not(.ham) main { flex: 0 0 auto !important; }
+  html body.fr.dk.olive:not(.ham).home-carousel main { padding-bottom: 1.1rem !important; }
+  html body.fr.dk.olive:not(.ham) main:has(> :is(.about, .contact)) { padding-bottom: 0 !important; }
+  html body.fr.dk.olive:not(.ham) main > .about { margin-bottom: 3.25rem !important; }
+  html body.fr.dk.olive:not(.ham) main > .contact { margin-bottom: 3.25rem !important; }
+  html body.fr.dk.olive:not(.ham) .site-footer.fr-foot { padding-top: 1.25rem !important; }
+}
