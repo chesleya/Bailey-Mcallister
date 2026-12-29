@@ -74,3 +74,7 @@ body.fr.dk.olive .fr-foot-links .ham-foot-nav a { font-family: "Jost", system-ui
   text-transform: uppercase; letter-spacing: .32em !important; padding-left: .32em; color: rgba(224, 217, 203, .55) !important; text-decoration: none; }
 body.fr.dk.olive .fr-foot-links .ham-foot-nav a:hover { color: rgba(224, 217, 203, .9) !important; text-decoration: none; }
 @media (max-width: 600px) { body.fr.dk.olive .fr-foot-links .ham-foot-nav { gap: 1.8rem; } body.fr.dk.olive .fr-foot-links .ham-foot-nav a { font-size: .7rem !important; letter-spacing: .26em !important; } }
+/* footer stacked in one column, even space at the bottom */
+body.fr.dk.olive .fr-foot-links .ham-foot-nav { flex-direction: column; align-items: center; gap: .65rem !important; margin: .35rem 0 0 !important; }
+body.fr.dk.olive.ham .site-footer.fr-foot { padding-bottom: calc(1.75rem + env(safe-area-inset-bottom)) !important; }
+body.fr.dk.olive.ham .fr-foot-links small { margin-top: .35rem !important; }
