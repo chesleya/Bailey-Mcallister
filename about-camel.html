@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="images/bm-dk-apple-touch-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
 <style>
 /* Fraunces preview: headings, menu, footer and buttons in Fraunces (soft, wonky), body stays EB Garamond. */
@@ -151,6 +151,23 @@ body.fr.dk.camel { --bg: #C48F55; --mat: #B57F47; }
 body.fr.dk.camel .cz-prev, body.fr.dk.camel .cz-next { background: rgba(181, 127, 71, .65); }
 body.fr.dk.camel :is(.cz-prev, .cz-next):hover { background: rgba(181, 127, 71, .9); }
 body.fr.dk.camel .lightbox { background: rgba(196, 143, 85, .97); }
+</style>
+<style>
+/* Olive and camel (Dec 29): Instrument Serif, a tall narrow high-contrast serif, for menu, headlines and footer; italic as the flourish */
+body.fr.dk:is(.olive, .camel) { --head: "Instrument Serif", "Times New Roman", serif; }
+body.fr.dk:is(.olive, .camel) :is(.nav .slot a, h1, .site-footer, .site-footer small, .site-footer .loc, .button, .fr-n, .contact p .fr-l1) {
+  font-family: var(--head); font-variation-settings: normal; font-weight: 400; }
+body.fr.dk:is(.olive, .camel) .nav .slot a { font-size: 1.3rem; letter-spacing: .14em; }
+body.fr.dk:is(.olive, .camel) .contact p .fr-l1 { font-size: 2.6rem; line-height: 1.1; font-weight: 400; letter-spacing: .01em; }
+body.fr.dk:is(.olive, .camel) .contact p .fr-l1 em { font-style: italic; }
+body.fr.dk:is(.olive, .camel) .button { font-size: 1.15rem; letter-spacing: .06em; font-weight: 400; }
+body.fr.dk:is(.olive, .camel) .site-footer { font-size: 1.1rem; letter-spacing: .04em; }
+body.fr.dk:is(.olive, .camel) :is(.site-footer small, .site-footer .loc) { font-size: 1rem; }
+@media (max-width: 600px) {
+  body.fr.dk:is(.olive, .camel) .nav .slot a { font-size: 1.08rem; letter-spacing: .1em; }
+  body.fr.dk:is(.olive, .camel) .contact p .fr-l1 { font-size: 2.1rem; }
+}
+@media (max-width: 380px) { body.fr.dk:is(.olive, .camel) .nav .slot a { font-size: .98rem; letter-spacing: .07em; } }
 </style>
 <style>
 /* Camel ground (Dec 29): deep olive type and logo, olive accents, crisper Fraunces */
