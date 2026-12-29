@@ -9,11 +9,11 @@ body.fr.dk.olive.ham.home-carousel { --top: calc(3.25rem + var(--wm, 64px) + 2.2
 .ham-menu { position: fixed; inset: 0; z-index: 40; background: #22261A; display: flex; align-items: center; justify-content: center; }
 .ham-menu[hidden] { display: none; }
 .ham-menu nav { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
-.ham-menu nav a { font-family: "Jost", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .28em; font-size: 1.15rem;
+body.fr.dk.olive .ham-menu nav a { font-family: "Jost", system-ui, sans-serif !important; text-transform: uppercase; letter-spacing: .28em; font-size: 1.15rem;
   color: #F6F0E5; text-decoration: none; padding-left: .28em; }
 .ham-menu nav a[aria-current="page"], .ham-menu nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .ham-close { position: absolute; top: 1.25rem; right: clamp(1.1rem, 3vw, 2.25rem); width: 44px; height: 44px; border: 0; background: none;
-  color: #F6F0E5; font: 300 2.4rem/1 "Jost", sans-serif; cursor: pointer; }
+  color: #F6F0E5; font: 300 2.4rem/1 "Jost", sans-serif !important; cursor: pointer; }
 /* Home: one photo filling the screen, the name over it */
 body.fr.dk.olive.ham.ham-home .site-header { background: linear-gradient(rgba(20,22,14,.72), rgba(20,22,14,.35) 60%, rgba(20,22,14,0)) !important; padding-bottom: 3.5rem !important; }
 body.fr.dk.olive.ham.ham-home main { padding: 0 !important; max-width: none !important; width: 100%; }
