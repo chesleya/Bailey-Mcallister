@@ -97,7 +97,7 @@
         + `<text x="${g.mx + ox}" y="${g.my + oy}" font-size="${g.sM}" style="font-family:${f.replace(/"/g, "'")};font-weight:${w}">M</text></svg>`;
     }
     const S = 64, g = lay(100, f, w), k = (S - 4) / Math.max(g.R - g.L, g.D - g.T);
-    cv.width = cv.height = S; cx.clearRect(0, 0, S, S); cx.fillStyle = "#2D2F20";
+    cv.width = cv.height = S; cx.clearRect(0, 0, S, S); cx.fillStyle = "#4A4C2F";
     const ox = S / 2 - k * (g.L + g.R) / 2, oy = S / 2 - k * (g.T + g.D) / 2;
     cx.font = `${w} ${g.sB * k}px ${f}`; cx.fillText("B", ox + k * g.bx, oy + k * g.by);
     cx.font = `${w} ${g.sM * k}px ${f}`; cx.fillText("M", ox + k * g.mx, oy + k * g.my);
