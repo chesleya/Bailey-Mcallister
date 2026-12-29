@@ -327,6 +327,8 @@ body.fr.dk.olive .cz-thumbs img { width: auto !important; aspect-ratio: 1 / 1; o
 body.fr.dk.olive:not(.ham) .fr-word { color: #F0E0BE !important; }  /* a richer cream for the name (Dec 29) */
 body.fr.dk.olive:not(.ham) .fr-foot-logo { margin-bottom: .6rem; }
 body.fr.dk.olive:not(.ham) .fr-foot-links small { opacity: .6; }
+body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { background: rgba(34, 36, 24, .45) !important; }
+body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next):hover { background: rgba(34, 36, 24, .7) !important; }
 body.fr.dk.olive:not(.ham) .fr-int { font-family: var(--logo) !important; font-size: .62em !important; letter-spacing: .22em !important; margin: .27em 0 0 !important; padding-left: .22em !important; }
 body.fr.dk.olive:not(.ham) main { padding-top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3.5rem) !important; }
 body.fr.dk.olive:not(.ham).home-carousel { --top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3rem) !important; }
