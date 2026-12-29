@@ -15,8 +15,8 @@ body.fr.dk.olive.ham.home-carousel { --top: calc(3.25rem + var(--wm, 64px) + 2.2
 .ham-close { position: absolute; top: 1.25rem; right: clamp(1.1rem, 3vw, 2.25rem); width: 44px; height: 44px; border: 0; background: none;
   color: #F6F0E5; font: 300 2.4rem/1 "Jost", sans-serif; cursor: pointer; }
 /* Home: one photo filling the screen, the name over it */
-body.fr.dk.olive.ham.ham-home .site-header { background: linear-gradient(rgba(20,22,14,.55), rgba(20,22,14,0)) !important; padding-bottom: 3rem !important; }
-body.fr.dk.olive.ham.ham-home main { padding: 0 !important; }
+body.fr.dk.olive.ham.ham-home .site-header { background: linear-gradient(rgba(20,22,14,.72), rgba(20,22,14,.35) 60%, rgba(20,22,14,0)) !important; padding-bottom: 3.5rem !important; }
+body.fr.dk.olive.ham.ham-home main { padding: 0 !important; max-width: none !important; width: 100%; }
 .ham-hero { height: 100svh; margin: 0; }
 .ham-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
 body.fr.dk.olive.ham.ham-home .site-footer.fr-foot { margin-top: 0 !important; }
