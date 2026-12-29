@@ -413,3 +413,5 @@ html body.fr.dk.olive:not(.ham):not(.acc-on) :is(.nav .slot a:not(:hover), .cz-p
 /* contact page: the lines and the button sit higher (Chesley, Dec 29) */
 @media (min-width: 1024px) { html body.fr.dk.olive:not(.ham) main > .contact { position: relative; top: calc(-1 * min(4.5rem, 9vh)); } }
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham) main > .contact { position: relative; top: calc(-1 * min(3rem, 6vh)); } }
+/* the sans is not spaced out (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { letter-spacing: .02em !important; }
