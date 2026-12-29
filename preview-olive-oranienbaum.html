@@ -15,17 +15,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@300;400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&display=swap">
-<link rel="stylesheet" href="olive.css?v=d75c942c-12291754"><style>@font-face { font-family: "Oranienbaum"; font-weight: 400; font-display: swap; src: url(fonts/indie/oranienbaum-400.woff2?v=1) format("woff2"); }</style>
+<link rel="stylesheet" href="olive.css?v=33656c36-12291805"><style>@font-face { font-family: "Oranienbaum"; font-weight: 400; font-display: swap; src: url(fonts/indie/oranienbaum-400.woff2?v=1) format("woff2"); }</style>
 <style>body.fr.dk.olive:not(.ham) { --logo: "Oranienbaum", serif; --logo-w: 400; } body.fr.dk.olive:not(.ham) .fr-name { font-family: "Oranienbaum", serif !important; font-style: normal !important; font-weight: 400 !important; font-variation-settings: normal !important; letter-spacing: calc(.02em + .012em) !important; } body.fr.dk.olive:not(.ham) .fr-int { font-family: "Oranienbaum", serif !important; font-style: normal !important; font-weight: 400 !important; font-variation-settings: normal !important; }</style>
 </head>
 <body class="home-carousel fr dk olive">
 <!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
 <header class="site-header">
   <nav class="nav">
-    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=d75c942c-12291754" aria-current="page">Home</a></span>
-    <span class="slot"><a href="about-olive.html?v=d75c942c-12291754">About</a></span></span>
-    <a class="logo fr-logo fr-word" href="preview-olive.html?v=d75c942c-12291754"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
-    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=d75c942c-12291754">Contact</a></span>
+    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=33656c36-12291805" aria-current="page">Home</a></span>
+    <span class="slot"><a href="about-olive.html?v=33656c36-12291805">About</a></span></span>
+    <a class="logo fr-logo fr-word" href="preview-olive.html?v=33656c36-12291805"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
+    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=33656c36-12291805">Contact</a></span>
     <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
   </nav>
 </header>
@@ -41,7 +41,7 @@
 </section>
 </main>
 <footer class="site-footer fr-foot">
-  <a class="fr-foot-logo" href="preview-olive.html?v=d75c942c-12291754"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
+  <a class="fr-foot-logo" href="preview-olive.html?v=33656c36-12291805"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
   <div class="fr-foot-links">
     <span class="fr-place">Bedford, NY</span>
     <span class="fr-place">Hyannis Port, MA</span>
@@ -76,14 +76,14 @@
     sp.forEach(e => e.style.setProperty("font-family", '"Italiana", serif', "important")); nm.style.setProperty("letter-spacing", ".052em", "important");
     const w0 = spanW(sp);
     sp.forEach((e, j) => { e.style.setProperty("font-family", saved[j][0], saved[j][1]); e.style.setProperty("letter-spacing", saved[j][2], saved[j][3]); });
-    const desk = matchMedia("(min-width: 761px)").matches, mid = matchMedia("(max-width: 960px)").matches;
-    const s0 = desk ? (mid ? 26 : 33) : Math.max(16, Math.min(cap, 80 * avail / w0));
-    let px = s0 * capH('"Italiana", serif', 400) / capH(fam, wt);            // same cap height as Italiana
-    px = Math.min(px, s0 * w0 * (desk ? 1 : 1.12) / width, desk ? 1e9 : 100 * avail / width);
-    px *= parseFloat(document.body.dataset.big) || 1;
-    if (!desk) px = Math.min(px * (parseFloat(document.body.dataset.mob) || 1), 100 * avail / width); // never much wider than Italiana, never past the menu
+    const desk = matchMedia("(min-width: 1024px)").matches, mid = matchMedia("(max-width: 1199px)").matches, phone = matchMedia("(max-width: 600px)").matches;
+    const s0 = desk ? (mid ? 28 : 33) : phone ? Math.max(16, Math.min(cap, 90 * avail / w0)) : Math.min(48, 60 * avail / w0);
+    // the same optical size for every font: the name covers the same area as Italiana's (width x cap height), never past the menu
+    let px = s0 * Math.sqrt((w0 * capH('"Italiana", serif', 400)) / (width * capH(fam, wt)));
+    if (!desk) px = Math.min(px, 100 * avail / width);
     w.style.setProperty("font-size", px + "px", "important");
-    document.body.style.setProperty("--wm", s0 + "px"); document.body.style.setProperty("--nw", (width * px / 100) + "px");
+    document.body.style.setProperty("--wm", s0 + "px");
+    const hd = document.querySelector(".site-header"); if (hd) requestAnimationFrame(() => document.body.style.setProperty("--hh", hd.offsetHeight + "px")); document.body.style.setProperty("--nw", (width * px / 100) + "px");
     // baseline and cap height of an element's text, from the font's own metrics
     const met = el => { const c = getComputedStyle(el), fs = parseFloat(c.fontSize); cv.font = `${c.fontWeight} ${fs}px ${c.fontFamily}`;
       const m = cv.measureText("H"), asc = m.fontBoundingBoxAscent, des = m.fontBoundingBoxDescent, r = el.getBoundingClientRect();
