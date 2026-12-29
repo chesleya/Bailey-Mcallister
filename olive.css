@@ -464,3 +464,8 @@ html body.fr.dk.olive:not(.ham):not(.x) .site-footer.fr-foot { background: trans
 }
 /* phones: the photo a little higher (Chesley, Dec 29) */
 @media (max-width: 600px) { html body.fr.dk.olive:not(.ham).home-carousel { --top: calc(var(--hh, 145px) + .8rem) !important; } html body.fr.dk.olive:not(.ham).home-carousel main { padding-top: var(--top) !important; } }
+/* phones: smaller arrows on smaller squares; the tap area stays finger-sized (Chesley, Dec 29) */
+@media (max-width: 600px) {
+  html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next) { width: 1.75rem !important; height: 2.4rem !important; font-size: 1.3rem !important; }
+  html body.fr.dk.olive:not(.ham) :is(.cz-prev, .cz-next)::after { content: ""; position: absolute; inset: -12px; }
+}
