@@ -117,4 +117,14 @@ h1 { font: 400 .8rem/1.4 "Jost", sans-serif; letter-spacing: .28em; text-transfo
 <article class="c"><span class="n">46</span><div class="lk" style="font-family: &quot;Kaisei Decol&quot;, serif; font-weight: 400; font-size: 0.9em"><span class="nm">Bailey McAllister</span><span class="it">Interiors</span></div><p class="lb">Kaisei Decol &middot; Font-Kai<small>OFL, free</small></p></article>
 <article class="c"><span class="n">47</span><div class="lk" style="font-family: &quot;Ysabeau Infant&quot;, serif; font-weight: 300; font-size: 1em"><span class="nm">Bailey McAllister</span><span class="it">Interiors</span></div><p class="lb">Ysabeau Infant &middot; Catharsis Fonts<small>OFL, free</small></p></article>
 <article class="c"><span class="n">48</span><div class="lk" style="font-family: &quot;Recia&quot;, serif; font-weight: 400; font-size: 1em"><span class="nm">Bailey McAllister</span><span class="it">Interiors</span></div><p class="lb">Recia &middot; Indian Type Foundry<small>Fontshare free license</small></p></article>
-</div></body></html>
+</div>
+<script>/* every font at the same cap height, then shrunk only if it would overflow its card (Chesley, Dec 29) */
+(() => { const cv = document.createElement("canvas").getContext("2d");
+  const fit = () => document.querySelectorAll(".lk").forEach(lk => { const nm = lk.querySelector(".nm"), cs = getComputedStyle(nm);
+    cv.font = `${cs.fontWeight} 100px ${cs.fontFamily}`; const c = cv.measureText("H").actualBoundingBoxAscent || 70;
+    const card = lk.parentElement, avail = card.clientWidth - 40, base = Math.min(27, avail / 11);
+    lk.style.fontSize = "16px"; nm.style.fontSize = (base * 100 / c) + "px";
+    const wd = nm.scrollWidth; if (wd > avail) nm.style.fontSize = (base * 100 / c * avail / wd) + "px";
+    lk.querySelector(".it").style.fontSize = (parseFloat(nm.style.fontSize) * .4) + "px"; });
+  fit(); document.fonts.ready.then(fit); addEventListener("resize", fit); })();</script>
+</body></html>
