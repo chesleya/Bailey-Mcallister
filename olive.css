@@ -319,8 +319,8 @@ body.fr.dk.olive:not(.ham) .fr-bm { --h: 128px; display: block; position: relati
   border: 1px solid #E9E0CF; border-radius: 50%; color: #E9E0CF; }
 body.fr.dk.olive:not(.ham) .fr-bm::before { content: ""; position: absolute; inset: 4.5%; border: 1.6px solid #E9E0CF; border-radius: 50%; }
 body.fr.dk.olive:not(.ham) .fr-bm :is(b, i) { position: absolute; font-family: var(--logo) !important; font-weight: var(--logo-w); font-style: normal; line-height: 1; }
-body.fr.dk.olive:not(.ham) .fr-bm b { font-size: calc(var(--h) * .33); left: 19%; top: 27%; }
-body.fr.dk.olive:not(.ham) .fr-bm i { font-size: calc(var(--h) * .26); left: 45%; top: 40%; }
+body.fr.dk.olive:not(.ham) .fr-bm b { font-size: calc(var(--h) * .34); left: 18%; top: 25%; }
+body.fr.dk.olive:not(.ham) .fr-bm i { font-size: calc(var(--h) * .30); left: 43%; top: 38%; }
 @media (max-width: 600px) { body.fr.dk.olive:not(.ham) .fr-bm { --h: 98px; } }
 body.fr.dk.olive:not(.ham) .fr-int { font-family: var(--logo) !important; font-size: .62em !important; letter-spacing: .22em !important; margin: .27em 0 0 !important; padding-left: .22em !important; }
 body.fr.dk.olive:not(.ham) main { padding-top: calc(3.25rem + var(--wm, 64px) * 1.85 + 2.6rem + 1rem + 3.5rem) !important; }
