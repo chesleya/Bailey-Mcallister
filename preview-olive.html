@@ -236,6 +236,14 @@ body.fr.dk.olive .fr-word { gap: 0 !important; }
 body.fr.dk.olive .fr-int { margin-left: .28em !important; }
 body.fr.dk.olive.home-carousel main { padding-bottom: .75rem; }
 body.fr.dk.olive .cz-thumbs { margin-bottom: 0; }
+/* more room under the name (Dec 29) */
+body.fr.dk.olive .nav { row-gap: 2.25rem !important; }
+body.fr.dk.olive main { padding-top: calc(2.4rem + clamp(2.1rem, 5.4vw, 5rem) + 2.25rem + 1rem + 3rem); }
+body.fr.dk.olive.home-carousel { --top: calc(2.4rem + clamp(2.1rem, 5.4vw, 5rem) + 2.25rem + 1rem + 2.5rem); }
+@media (max-width: 600px) {
+  body.fr.dk.olive main { padding-top: calc(2.25rem + clamp(1.3rem, 7.3vw, 2.4rem) + 2.25rem + 1rem + 3rem); }
+  body.fr.dk.olive.home-carousel { --top: calc(2.25rem + clamp(1.3rem, 7.3vw, 2.4rem) + 2.25rem + 1rem + 3rem); }
+}
 </style>
 </head>
 <body class="home-carousel fr dk olive">
