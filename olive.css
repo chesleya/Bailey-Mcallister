@@ -422,3 +422,5 @@ html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button { font-size: .9
 html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small { font-size: .84rem !important; }
 /* copyright a lighter, quieter tint of the cream (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y):not(.z) .fr-foot-links small * { color: rgba(240, 224, 190, .62) !important; }
+/* oval: the inner line lighter than the outer (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham) .fr-bm::before { border-color: rgba(240, 224, 190, .45); }
