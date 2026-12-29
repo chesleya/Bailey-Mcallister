@@ -15,17 +15,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@300;400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0,1&family=Montserrat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=block" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=52">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&display=swap">
-<link rel="stylesheet" href="olive.css?v=34a53d68-12291656"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda&display=swap">
+<link rel="stylesheet" href="olive.css?v=34a53d68-12291658"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda&display=swap">
 <style>body.fr.dk.olive:not(.ham) { --logo: "Bodoni Moda", serif; --logo-w: 400; } body.fr.dk.olive:not(.ham) .fr-name { font-family: "Bodoni Moda", serif !important; font-style: normal !important; font-weight: 400 !important; font-variation-settings: normal !important; letter-spacing: .03em !important; } body.fr.dk.olive:not(.ham) .fr-int { font-family: "Bodoni Moda", serif !important; font-style: normal !important; font-weight: 400 !important; font-variation-settings: normal !important; }</style>
 </head>
 <body class="home-carousel fr dk olive">
 <!-- Font preview only (Dec 2026). Not linked from the site; the live pages are unchanged. -->
 <header class="site-header">
   <nav class="nav">
-    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=34a53d68-12291656" aria-current="page">Home</a></span>
-    <span class="slot"><a href="about-olive.html?v=34a53d68-12291656">About</a></span></span>
-    <a class="logo fr-logo fr-word" href="preview-olive.html?v=34a53d68-12291656"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
-    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=34a53d68-12291656">Contact</a></span>
+    <span class="fr-side fr-left"><span class="slot"><a href="preview-olive.html?v=34a53d68-12291658" aria-current="page">Home</a></span>
+    <span class="slot"><a href="about-olive.html?v=34a53d68-12291658">About</a></span></span>
+    <a class="logo fr-logo fr-word" href="preview-olive.html?v=34a53d68-12291658"><span class="fr-name">Bailey McAllister</span><span class="fr-int">Interiors</span></a>
+    <span class="fr-side fr-right"><span class="slot"><a href="contact-olive.html?v=34a53d68-12291658">Contact</a></span>
     <span class="slot"><a href="https://www.instagram.com/baileymcallisterinteriors/" target="_blank" rel="noopener" data-field="instagram">Instagram</a></span></span>
   </nav>
 </header>
@@ -41,7 +41,7 @@
 </section>
 </main>
 <footer class="site-footer fr-foot">
-  <a class="fr-foot-logo" href="preview-olive.html?v=34a53d68-12291656"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
+  <a class="fr-foot-logo" href="preview-olive.html?v=34a53d68-12291658"><img src="images/bm-oval-cream.png?v=1" alt="Bailey McAllister Interiors"><span class="fr-bm" aria-hidden="true"><b>B</b><i>M</i></span></a>
   <div class="fr-foot-links">
     <span class="fr-place">Bedford, NY</span>
     <span class="fr-place">Hyannis Port, MA</span>
@@ -65,5 +65,41 @@
     const ham = document.body.classList.contains("ham"), k = ham ? 1 : .8, cap = 150, px = Math.max(16, Math.min(cap, 100 * k * avail / width)); w.style.fontSize = px + "px";
     document.body.style.setProperty("--wm", px + "px"); document.body.style.setProperty("--nw", (width * px / 100) + "px"); };
   fit(); if (document.fonts) document.fonts.ready.then(fit); addEventListener("resize", fit); })();</script>
+<script>/* footer BM and favicon drawn in the logo font (Chesley, Dec 29): B high-left, M low-right, the pair centered on its ink */
+(() => {
+  if (!document.body.classList.contains("olive") || document.body.classList.contains("ham")) return;
+  const box = document.querySelector(".fr-bm"), cv = document.createElement("canvas"), cx = cv.getContext("2d");
+  const fam = () => getComputedStyle(document.body).getPropertyValue("--logo").trim() || "serif";
+  const wt = () => getComputedStyle(document.body).getPropertyValue("--logo-w").trim() || "400";
+  // B and M placed by their ink at unit size; returns baselines and the ink box
+  const lay = (u, f, w) => {
+    const sB = .34 * u, sM = .30 * u;
+    cx.font = `${w} ${sB}px ${f}`; const b = cx.measureText("B");
+    cx.font = `${w} ${sM}px ${f}`; const m = cx.measureText("M");
+    const bx = 0, by = 0, mx = bx + b.actualBoundingBoxRight - .035 * u + m.actualBoundingBoxLeft, my = by + .12 * u;
+    const L = Math.min(bx - b.actualBoundingBoxLeft, mx - m.actualBoundingBoxLeft), R = Math.max(bx + b.actualBoundingBoxRight, mx + m.actualBoundingBoxRight);
+    const T = Math.min(by - b.actualBoundingBoxAscent, my - m.actualBoundingBoxAscent), D = Math.max(by + b.actualBoundingBoxDescent, my + m.actualBoundingBoxDescent);
+    return { sB, sM, bx, by, mx, my, L, R, T, D };
+  };
+  const draw = () => {
+    const f = fam(), w = wt();
+    if (box) {
+      const H = box.clientHeight, W = box.clientWidth, g = lay(H, f, w), ox = W / 2 - (g.L + g.R) / 2, oy = H / 2 - (g.T + g.D) / 2;
+      box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;inset:-1px;overflow:visible" fill="currentColor">`
+        + `<text x="${g.bx + ox}" y="${g.by + oy}" font-size="${g.sB}" style="font-family:${f.replace(/"/g, "'")};font-weight:${w}">B</text>`
+        + `<text x="${g.mx + ox}" y="${g.my + oy}" font-size="${g.sM}" style="font-family:${f.replace(/"/g, "'")};font-weight:${w}">M</text></svg>`;
+    }
+    const S = 64, g = lay(100, f, w), k = (S - 4) / Math.max(g.R - g.L, g.D - g.T);
+    cv.width = cv.height = S; cx.clearRect(0, 0, S, S); cx.fillStyle = "#2D2F20";
+    const ox = S / 2 - k * (g.L + g.R) / 2, oy = S / 2 - k * (g.T + g.D) / 2;
+    cx.font = `${w} ${g.sB * k}px ${f}`; cx.fillText("B", ox + k * g.bx, oy + k * g.by);
+    cx.font = `${w} ${g.sM * k}px ${f}`; cx.fillText("M", ox + k * g.mx, oy + k * g.my);
+    document.querySelectorAll('link[rel="icon"]').forEach(l => l.remove());
+    const l = document.createElement("link"); l.rel = "icon"; l.type = "image/png"; l.href = cv.toDataURL("image/png"); document.head.appendChild(l);
+  };
+  const go = () => document.fonts.load(`${wt()} 40px ${fam()}`).then(draw, draw);
+  go(); document.fonts.ready.then(go); addEventListener("resize", go);
+})();
+</script>
 </body>
 </html>
