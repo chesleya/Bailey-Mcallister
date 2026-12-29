@@ -396,3 +396,6 @@ body.fr.dk.olive:not(.ham) .nav .slot a { position: relative; }
 body.fr.dk.olive:not(.ham) .nav .slot a::before { content: ""; position: absolute; inset: -14px -10px -10px; }
 /* the current page's underline close under the word, the same distance in every font (Chesley, Dec 29) */
 html body.fr.dk.olive:not(.ham) .nav .slot a[aria-current="page"] { border-bottom-color: transparent !important; text-decoration: underline 1px currentColor !important; text-underline-offset: 4px !important; text-decoration-skip-ink: none; }
+/* the email button and the copyright in a sans: the one paired with the logo font in the switcher, Jost elsewhere (Chesley, Dec 29) */
+html body.fr.dk.olive:not(.ham):not(.x):not(.y) .contact .button, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small, html body.fr.dk.olive:not(.ham):not(.x):not(.y) .fr-foot-links small * { font-family: var(--sans, "Jost"), "Jost", system-ui, sans-serif !important; font-weight: 400 !important; -webkit-text-stroke: 0 !important; }
+html body.fr.dk.olive:not(.ham) { --sans: "Jost"; }
