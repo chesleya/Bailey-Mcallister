@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>sizes</title>
+<style>body{margin:0;background:#111;display:flex;gap:16px;padding:8px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}</style>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get("f")) localStorage.setItem("bmPreview",JSON.stringify({f:q.get("f"),a:q.get("a")||"No accent"}));
+const p=q.get("p")||"preview-olive-fonts.html", ws=(q.get("w")||"375").split(","), h=q.get("h")||"820", s=parseFloat(q.get("s")||"1");
+addEventListener("DOMContentLoaded",()=>ws.forEach(w=>{const d=document.createElement("div");d.style.cssText=`width:${w*s}px;height:${h*s}px;overflow:hidden;flex:none`;
+const f=document.createElement("iframe");f.src=p+(p.includes("?")?"&":"?")+"t="+Date.now();f.width=w;f.height=h;f.style.transform=`scale(${s})`;f.style.transformOrigin="0 0";d.appendChild(f);document.body.appendChild(d);}));
+</script>
