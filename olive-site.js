@@ -118,7 +118,7 @@
      as the name. Drawn inside a bold ring and a fine one in the footer, and on its own as the browser-tab icon */
   const letters = (size, family, weight) => {
     pen.font = `${weight} ${size}px ${family}`;
-    const b = pen.measureText("B"), m = pen.measureText("M"), left = -b.actualBoundingBoxLeft, x = b.actualBoundingBoxRight + .045 * size + m.actualBoundingBoxLeft, y = .37 * size;
+    const b = pen.measureText("B"), m = pen.measureText("M"), left = -b.actualBoundingBoxLeft, x = b.actualBoundingBoxRight + .028 * size + m.actualBoundingBoxLeft, y = .3 * size;
     const right = x + m.actualBoundingBoxRight, top = b.actualBoundingBoxAscent;
     return { size, x, y, w: right - left, h: top + y, cx: (left + right) / 2, cy: (y - top) / 2 };
   };

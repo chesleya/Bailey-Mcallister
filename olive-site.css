@@ -15,6 +15,7 @@
   --text: var(--dove);  /* logo and reading text */
   --mat: #606B43;     /* frame around photos */
   --sage: #C0C69D;    /* footer */
+  --seal: var(--sage);  /* the BM oval */
   --deep: #2C3320;    /* email button; its lettering when there is an accent */
   --accent: var(--text);  /* menu, arrows and email button. Class "accented" on <html> turns the accent on */
   --hover: #CBCDB8;
@@ -53,6 +54,7 @@
   --text: var(--olive);
   --mat: #D8DFC6;
   --sage: #5E7A3C;
+  --seal: #8A9A6C;
   --hover: #6E8C47;
   --button: var(--olive);
   --button-text: var(--dove);
@@ -153,7 +155,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 /* Footer: the same space above it as below, about half that under the oval, and half again between the lines.
    The page sections above add no space of their own at the bottom */
 .site-footer { display: flex; flex-direction: column; align-items: center; gap: 1.15rem; padding: 2.5rem 1.5rem 2.4rem; color: var(--sage); text-align: center; text-transform: uppercase; }
-.monogram { --h: 84px; position: relative; display: block; width: calc(var(--h) * .76); height: var(--h); }
+.monogram { --h: 84px; color: var(--seal); position: relative; display: block; width: calc(var(--h) * .76); height: var(--h); }
 .monogram svg { position: absolute; inset: 0; overflow: visible; font-family: var(--logo); font-weight: var(--logo-w); }
 .foot-text { display: flex; flex-direction: column; align-items: center; gap: .45rem; line-height: 1; }
 .places { display: flex; white-space: nowrap; }
