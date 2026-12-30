@@ -166,10 +166,14 @@
       .observe(slides, { subtree: true, childList: true, attributeFilter: ["class"] });
   });
 
-  /* Preview only: the second photo in the gallery shows first */
+  /* Preview only: the kitchen (second in the list) shows first, then photos not on the live site yet. Done here because
+     content/gallery.json also feeds the live site; at launch, make the same changes there and delete this block. */
   const get = window.fetch;
   window.fetch = async (url, options) => { const res = await get(url, options);
     if (!String(url).startsWith("content/gallery.json")) return res;
-    const data = await res.json(); if (data.photos?.length > 1) data.photos.unshift(data.photos.splice(1, 1)[0]);
+    const data = await res.json(); if (data.photos?.length > 1) {
+      const [kitchen] = data.photos.splice(1, 1);
+      data.photos.unshift(kitchen, { image: "images/green-bedroom.jpg", caption: "Green bedroom with a four-poster bed" });
+    }
     return new Response(JSON.stringify(data)); };
 })();
