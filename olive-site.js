@@ -35,7 +35,7 @@
   const ITALIANA = FONTS.Italiana, ITALIANA_WIDTH = 9.633;  // the name's width in Italiana, in em, before any extra word space
   const JOST_CAPS = .7;  // the town and contact sizes in the stylesheet are written for this capital height
 
-  const SANS_CAPS = .66;
+  const SANS_CAPS = .705;
 
   /* A font missing from the list is measured from the letters HH, 200px tall */
   const measure = (family, weight) => {
