@@ -63,10 +63,6 @@
   --arrow-glow: rgba(239, 238, 229, .8);
 }
 
-/* Quiet: the flipped version with a photo counter in place of the thumbnails. Class "flipped quiet" on <html> (the -quiet pages) */
-.quiet .cz-thumbs { display: none; }
-.cz-count { flex: none; margin: 1rem 0 0; color: var(--sage); font-family: var(--sans); font-size: .72rem; line-height: 1; letter-spacing: .16em; text-align: center; font-variant-numeric: lining-nums; }
-
 /* Page */
 *, ::before, ::after { box-sizing: border-box; }
 html { background: var(--page); scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
@@ -95,9 +91,9 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .nav-side { display: flex; justify-content: space-evenly; align-items: center; gap: 1rem; transform: translateY(var(--menu-shift)); }
 .nav-item { text-align: center; white-space: nowrap; }
 .nav-link {
-  --size: .74rem;
+  --size: .69rem;
   position: relative; padding-bottom: 5px; color: var(--accent);
-  font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .3em; text-transform: uppercase; transition: color .2s;
+  font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .33em; text-transform: uppercase; transition: color .2s;
 }
 .nav-link, .button, .foot-text small { -webkit-text-stroke: calc(var(--heft) * 1.4em) currentColor; }
 .lead { -webkit-text-stroke: calc(var(--heft) * .6em) currentColor; }
@@ -177,7 +173,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .site-header, .home .site-header { padding: 3rem 1.25rem .75rem; }
   .nav { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 1.9rem; max-width: 660px; }
   .nav-side { display: contents; }
-  .nav-link { --size: .78rem; }
+  .nav-link { --size: .73rem; }
   .brand { order: -1; flex: 0 0 100%; }
   .brand-sub { font-size: .67em; }
 
@@ -203,7 +199,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 @media (max-width: 600px) {
   .site-header, .home .site-header { padding: 2rem .75rem .5rem; }
   .nav { max-width: none; padding: 0 .85rem; }
-  .nav-link { --size: .7rem; letter-spacing: .16em; }
+  .nav-link { --size: .7rem; letter-spacing: .185em; }
 
   main { padding: calc(var(--header) + 1.75rem) 1.1rem 0; }
   main:has(.contact) { padding: calc(var(--header) + 1.75rem) 1.1rem 0; }

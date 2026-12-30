@@ -99,7 +99,7 @@
 
     // Phones and tablets: the menu fills its row evenly without wrapping
     setVar("--menu-fit", 1);
-    if (!desk) { const row = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0), up = phone ? clamp(1, .79 * room / row, 1.25) : 1;
+    if (!desk) { const row = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0), up = phone ? clamp(1, .765 * room / row, 1.25) : 1;
       setVar("--menu-fit", Math.min(up, .86 * room / row)); }
 
     // Underline: from the first letter's ink to the last's, 4px under the baseline
@@ -168,13 +168,6 @@
     new MutationObserver(() => { slides.querySelectorAll("img").forEach(i => sizes.observe(i)); place(); })
       .observe(slides, { subtree: true, childList: true, attributeFilter: ["class"] });
     swipe(stage, slides);
-
-    /* The quiet version counts the photos, "3 / 20", in place of the thumbnails (hidden, but site.js still runs on them) */
-    if (root.classList.contains("quiet")) {
-      const count = document.createElement("p"); count.className = "cz-count"; $(".cz-thumbs").before(count);
-      new MutationObserver(() => { const all = [...slides.children], at = all.findIndex(p => p.classList.contains("on")); if (at >= 0) count.textContent = `${at + 1} / ${all.length}`; })
-        .observe(slides, { subtree: true, childList: true, attributeFilter: ["class"] });
-    }
   });
 
   /* Touch: the photo follows the finger with its neighbor beside it, then settles on one of them. Takes the place of
@@ -187,7 +180,7 @@
     const height = p => p?.naturalWidth ? Math.min(tallest, slides.clientWidth * p.naturalHeight / p.naturalWidth) : 0;
     const setHeight = h => { if (h) px(slides, "--photo-h", h); };
     const size = () => {
-      tallest = Math.max(260, view - (stage.getBoundingClientRect().top + scrollY) - (thumbs.offsetHeight || 20) - 40);
+      tallest = Math.max(260, view - (stage.getBoundingClientRect().top + scrollY) - thumbs.offsetHeight - 40);
       px(slides, "--tallest", tallest); if (!drag) setHeight(height(photos()[current()]));
     };
 
