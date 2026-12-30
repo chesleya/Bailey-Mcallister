@@ -175,6 +175,8 @@
     const data = await res.json(); if (data.photos?.length > 1) {
       const [kitchen] = data.photos.splice(1, 1);
       data.photos.unshift(kitchen);
+      const pink = data.photos.find(p => p.image === "images/mill-valley-cottage-0419.jpg");  // pink room without its ceiling light
+      if (pink) pink.image = "images/mill-valley-cottage-0419-cropped.jpg";
       const tall = data.photos.findIndex(p => p.image === "images/ross-classic-6151.jpg");  // first of the tall photos
       data.photos.splice(tall < 0 ? data.photos.length : tall, 0, { image: "images/green-bedroom.jpg", caption: "Green bedroom with a four-poster bed" });
     }
