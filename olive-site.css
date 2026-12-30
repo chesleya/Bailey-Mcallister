@@ -113,7 +113,7 @@ main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--heade
 .about { display: grid; grid-template-columns: 5fr 7fr; align-items: center; column-gap: 4rem; max-width: 1180px; margin: 0 auto 3.25rem; }
 .about > img { width: 100%; height: auto; padding: 12px; }
 .about > div { padding: 1.25rem 0; }
-.about p { margin: 0 0 1.2rem; font-weight: var(--logo-w); font-size: 1.12em; line-height: 1.6; letter-spacing: .01em; text-wrap: pretty; }
+.about p { margin: 0 0 1.2rem; font-weight: var(--logo-w); font-size: 1.12em; line-height: 1.6; letter-spacing: .01em; text-wrap: pretty; -webkit-text-stroke: calc(var(--thick) * .45em) currentColor; }
 .about p:last-child { margin-bottom: 0; }
 
 /* Contact */
