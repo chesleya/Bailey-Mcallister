@@ -66,11 +66,11 @@
 
     // The same spacing by eye in every font: gaps matched to Italiana's, scaled to how wide the letters are; tighter on phones
     const scale = hWidth / ITALIANA[3], open = by => (ITALIANA[2] + by) * scale - gap;
-    const letters = phone ? clamp(.01, open(.05), tweak.tight ? .02 : .055) : tweak.tight ? .05 : clamp(.045, open(.1), .14);
+    const letters = phone ? clamp(.01, open(.05), tweak.tight ? .02 : .055) : tweak.tight ? .05 : clamp(.045, open(.1), .14), AIR = .02;  // AIR: a little extra between the name's letters
     const words = clamp(-.05, (ITALIANA[4] + (phone ? .112 : .212)) * scale - space - letters, phone ? .06 : tweak.tight ? .1 : .18);
     const subLetters = clamp(phone ? .05 : .08, open(phone ? .13 : .22), phone || tweak.tight ? .13 : .3) + .035;
     setVar("--small-c", tweak.capsOnly ? ".76em" : "1em");
-    em(name, "letter-spacing", letters); em(name, "word-spacing", words);
+    em(name, "letter-spacing", letters + AIR); em(name, "word-spacing", words);
     em(sub, "letter-spacing", subLetters); em(sub, "padding-left", subLetters);
 
     // The same visual size in every font: the name covers as much area as it would in Italiana, never wider than the menu
@@ -78,7 +78,7 @@
     const size0 = desk ? (screen.wide.matches ? 33 : 28) : phone ? clamp(16, .8 * room / italiana, 150) : Math.min(48, .6 * room / italiana);
     px(brand, "font-size", 100);
     const width = name.getBoundingClientRect().width / 100;
-    let size = size0 * Math.sqrt(italiana * ITALIANA[5] / (width * cap));
+    let size = size0 * Math.sqrt((italiana + 16 * AIR) * ITALIANA[5] / (width * cap));
     if (phone) size *= tweak.phone || 1;
     if (!desk) size = Math.min(size, room / width);
     px(brand, "font-size", size);
