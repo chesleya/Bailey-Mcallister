@@ -96,7 +96,7 @@
 
     // Phones and tablets: the menu fills its row evenly without wrapping
     setVar("--menu-fit", 1);
-    if (!desk) { const row = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0), up = phone ? clamp(1, .77 * room / row, 1.25) : 1;
+    if (!desk) { const row = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0), up = phone ? clamp(1, .79 * room / row, 1.25) : 1;
       setVar("--menu-fit", Math.min(up, .86 * room / row)); }
 
     // Underline: from the first letter's ink to the last's, 4px under the baseline
