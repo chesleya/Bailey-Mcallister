@@ -114,30 +114,30 @@
     monogram(family, weight);
   };
 
-  /* BM: side by side at one size, centered on their ink, with the same weight as the name. Drawn with its two rings
-     in the footer, and on its own as the browser-tab icon */
+  /* BM: one size, the M a step lower and close to the B without touching it, centered on their ink, with the same weight
+     as the name. Drawn inside a bold ring and a fine one in the footer, and on its own as the browser-tab icon */
   const letters = (size, family, weight) => {
     pen.font = `${weight} ${size}px ${family}`;
-    const b = pen.measureText("B"), m = pen.measureText("M"), left = -b.actualBoundingBoxLeft, x = b.actualBoundingBoxRight + .12 * size + m.actualBoundingBoxLeft;
+    const b = pen.measureText("B"), m = pen.measureText("M"), left = -b.actualBoundingBoxLeft, x = b.actualBoundingBoxRight + .045 * size + m.actualBoundingBoxLeft, y = .37 * size;
     const right = x + m.actualBoundingBoxRight, top = b.actualBoundingBoxAscent;
-    return { size, x, w: right - left, h: top, cx: (left + right) / 2, cy: -top / 2 };
+    return { size, x, y, w: right - left, h: top + y, cx: (left + right) / 2, cy: (y - top) / 2 };
   };
   let icon, drawn;
   const monogram = (family, weight) => {
     const oval = $(".monogram"); if (!oval) return;
     const W = oval.clientWidth, H = oval.clientHeight, one = letters(100, family, weight);
-    const g = letters(Math.min(.58 * W / one.w, .25 * H / one.h) * 100, family, weight);
+    const g = letters(Math.min(.55 * W / one.w, .4 * H / one.h) * 100, family, weight);
     const line = g.size * (parseFloat(root.style.getPropertyValue("--thick")) * .7 || 0);
     const key = [family, W, H, g.w, g.h, line].join(); if (key === drawn) return;  // nothing new to draw
     drawn = key;
     const x = W / 2 - g.cx, y = H / 2 - g.cy, ring = (inset, width) =>
       `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W / 2 - inset}" ry="${H / 2 - inset}" fill="none" stroke-width="${width}"/>`;
-    oval.innerHTML = `<svg width="${W}" height="${H}" fill="currentColor" stroke="currentColor" stroke-linejoin="round">${ring(.7, 1.4)}${ring(.065 * W, .9)}
-      <g font-size="${g.size}" stroke-width="${line}"><text x="${x}" y="${y}">B</text><text x="${x + g.x}" y="${y}">M</text></g></svg>`;
+    oval.innerHTML = `<svg width="${W}" height="${H}" fill="currentColor" stroke="currentColor" stroke-linejoin="round">${ring(1.1, 2.2)}${ring(.075 * W, .7)}
+      <g font-size="${g.size}" stroke-width="${line}"><text x="${x}" y="${y}">B</text><text x="${x + g.x}" y="${y + g.y}">M</text></g></svg>`;
 
-    const c = document.createElement("canvas"), p = c.getContext("2d"), k = 60 / one.w;
+    const c = document.createElement("canvas"), p = c.getContext("2d"), k = 58 / Math.max(one.w, one.h);
     c.width = c.height = 64; p.fillStyle = p.strokeStyle = getComputedStyle(root).getPropertyValue("--olive"); p.setTransform(k, 0, 0, k, 32 - k * one.cx, 32 - k * one.cy);
-    p.font = `${weight} 100px ${family}`; p.lineWidth = 5; p.lineJoin = "round"; [["B", 0], ["M", one.x]].forEach(([ch, at]) => { p.fillText(ch, at, 0); p.strokeText(ch, at, 0); });
+    p.font = `${weight} 100px ${family}`; p.lineWidth = 5; p.lineJoin = "round"; [["B", 0, 0], ["M", one.x, one.y]].forEach(at => { p.fillText(...at); p.strokeText(...at); });
     if (!icon) { document.querySelectorAll('link[rel="icon"]').forEach(l => l.remove()); icon = document.createElement("link"); icon.rel = "icon"; document.head.append(icon); }
     icon.href = c.toDataURL();
   };
