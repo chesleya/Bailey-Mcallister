@@ -10,11 +10,11 @@
   /* colors */
   --olive: #4D5730;   /* page */
   --mat: #606B43;     /* frame around photos */
-  --cream: #F7EFDD;   /* logo and reading text */
+  --cream: #EFEEE5;   /* logo and reading text: Benjamin Moore White Dove, OC-17 */
   --sage: #C0C69D;    /* footer */
   --deep: #2C3320;    /* email button; its lettering when there is an accent */
   --accent: var(--cream);  /* menu, arrows and email button. To set an accent, add class "accented" and give --accent a color */
-  --hover: #CFCBB2;
+  --hover: #CBCDB8;
   --button: var(--deep);
   --button-text: var(--cream);
 
