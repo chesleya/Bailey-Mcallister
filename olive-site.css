@@ -29,7 +29,7 @@
   /* type */
   --logo: "Mayfest", "Italiana", serif;  /* Italiana fills in the numbers and punctuation the Mayfest demo lacks */
   --logo-w: 400;
-  --sans: "Tenor Sans", sans-serif;  /* everything you read or click: menu, About and Contact text, email button, copyright */
+  --sans: "Tenor Sans", sans-serif;  /* menu, Contact text, email button, copyright */
 
   /* set by olive-site.js to suit the logo font; these defaults suit Mayfest */
   --fit: 1;           /* evens out letter height from font to font */
@@ -97,7 +97,7 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
   font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .3em; text-transform: uppercase; transition: color .2s;
 }
 .nav-link, .button, .foot-text small { -webkit-text-stroke: calc(var(--heft) * 1.4em) currentColor; }
-.about p, .lead { -webkit-text-stroke: calc(var(--heft) * .6em) currentColor; }
+.lead { -webkit-text-stroke: calc(var(--heft) * .6em) currentColor; }
 .nav-link::before { content: ""; position: absolute; inset: -14px -10px -10px; }  /* a finger-sized tap area */
 .nav-link[aria-current]::after {  /* underline exactly as wide as the letters */
   content: ""; position: absolute; top: var(--line-top, 100%); right: var(--line-right, .3em); left: var(--line-left, 0); height: 1px; background: currentColor;
@@ -140,7 +140,7 @@ main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--heade
 /* About: photo beside the text, centered on each other; stacked on small tablets and phones */
 .about { display: grid; grid-template-columns: 5fr 7fr; align-items: center; column-gap: 4rem; max-width: 1180px; margin: 0 auto; }
 .about > img { width: 100%; height: auto; padding: 12px; }
-.about p { margin: 0 0 1.2rem; font-family: var(--sans); font-size: 1.02rem; line-height: 1.75; letter-spacing: .01em; text-wrap: pretty; }
+.about p { margin: 0 0 1.2rem; font-weight: var(--logo-w); font-size: 1.12em; line-height: 1.6; letter-spacing: .01em; text-wrap: pretty; -webkit-text-stroke: calc(var(--thick) * .45em) currentColor; }
 .about p:last-child { margin-bottom: -.65rem; }  /* takes up the empty space under the last line */
 
 /* Contact: photo beside the words; stacked on small tablets and phones */
