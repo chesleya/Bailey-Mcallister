@@ -4,7 +4,7 @@
   const root = document.documentElement, $ = s => document.querySelector(s);
   const nav = $(".nav"), header = $(".site-header"), brand = $(".brand"), name = $(".brand-name"), sub = $(".brand-sub");
   const links = [...document.querySelectorAll(".nav-link")];
-  const screen = { phone: matchMedia("(max-width: 600px)"), desk: matchMedia("(min-width: 1024px)"), wide: matchMedia("(min-width: 1200px)") };
+  const screen = { phone: matchMedia("(max-width: 600px)"), desk: matchMedia("(min-width: 601px)"), big: matchMedia("(min-width: 1024px)"), wide: matchMedia("(min-width: 1200px)") };
   const pen = document.createElement("canvas").getContext("2d");
   const px = (el, prop, v) => el.style.setProperty(prop, v + "px"), em = (el, prop, v) => el.style.setProperty(prop, v + "em");
   const setVar = (k, v) => root.style.setProperty(k, v);
@@ -30,7 +30,7 @@
     em(sub, "letter-spacing", subLetters); em(sub, "padding-left", subLetters);
 
     // The name's size, never wider than the menu
-    const ideal = desk ? (screen.wide.matches ? 33 : 28) : phone ? .8 * room / (FULL - .32 + words) : Math.min(48, .6 * room / (FULL - .32 + words));
+    const ideal = desk ? (screen.wide.matches ? 33 : screen.big.matches ? 28 : 22) : phone ? .8 * room / (FULL - .32 + words) : Math.min(48, .6 * room / (FULL - .32 + words));
     px(brand, "font-size", 100);
     const width = name.getBoundingClientRect().width / 100;
     let size = ideal * Math.sqrt((FULL + words) / width);
@@ -118,7 +118,7 @@
     const stage = $(".cz-stage"), slides = $(".cz-slides"); if (!stage) return;
     const prev = $(".cz-prev"), next = $(".cz-next"), GAP = 10;
     const place = () => {
-      if (!screen.desk.matches) { prev.style.left = next.style.right = ""; return; }
+      if (!screen.big.matches) { prev.style.left = next.style.right = ""; return; }
       const photo = slides.querySelector(".on")?.getBoundingClientRect(), box = stage.getBoundingClientRect(); if (!photo || photo.width < 60) return;
       px(prev, "left", Math.max(0, photo.left - box.left - prev.offsetWidth - GAP)); px(next, "right", Math.max(0, box.right - photo.right - next.offsetWidth - GAP)); };
     const sizes = new ResizeObserver(place); sizes.observe(stage);
@@ -221,7 +221,7 @@
     const close = () => view.close();
 
     slides.addEventListener("click", () => {
-      const n = [...slides.children].findIndex(p => p.classList.contains("on")); if (screen.desk.matches || n < 0) return;
+      const n = [...slides.children].findIndex(p => p.classList.contains("on")); if (screen.big.matches || n < 0) return;
       if (!track.children.length) track.append(...[...slides.children].map((p, k) => {
         const img = new Image(); img.alt = p.alt || `Photo ${k + 1}`; img.src = thumbs.children[k].firstChild.src; return img; }));
       document.body.classList.add("lb-open");  // tells site.js to leave the arrow keys alone

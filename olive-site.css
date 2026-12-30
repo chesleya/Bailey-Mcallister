@@ -147,14 +147,12 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 .place + .place::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 .55em .28em .6em; border-radius: 50%; background: currentColor; opacity: .7; }  /* dot between the towns */
 .foot-text small { font-family: var(--sans); font-size: .7rem; letter-spacing: .06em; text-transform: none; opacity: .75; }
 
-/* Tablets and phones: the name on its own line, the menu under it */
+/* Tablets: the menu on either side of the name, like desktop, a little smaller (Chesley, Dec 30) */
 @media (max-width: 1023px) {
-  .site-header, .home .site-header { padding: 3rem 1.25rem .75rem; }
-  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 1.9rem; max-width: 660px; }
-  .nav-side { display: contents; }
-  .nav-link { --size: .73rem; }
-  .brand { order: -1; flex: 0 0 100%; }
-  .brand-sub { font-size: .42em; }
+  .site-header, .home .site-header { padding: 2.6rem .75rem 1.6rem; }
+  .nav { padding: 0 .5rem; }
+  .nav-side { gap: .5rem; }
+  .nav-link { --size: .63rem; letter-spacing: .26em; }
 
   main { padding: calc(var(--header) + 2.5rem) 1.5rem 0; }
   main:has(.contact) { padding: calc(var(--header) + 3rem) 1.5rem 0; }
@@ -172,11 +170,17 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 @media (max-width: 860px) {
   .about { grid-template-columns: 1fr; row-gap: 2.25rem; max-width: 720px; }
   .about > img { width: 100%; max-width: 290px; }
-  .contact { flex-direction: column; }
-  .contact > img { width: 270px; }
+  .contact { gap: 1.75rem 3rem; }
+  .contact > img { width: 250px; }
 }
 @media (max-width: 600px) {
+  /* Phones: the name on its own line, the menu under it */
   .site-header, .home .site-header { padding: 2.6rem .75rem .5rem; }  /* a little more room above the name (Chesley, Dec 30) */
+  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .nav-side { display: contents; }
+  .brand { order: -1; flex: 0 0 100%; }
+  .brand-sub { font-size: .42em; }
+  .contact { flex-direction: column; }
   .nav { row-gap: 1.4rem; max-width: none; padding: 0 .85rem; }
   .nav-link { --size: .7rem; letter-spacing: .185em; }
 
