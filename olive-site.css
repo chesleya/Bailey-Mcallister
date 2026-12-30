@@ -153,9 +153,8 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 
 /* Footer */
 .site-footer { display: flex; flex-direction: column; align-items: center; gap: 1.15rem; padding: 1.25rem 1.5rem 2.25rem; color: var(--sage); text-align: center; text-transform: uppercase; }
-.monogram { --h: 84px; position: relative; display: block; width: calc(var(--h) * .76); height: var(--h); border: 1px solid; border-radius: 50%; }
-.monogram::before { content: ""; position: absolute; inset: 4.5%; border: 1.6px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 50%; }
-.monogram svg { position: absolute; inset: -1px; overflow: visible; font-family: var(--logo); font-weight: var(--logo-w); }
+.monogram { --h: 84px; position: relative; display: block; width: calc(var(--h) * .76); height: var(--h); }
+.monogram svg { position: absolute; inset: 0; overflow: visible; font-family: var(--logo); font-weight: var(--logo-w); }
 .foot-text { display: flex; flex-direction: column; align-items: center; gap: .85rem; line-height: 1; }
 .places { display: flex; white-space: nowrap; }
 .place { --size: .86rem; margin-right: -.18em; letter-spacing: .18em; }

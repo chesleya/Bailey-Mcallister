@@ -114,29 +114,30 @@
     monogram(family, weight);
   };
 
-  /* BM: B high on the left, M low on the right, centered on their ink. Drawn in the footer oval and as the browser-tab icon */
-  const letters = (unit, family, weight) => {
-    const ink = (ch, size) => { pen.font = `${weight} ${size}px ${family}`; const m = pen.measureText(ch);
-      return { size, l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, t: m.actualBoundingBoxAscent, b: m.actualBoundingBoxDescent }; };
-    const B = ink("B", .34 * unit), M = ink("M", .3 * unit), x = B.r - .035 * unit + M.l, y = .12 * unit;
-    const left = Math.min(-B.l, x - M.l), right = Math.max(B.r, x + M.r), top = Math.min(-B.t, y - M.t), bottom = Math.max(B.b, y + M.b);
-    return { B: B.size, M: M.size, x, y, w: right - left, h: bottom - top, cx: (left + right) / 2, cy: (top + bottom) / 2 };
+  /* BM: side by side at one size, centered on their ink, with the same weight as the name. Drawn with its two rings
+     in the footer, and on its own as the browser-tab icon */
+  const letters = (size, family, weight) => {
+    pen.font = `${weight} ${size}px ${family}`;
+    const b = pen.measureText("B"), m = pen.measureText("M"), left = -b.actualBoundingBoxLeft, x = b.actualBoundingBoxRight + .12 * size + m.actualBoundingBoxLeft;
+    const right = x + m.actualBoundingBoxRight, top = b.actualBoundingBoxAscent;
+    return { size, x, w: right - left, h: top, cx: (left + right) / 2, cy: -top / 2 };
   };
   let icon, drawn;
   const monogram = (family, weight) => {
     const oval = $(".monogram"); if (!oval) return;
-    const W = oval.clientWidth, H = oval.clientHeight;
-    let g = letters(H * 1.16, family, weight);
-    const key = [family, W, H, g.w, g.h].join(); if (key === drawn) return;  // nothing new to draw
+    const W = oval.clientWidth, H = oval.clientHeight, one = letters(100, family, weight);
+    const g = letters(Math.min(.58 * W / one.w, .25 * H / one.h) * 100, family, weight);
+    const line = g.size * (parseFloat(root.style.getPropertyValue("--thick")) * .7 || 0);
+    const key = [family, W, H, g.w, g.h, line].join(); if (key === drawn) return;  // nothing new to draw
     drawn = key;
-    const reach = Math.hypot(g.w / W, g.h / H) / .91;  // 1 = touching the inner line
-    if (reach > .9) g = letters(H * 1.16 * .9 / reach, family, weight);
-    const x = W / 2 - g.cx, y = H / 2 - g.cy;
-    oval.innerHTML = `<svg width="${W}" height="${H}" fill="currentColor"><text x="${x}" y="${y}" font-size="${g.B}">B</text><text x="${x + g.x}" y="${y + g.y}" font-size="${g.M}">M</text></svg>`;
+    const x = W / 2 - g.cx, y = H / 2 - g.cy, ring = (inset, width) =>
+      `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W / 2 - inset}" ry="${H / 2 - inset}" fill="none" stroke-width="${width}"/>`;
+    oval.innerHTML = `<svg width="${W}" height="${H}" fill="currentColor" stroke="currentColor" stroke-linejoin="round">${ring(.7, 1.4)}${ring(.065 * W, .9)}
+      <g font-size="${g.size}" stroke-width="${line}"><text x="${x}" y="${y}">B</text><text x="${x + g.x}" y="${y}">M</text></g></svg>`;
 
-    const c = document.createElement("canvas"), p = c.getContext("2d"), i = letters(100, family, weight), k = 60 / Math.max(i.w, i.h);
-    c.width = c.height = 64; p.fillStyle = getComputedStyle(root).getPropertyValue("--olive"); p.setTransform(k, 0, 0, k, 32 - k * i.cx, 32 - k * i.cy);
-    p.font = `${weight} ${i.B}px ${family}`; p.fillText("B", 0, 0); p.font = `${weight} ${i.M}px ${family}`; p.fillText("M", i.x, i.y);
+    const c = document.createElement("canvas"), p = c.getContext("2d"), k = 60 / one.w;
+    c.width = c.height = 64; p.fillStyle = p.strokeStyle = getComputedStyle(root).getPropertyValue("--olive"); p.setTransform(k, 0, 0, k, 32 - k * one.cx, 32 - k * one.cy);
+    p.font = `${weight} 100px ${family}`; p.lineWidth = 5; p.lineJoin = "round"; [["B", 0], ["M", one.x]].forEach(([ch, at]) => { p.fillText(ch, at, 0); p.strokeText(ch, at, 0); });
     if (!icon) { document.querySelectorAll('link[rel="icon"]').forEach(l => l.remove()); icon = document.createElement("link"); icon.rel = "icon"; document.head.append(icon); }
     icon.href = c.toDataURL();
   };
