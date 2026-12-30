@@ -84,7 +84,7 @@
     px(brand, "font-size", size);
 
     // "Interiors" at a fixed height and distance under the name, so nothing moves when the font changes
-    const ref = size0 * ITALIANA[5], subCap = ref * (desk ? .55 : .62) * (tweak.sub || 1), below = .55 * ref + 3;
+    const ref = size0 * ITALIANA[5], subCap = ref * (desk ? .6 : .67) * (tweak.sub || 1), below = .55 * ref + 3;
     px(sub, "font-size", subCap / cap);
     trim(name, size * cap, 0); trim(sub, subCap, below);
     px(brand, "height", ref + below + subCap);
@@ -96,7 +96,7 @@
 
     // Phones and tablets: the menu fills its row evenly without wrapping
     setVar("--menu-fit", 1);
-    if (!desk) { const row = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0), up = phone ? clamp(1, .79 * room / row, 1.25) : 1;
+    if (!desk) { const row = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0), up = phone ? clamp(1, .77 * room / row, 1.25) : 1;
       setVar("--menu-fit", Math.min(up, .86 * room / row)); }
 
     // Underline: from the first letter's ink to the last's, 4px under the baseline

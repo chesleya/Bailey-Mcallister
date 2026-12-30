@@ -66,13 +66,13 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .nav-side { display: flex; justify-content: space-evenly; align-items: center; gap: 1rem; transform: translateY(var(--menu-shift)); }
 .nav-item { text-align: center; white-space: nowrap; }
 .nav-link {
-  --size: .9rem;
+  --size: .83rem;
   position: relative; padding-bottom: 5px; color: var(--accent);
-  font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .2em; text-transform: uppercase; transition: color .2s;
+  font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .25em; text-transform: uppercase; transition: color .2s;
 }
 .nav-link::before { content: ""; position: absolute; inset: -14px -10px -10px; }  /* a finger-sized tap area */
 .nav-link[aria-current]::after {  /* underline exactly as wide as the letters */
-  content: ""; position: absolute; top: var(--line-top, 100%); right: var(--line-right, .2em); left: var(--line-left, 0); height: 1px; background: currentColor;
+  content: ""; position: absolute; top: var(--line-top, 100%); right: var(--line-right, .25em); left: var(--line-left, 0); height: 1px; background: currentColor;
 }
 @media (hover: hover) { .nav-link:hover { color: var(--hover); } }
 
@@ -80,7 +80,7 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .brand-name { letter-spacing: .14em; }
 .small-c { text-transform: none; }  /* McAllister, in a line of capitals */
 .brand .small-c { font-size: var(--small-c, 1em); }
-.brand-sub { font-size: .55em; letter-spacing: .3em; padding-left: .3em; }
+.brand-sub { font-size: .6em; letter-spacing: .3em; padding-left: .3em; }
 
 /* Main */
 main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--header) + 3.5rem) 1.5rem 0; }
@@ -125,7 +125,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 4rem); }
 .sub { --size: 1.1rem; margin-top: .4em; letter-spacing: .04em; }
 .button {
   display: inline-block; max-width: 100%; margin-top: 1.5rem; padding: .7em 1.3em; border: 1px solid var(--button);
-  background: var(--button); color: var(--button-text); font-family: var(--sans); font-size: .95rem; letter-spacing: .07em; text-transform: uppercase;
+  background: var(--button); color: var(--button-text); font-family: var(--sans); font-size: .87rem; letter-spacing: .11em; text-transform: uppercase;
 }
 
 /* Footer */
@@ -135,16 +135,16 @@ main:has(.contact) { padding-top: calc(var(--header) + 4rem); }
 .monogram svg { position: absolute; inset: -1px; overflow: visible; font-family: var(--logo); font-weight: var(--logo-w); }
 .foot-text { display: flex; flex-direction: column; align-items: center; gap: .65rem; line-height: 1; }
 .place { --size: .96rem; letter-spacing: .24em; }
-.foot-text small { margin-top: .55rem; font-family: var(--sans); font-size: .84rem; letter-spacing: .07em; opacity: .8; }
+.foot-text small { margin-top: .55rem; font-family: var(--sans); font-size: .77rem; letter-spacing: .11em; opacity: .8; }
 
 /* Tablets and phones: the name on its own line, the menu under it */
 @media (max-width: 1023px) {
   .site-header, .home .site-header { padding: 3rem 1.25rem .75rem; }
   .nav { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 1.9rem; max-width: 660px; }
   .nav-side { display: contents; }
-  .nav-link { --size: .94rem; }
+  .nav-link { --size: .87rem; }
   .brand { order: -1; flex: 0 0 100%; }
-  .brand-sub { font-size: .62em; }
+  .brand-sub { font-size: .67em; }
 
   main { flex: 1 0 auto; padding: calc(var(--header) + 2.5rem) 1.5rem 5rem; }
   main:has(.contact) { flex: none; padding: calc(var(--header) + 4rem) 1.5rem 2.5rem; }
@@ -169,7 +169,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 4rem); }
 @media (max-width: 600px) {
   .site-header, .home .site-header { padding: 2rem .75rem .5rem; }
   .nav { max-width: none; padding: 0 .85rem; }
-  .nav-link { --size: .78rem; letter-spacing: .14em; }
+  .nav-link { --size: .72rem; letter-spacing: .18em; }
 
   main { padding: calc(var(--header) + 1.75rem) 1.1rem 2rem; }
   main:has(.contact) { padding: calc(var(--header) + 2.75rem) 1.1rem 4rem; }
@@ -196,5 +196,5 @@ main:has(.contact) { padding-top: calc(var(--header) + 4rem); }
   .home .site-footer { padding-top: 1.1rem; }
   .monogram { --h: 70px; }
   .place { --size: .88rem; letter-spacing: .18em; }
-  .foot-text small { font-size: .78rem; }
+  .foot-text small { font-size: .72rem; }
 }
