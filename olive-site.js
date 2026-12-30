@@ -68,7 +68,7 @@
     const scale = hWidth / ITALIANA[3], open = by => (ITALIANA[2] + by) * scale - gap;
     const letters = phone ? clamp(.01, open(.05), tweak.tight ? .02 : .055) : tweak.tight ? .05 : clamp(.045, open(.1), .14);
     const words = clamp(-.05, (ITALIANA[4] + (phone ? .112 : .212)) * scale - space - letters, phone ? .06 : tweak.tight ? .1 : .18);
-    const subLetters = clamp(phone ? .05 : .08, open(phone ? .13 : .22), phone || tweak.tight ? .13 : .3);
+    const subLetters = clamp(phone ? .05 : .08, open(phone ? .13 : .22), phone || tweak.tight ? .13 : .3) + .035;
     setVar("--small-c", tweak.capsOnly ? ".76em" : "1em");
     em(name, "letter-spacing", letters); em(name, "word-spacing", words);
     em(sub, "letter-spacing", subLetters); em(sub, "padding-left", subLetters);
