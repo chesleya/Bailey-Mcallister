@@ -156,7 +156,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .contact > img { width: 270px; }
 }
 @media (max-width: 600px) {
-  .site-header, .home .site-header { padding: 2rem .75rem .5rem; }
+  .site-header, .home .site-header { padding: 2.6rem .75rem .5rem; }  /* a little more room above the name (Chesley, Dec 30) */
   .nav { max-width: none; padding: 0 .85rem; }
   .nav-link { --size: .7rem; letter-spacing: .185em; }
 
