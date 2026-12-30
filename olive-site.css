@@ -1,5 +1,6 @@
 /* Bailey McAllister Interiors: the new design, complete. Used on its own (without style.css) by the -olive-dove pages.
-   Breakpoints: phones to 600px, tablets 601-1023px, desktop from 1024px. */
+   Breakpoints: phones to 600px (name over the menu), tablets 601-1023px and desktop from 1024px (menu on either side of the name).
+   Short landscape screens, like a phone on its side, have their own block at the end. */
 
 @font-face { font-family: "Mayfest"; font-display: swap; src: url(fonts/demo/mayfest.woff2) format("woff2"); }  /* demo: letters only, needs a license before launch */
 @font-face { font-family: "Italiana"; font-display: swap; src: url(fonts/olive/italiana.woff2) format("woff2"); }
@@ -115,8 +116,6 @@ html:has(.full[open]) { overflow: hidden; }
 .full-close::before, .full-close::after { content: ""; position: absolute; top: 50%; left: 50%; width: 22px; height: 1.5px; margin: -.75px 0 0 -11px; background: currentColor; transform: rotate(45deg); }
 .full-close::after { transform: rotate(-45deg); }
 .full-close:focus-visible { outline-offset: -10px; }
-@media (max-width: 1023px) { .cz-slides { cursor: zoom-in; } }
-@media (orientation: landscape) and (max-height: 500px) { .full-track img { padding: 0; } }  /* a phone on its side: the photo gets the whole height */
 @media (prefers-reduced-motion: reduce) { .full[open] { animation: none; } }
 
 /* About: photo beside the text, centered on each other; stacked on small tablets and phones */
@@ -147,7 +146,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 .place + .place::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 .55em .28em .6em; border-radius: 50%; background: currentColor; opacity: .7; }  /* dot between the towns */
 .foot-text small { font-family: var(--sans); font-size: .7rem; letter-spacing: .06em; text-transform: none; opacity: .75; }
 
-/* Tablets: the menu on either side of the name, like desktop, a little smaller (Chesley, Dec 30) */
+/* Tablets: the menu on either side of the name like desktop, a little smaller; the photo sized to its width */
 @media (max-width: 1023px) {
   .site-header, .home .site-header { padding: 2.6rem .75rem 1.6rem; }
   .nav { padding: 0 .5rem; }
@@ -160,7 +159,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 
   .carousel { height: auto; min-height: 0; }
   .cz-stage { flex: none; }
-  .cz-slides { height: min(64vw, calc(100svh - var(--header) - 10.75rem)); }
+  .cz-slides { height: min(64vw, calc(100svh - var(--header) - 10.75rem)); cursor: zoom-in; }  /* a tap opens it full screen */
   .cz-slides img { max-width: calc(100% - 22px); max-height: calc(100% - 22px); padding: 10px; }
   .cz-thumbs { margin-top: .6rem; }
 
@@ -173,15 +172,13 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .contact { gap: 1.75rem 3rem; }
   .contact > img { width: 250px; }
 }
+/* Phones: the name on its own line, the menu under it */
 @media (max-width: 600px) {
-  /* Phones: the name on its own line, the menu under it */
-  .site-header, .home .site-header { padding: 2.6rem .75rem .5rem; }  /* a little more room above the name (Chesley, Dec 30) */
-  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .site-header, .home .site-header { padding: 2.6rem .75rem .5rem; }
+  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 1.4rem; max-width: none; padding: 0 .85rem; }
   .nav-side { display: contents; }
   .brand { order: -1; flex: 0 0 100%; }
   .brand-sub { font-size: .42em; }
-  .contact { flex-direction: column; }
-  .nav { row-gap: 1.4rem; max-width: none; padding: 0 .85rem; }
   .nav-link { --size: .7rem; letter-spacing: .185em; }
 
   main { padding: calc(var(--header) + 1.75rem) 1.1rem 0; }
@@ -202,7 +199,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .about > img { max-width: 205px; padding: 8px; }
   .about p { font-size: 1rem; }
   .hello { font-size: 2.2rem; }
-  .contact { width: 100%; align-self: center; }
+  .contact { flex-direction: column; width: 100%; align-self: center; }
   .contact > img { width: 205px; padding: 8px; }
   .lead { font-size: 1.1rem; }
 
@@ -211,12 +208,13 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .place { font-size: .76rem; margin-right: -.14em; letter-spacing: .14em; }
 }
 
-/* Short landscape screens, like a phone turned sideways (Dec 30): the header scrolls away instead of
-   covering half the screen, and the photo takes most of the screen's height */
+/* Short landscape screens, like a phone on its side: the header scrolls away instead of covering half the screen,
+   and the photo takes most of the screen's height */
 @media (max-height: 520px) and (orientation: landscape) {
   .site-header, .home .site-header { position: absolute; padding-top: 1.4rem; padding-bottom: .9rem; }
-  main, .home main, main:has(.contact) { padding-top: calc(var(--header) + 1rem) !important; }
-  .carousel { height: auto !important; min-height: 0; }
+  main, .home main, main:has(.contact) { padding-top: calc(var(--header) + 1rem); }
+  .carousel { height: auto; min-height: 0; }
   .cz-stage { flex: none; }
-  .cz-slides { height: max(220px, calc(100svh - 5.5rem)) !important; }
+  .cz-slides { height: max(220px, calc(100svh - 5.5rem)); }
+  .full-track img { padding: 0; }  /* full screen, the photo gets the whole height */
 }

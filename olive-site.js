@@ -4,7 +4,7 @@
   const root = document.documentElement, $ = s => document.querySelector(s);
   const nav = $(".nav"), header = $(".site-header"), brand = $(".brand"), name = $(".brand-name"), sub = $(".brand-sub");
   const links = [...document.querySelectorAll(".nav-link")];
-  const screen = { phone: matchMedia("(max-width: 600px)"), desk: matchMedia("(min-width: 601px)"), big: matchMedia("(min-width: 1024px)"), wide: matchMedia("(min-width: 1200px)") };
+  const screen = { phone: matchMedia("(max-width: 600px)"), desk: matchMedia("(min-width: 1024px)"), wide: matchMedia("(min-width: 1200px)") };
   const pen = document.createElement("canvas").getContext("2d");
   const px = (el, prop, v) => el.style.setProperty(prop, v + "px"), em = (el, prop, v) => el.style.setProperty(prop, v + "em");
   const setVar = (k, v) => root.style.setProperty(k, v);
@@ -21,7 +21,7 @@
     px(el, "margin-top", gap - (y - cap - box.top)); px(el, "margin-bottom", y - box.bottom); };
 
   const fit = () => {
-    const phone = screen.phone.matches, desk = screen.desk.matches;
+    const phone = screen.phone.matches;  // phones stack the name over the menu; wider screens put the menu on either side
     const pad = getComputedStyle(nav), room = nav.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
 
     // Letter and word spacing, tighter on phones
@@ -30,15 +30,15 @@
     em(sub, "letter-spacing", subLetters); em(sub, "padding-left", subLetters);
 
     // The name's size, never wider than the menu
-    const ideal = desk ? (screen.wide.matches ? 33 : screen.big.matches ? 28 : 22) : phone ? .8 * room / (FULL - .32 + words) : Math.min(48, .6 * room / (FULL - .32 + words));
+    const ideal = phone ? .8 * room / (FULL - .32 + words) : screen.wide.matches ? 33 : screen.desk.matches ? 28 : 22;
     px(brand, "font-size", 100);
     const width = name.getBoundingClientRect().width / 100;
     let size = ideal * Math.sqrt((FULL + words) / width);
-    if (!desk) size = Math.min(size, room / width);
+    if (phone) size = Math.min(size, room / width);
     px(brand, "font-size", size);
 
     // "Interiors" at a fixed height and distance under the name, so nothing moves while the fonts load
-    const ref = ideal * CAPS, subCap = ref * (desk ? .4 : .42), below = .62 * ref + 3;
+    const ref = ideal * CAPS, subCap = ref * (phone ? .42 : .4), below = .62 * ref + 3;
     px(sub, "font-size", subCap / SANS_CAPS);
     trim(name, size * CAPS, 0); trim(sub, subCap, below);
     px(brand, "height", ref + below + subCap);
@@ -47,10 +47,10 @@
     const thick = parseFloat(getComputedStyle(root).getPropertyValue("--thick"));
     name.style.webkitTextStrokeWidth = thick * ref + "px"; sub.style.webkitTextStrokeWidth = thick * .4 * subCap + "px";
 
-    // Phones and tablets: the menu fills its row evenly without wrapping
+    // Phones: the menu fills its row evenly without wrapping
     setVar("--menu-fit", 1);
-    if (!desk) { const row = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0), up = phone ? Math.max(1, Math.min(1.25, .765 * room / row)) : 1;
-      setVar("--menu-fit", Math.min(up, .86 * room / row)); }
+    if (phone) { const row = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0);
+      setVar("--menu-fit", Math.min(Math.max(1, Math.min(1.25, .765 * room / row)), .86 * room / row)); }
 
     // Underline: from the first letter's ink to the last's, 4px under the baseline
     links.filter(a => a.hasAttribute("aria-current")).forEach(a => {
@@ -59,9 +59,9 @@
       px(a, "--line-left", -first.actualBoundingBoxLeft); px(a, "--line-right", parseFloat(s.letterSpacing) + last.width - last.actualBoundingBoxRight);
       px(a, "--line-top", baseline(a) - a.getBoundingClientRect().top + 4); });
 
-    // Desktop: the menu centered on the name's capitals
+    // Tablets and desktop: the menu centered on the name's capitals
     setVar("--menu-shift", "0px");
-    if (desk) { const s = getComputedStyle(links[0]); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    if (!phone) { const s = getComputedStyle(links[0]); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
       setVar("--menu-shift", (baseline(name) - size * CAPS / 2) - (baseline(links[0]) - pen.measureText("H").actualBoundingBoxAscent / 2) + "px"); }
     setVar("--header", header.offsetHeight + "px");
     monogram(thick);
@@ -118,7 +118,7 @@
     const stage = $(".cz-stage"), slides = $(".cz-slides"); if (!stage) return;
     const prev = $(".cz-prev"), next = $(".cz-next"), GAP = 10;
     const place = () => {
-      if (!screen.big.matches) { prev.style.left = next.style.right = ""; return; }
+      if (!screen.desk.matches) { prev.style.left = next.style.right = ""; return; }
       const photo = slides.querySelector(".on")?.getBoundingClientRect(), box = stage.getBoundingClientRect(); if (!photo || photo.width < 60) return;
       px(prev, "left", Math.max(0, photo.left - box.left - prev.offsetWidth - GAP)); px(next, "right", Math.max(0, box.right - photo.right - next.offsetWidth - GAP)); };
     const sizes = new ResizeObserver(place); sizes.observe(stage);
@@ -221,7 +221,7 @@
     const close = () => view.close();
 
     slides.addEventListener("click", () => {
-      const n = [...slides.children].findIndex(p => p.classList.contains("on")); if (screen.big.matches || n < 0) return;
+      const n = [...slides.children].findIndex(p => p.classList.contains("on")); if (screen.desk.matches || n < 0) return;
       if (!track.children.length) track.append(...[...slides.children].map((p, k) => {
         const img = new Image(); img.alt = p.alt || `Photo ${k + 1}`; img.src = thumbs.children[k].firstChild.src; return img; }));
       document.body.classList.add("lb-open");  // tells site.js to leave the arrow keys alone
