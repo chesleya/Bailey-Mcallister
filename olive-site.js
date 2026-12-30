@@ -245,9 +245,9 @@
     document.fonts.ready.then(size);
   };
 
-  /* Preview only: two kitchens open the slideshow, and the bedroom, nearly square and not on
-     the live site yet, sits where the wide photos give way to the tall ones. Done here because
-     content/gallery.json also feeds the live site; at launch, make the same changes there and delete this block. */
+  /* Preview only: the slideshow opens on the kitchen with the brown chairs, then the green bedroom (not on the
+     live site yet), then the green kitchen. Done here because content/gallery.json also feeds the live site;
+     at launch, make the same changes there and delete this block. */
   const get = window.fetch;
   window.fetch = async (url, options) => { const res = await get(url, options);
     if (!String(url).startsWith("content/gallery.json")) return res;
@@ -256,8 +256,7 @@
       first("mill-valley-cottage-0494"); first("kentfield-ranch-0073");  // green kitchen, then the one with the brown chairs ahead of it
       const pink = data.photos.find(p => p.image === "images/mill-valley-cottage-0419.jpg");  // pink room without its ceiling light
       if (pink) pink.image = "images/mill-valley-cottage-0419-cropped.jpg";
-      const tall = data.photos.findIndex(p => p.image === "images/ross-classic-6151.jpg");  // first of the tall photos
-      data.photos.splice(tall < 0 ? data.photos.length : tall, 0, { image: "images/green-bedroom.jpg", caption: "Green bedroom with a four-poster bed" });
+      data.photos.splice(1, 0, { image: "images/green-bedroom.jpg", caption: "Green bedroom with a four-poster bed" });
     }
     return new Response(JSON.stringify(data)); };
 })();
