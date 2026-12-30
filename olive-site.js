@@ -136,7 +136,7 @@
       <g font-size="${g.size}" stroke-width="${line}"><text x="${x}" y="${y}">B</text><text x="${x + g.x}" y="${y + g.y}">M</text></g></svg>`;
 
     const c = document.createElement("canvas"), p = c.getContext("2d"), k = 58 / Math.max(one.w, one.h);
-    c.width = c.height = 64; p.fillStyle = p.strokeStyle = getComputedStyle(root).getPropertyValue("--olive"); p.setTransform(k, 0, 0, k, 32 - k * one.cx, 32 - k * one.cy);
+    c.width = c.height = 64; p.fillStyle = p.strokeStyle = getComputedStyle(root).getPropertyValue("--brick"); p.setTransform(k, 0, 0, k, 32 - k * one.cx, 32 - k * one.cy);
     p.font = `${weight} 100px ${family}`; p.lineWidth = 5; p.lineJoin = "round"; [["B", 0, 0], ["M", one.x, one.y]].forEach(at => { p.fillText(...at); p.strokeText(...at); });
     if (!icon) { document.querySelectorAll('link[rel="icon"]').forEach(l => l.remove()); icon = document.createElement("link"); icon.rel = "icon"; document.head.append(icon); }
     icon.href = c.toDataURL();

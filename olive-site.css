@@ -9,22 +9,22 @@
 
 :root {
   /* colors */
-  --olive: #4D5730;
+  --brick: #9B594F;   /* Farrow & Ball Picture Gallery Red, No. 42 */
   --dove: #EFEEE5;    /* Benjamin Moore White Dove, OC-17 */
-  --page: var(--olive);
+  --page: var(--brick);
   --text: var(--dove);  /* logo and reading text */
-  --mat: #606B43;     /* frame around photos */
-  --sage: #C0C69D;    /* footer */
+  --mat: #AD6F64;     /* frame around photos */
+  --sage: #F0DACE;    /* footer */
   --seal: var(--sage);  /* the BM oval */
-  --deep: #2C3320;    /* email button; its lettering when there is an accent */
+  --deep: #4A2621;    /* email button; its lettering when there is an accent */
   --accent: var(--text);  /* menu, arrows and email button. Class "accented" on <html> turns the accent on */
-  --hover: #CBCDB8;
+  --hover: #E3CBBE;
   --button: var(--deep);
   --button-text: var(--text);
-  --arrow: rgba(58, 68, 34, .2);  /* behind the carousel arrows */
-  --arrow-hover: rgba(92, 106, 56, .4);
-  --arrow-phone: rgba(58, 68, 34, .28);  /* on phones they sit on the photo */
-  --arrow-glow: rgba(34, 38, 26, .75);
+  --arrow: rgba(104, 48, 40, .2);  /* behind the carousel arrows */
+  --arrow-hover: rgba(196, 130, 118, .4);
+  --arrow-phone: rgba(104, 48, 40, .28);  /* on phones they sit on the photo */
+  --arrow-glow: rgba(48, 24, 20, .75);
 
   /* type */
   --logo: "Mayfest", "Italiana", serif;  /* Italiana fills in the numbers and punctuation the Mayfest demo lacks */
@@ -34,7 +34,7 @@
   /* set by olive-site.js to suit the logo font; these defaults suit Mayfest */
   --fit: 1;           /* evens out letter height from font to font */
   --thick: .045;      /* outline that keeps thin fonts readable, as a share of letter height */
-  --heft: 0;          /* extra weight on all lettering: green on white looks thinner than white on green */
+  --heft: 0;          /* extra weight on all lettering: red on white looks thinner than white on red */
   --menu-fit: 1;      /* keeps the menu on one line */
   --menu-shift: 0px;  /* centers the menu on the name's capitals */
   --header: 131px;    /* the header's real height */
@@ -46,20 +46,19 @@
   --button-text: var(--deep);
 }
 
-/* Flipped: green on White Dove. Class "flipped" on <html> (the -dove pages) */
+/* Flipped: brick red on White Dove. Class "flipped" on <html> (the -dove pages) */
 :root.flipped {
-  --olive: #456425;  /* fresher than on the green pages; olive turns brown on white */
   --heft: .02;
   --page: var(--dove);
-  --text: var(--olive);
+  --text: var(--brick);
   --mat: #E6E0D1;
-  --sage: #5E7A3C;
-  --seal: #8A9A6C;
-  --hover: #6E8C47;
-  --button: var(--olive);
+  --sage: #A3635A;
+  --seal: #BC8B80;
+  --hover: #BA7D72;
+  --button: var(--brick);
   --button-text: var(--dove);
-  --arrow: rgba(69, 100, 37, .08);
-  --arrow-hover: rgba(69, 100, 37, .18);
+  --arrow: rgba(155, 89, 79, .08);
+  --arrow-hover: rgba(155, 89, 79, .18);
   --arrow-phone: rgba(239, 238, 229, .5);
   --arrow-glow: rgba(239, 238, 229, .8);
 }
