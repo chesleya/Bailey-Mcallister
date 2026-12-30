@@ -33,6 +33,7 @@
   /* set by olive-site.js to suit the logo font; these defaults suit Mayfest */
   --fit: 1;           /* evens out letter height from font to font */
   --thick: .045;      /* outline that keeps thin fonts readable, as a share of letter height */
+  --heft: 0;          /* extra weight on all lettering: green on white looks thinner than white on green */
   --menu-fit: 1;      /* keeps the menu on one line */
   --menu-shift: 0px;  /* centers the menu on the name's capitals */
   --header: 131px;    /* the header's real height */
@@ -46,15 +47,17 @@
 
 /* Flipped: green on White Dove. Class "flipped" on <html> (the -dove pages) */
 :root.flipped {
+  --olive: #456425;  /* fresher than on the green pages; olive turns brown on white */
+  --heft: .02;
   --page: var(--dove);
   --text: var(--olive);
-  --mat: #DCDDC9;
-  --sage: #6C7649;
-  --hover: #7F8A58;
+  --mat: #D8DFC6;
+  --sage: #5E7A3C;
+  --hover: #6E8C47;
   --button: var(--olive);
   --button-text: var(--dove);
-  --arrow: rgba(77, 87, 48, .08);
-  --arrow-hover: rgba(77, 87, 48, .18);
+  --arrow: rgba(69, 100, 37, .08);
+  --arrow-hover: rgba(69, 100, 37, .18);
   --arrow-phone: rgba(239, 238, 229, .5);
   --arrow-glow: rgba(239, 238, 229, .8);
 }
@@ -91,6 +94,7 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
   position: relative; padding-bottom: 5px; color: var(--accent);
   font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .3em; text-transform: uppercase; transition: color .2s;
 }
+.nav-link, .button, .foot-text small { -webkit-text-stroke: calc(var(--heft) * 1.4em) currentColor; }
 .nav-link::before { content: ""; position: absolute; inset: -14px -10px -10px; }  /* a finger-sized tap area */
 .nav-link[aria-current]::after {  /* underline exactly as wide as the letters */
   content: ""; position: absolute; top: var(--line-top, 100%); right: var(--line-right, .3em); left: var(--line-left, 0); height: 1px; background: currentColor;

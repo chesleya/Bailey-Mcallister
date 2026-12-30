@@ -90,7 +90,7 @@
     px(brand, "height", ref + below + subCap);
 
     // Thin fonts get a hairline outline: stems at least 13% of the capital height, hairlines at least 5%
-    const thick = clamp(0, Math.max(.13 - stem, .05 - hair), .045);
+    const thick = clamp(0, Math.max(.13 - stem, .05 - hair), .045) + (parseFloat(css.getPropertyValue("--heft")) || 0);
     name.style.webkitTextStrokeWidth = thick * ref + "px"; sub.style.webkitTextStrokeWidth = thick * subCap + "px";
     setVar("--thick", thick); setVar("--fit", JOST_CAPS / cap);
 
