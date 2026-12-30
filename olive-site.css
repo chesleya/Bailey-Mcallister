@@ -54,7 +54,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }  /* for screen readers and search */
 
 /* Everything set in the logo font at a matched letter height */
-.nav-link, .lead, .sub, .place {
+.nav-link, .lead, .place {
   font-family: var(--logo); font-weight: var(--logo-w); font-size: calc(var(--size) * var(--fit));
   -webkit-text-stroke: calc(var(--thick) * .7em) currentColor;
 }
@@ -119,10 +119,7 @@ main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--heade
 /* Contact */
 main:has(.contact) { padding-top: calc(var(--header) + 4rem); }
 .contact { max-width: 560px; margin: 0 auto 3.25rem; text-align: center; }
-.contact p { margin: 1.3rem 0; font-size: 1.3rem; line-height: 1.55; text-wrap: balance; }
-.lead, .sub { display: block; }
-.lead { --size: 1.903rem; line-height: 1.1; letter-spacing: .01em; }
-.sub { --size: 1.1rem; margin-top: .4em; letter-spacing: .04em; }
+.lead { --size: 1.903rem; margin: 1.3rem 0; line-height: 1.25; text-wrap: balance; letter-spacing: .01em; }
 .button {
   display: inline-block; max-width: 100%; margin-top: 1.5rem; padding: .7em 1.3em; border: 1px solid var(--button);
   background: var(--button); color: var(--button-text); font-family: var(--sans); font-size: .95rem; letter-spacing: .07em; text-transform: uppercase;
@@ -186,11 +183,9 @@ main:has(.contact) { padding-top: calc(var(--header) + 4rem); }
   .about { margin: 1.75rem auto 3rem; }
   .about > img { max-width: 205px; padding: 8px; }
   .about p + p { margin-top: 1.5rem; }
-  .contact, .contact p { margin: 0; }
+  .contact, .lead { margin: 0; }
   .contact { width: 100%; align-self: center; }
-  .contact p { font-size: 1.2rem; }
   .lead { --size: 1.543rem; }
-  .sub { --size: 1rem; }
 
   .site-footer { padding: 1.5rem 1.5rem calc(2.75rem + env(safe-area-inset-bottom)); }
   .home .site-footer { padding-top: 1.1rem; }
