@@ -8,17 +8,17 @@
 
 :root {
   /* colors */
-  --brick: #9B594F;   /* Farrow & Ball Picture Gallery Red, No. 42 */
+  --brick: #7D4A4D;   /* the red Bailey chose, sampled from a screenshot */
   --dove: #EFEEE5;    /* Benjamin Moore White Dove, OC-17 */
   --page: var(--dove);
   --text: var(--brick);
-  --hover: #BA7D72;
+  --hover: #A16C6E;
   --mat: #E5E0D6;     /* frame around photos */
-  --footer: #A3635A;
-  --seal: #BC8B80;    /* the BM oval */
-  --arrow: rgba(155, 89, 79, .08);  /* behind the carousel arrows */
-  --arrow-hover: rgba(155, 89, 79, .18);
-  --arrow-phone: rgba(232, 213, 204, .78);  /* on phones they sit on the photo */
+  --footer: #875659;
+  --seal: #A98486;    /* the BM oval */
+  --arrow: rgba(125, 74, 77, .08);  /* behind the carousel arrows */
+  --arrow-hover: rgba(125, 74, 77, .18);
+  --arrow-phone: rgba(226, 210, 207, .78);  /* on phones they sit on the photo */
 
   /* type */
   --logo: "Mayfest", "Italiana", serif;  /* Italiana fills in the numbers and punctuation the Mayfest demo lacks */
