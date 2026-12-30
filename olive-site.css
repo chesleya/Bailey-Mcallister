@@ -8,13 +8,13 @@
 
 :root {
   /* colors */
-  --olive: #4A4C2F;   /* page */
-  --mat: #5B5E40;     /* frame around photos */
-  --cream: #F0E0BE;   /* logo and reading text */
-  --sage: #B9BA96;    /* footer */
-  --deep: #2D2F20;    /* email button; its lettering when there is an accent */
+  --olive: #4D5730;   /* page */
+  --mat: #606B43;     /* frame around photos */
+  --cream: #F7EFDD;   /* logo and reading text */
+  --sage: #C0C69D;    /* footer */
+  --deep: #2C3320;    /* email button; its lettering when there is an accent */
   --accent: var(--cream);  /* menu, arrows and email button. To set an accent, add class "accented" and give --accent a color */
-  --hover: #C6B998;
+  --hover: #CFCBB2;
   --button: var(--deep);
   --button-text: var(--cream);
 
@@ -76,6 +76,8 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 
 .brand { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--logo); font-weight: var(--logo-w); font-size: 33px; line-height: normal; white-space: nowrap; text-transform: uppercase; }
 .brand-name { letter-spacing: .14em; }
+.small-c { text-transform: none; }  /* McAllister, in a line of capitals */
+.brand .small-c { font-size: var(--small-c, 1em); }
 .brand-sub { font-size: .55em; letter-spacing: .3em; padding-left: .3em; }
 
 /* Main */
@@ -94,9 +96,9 @@ main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--heade
 .cz-slides img[src], .cz-thumbs img, .about > img { background: var(--mat); }
 .cz-prev, .cz-next {
   position: absolute; top: 50%; width: 3rem; height: 4.5rem; transform: translateY(-50%);
-  background: rgba(60, 66, 36, .2); color: var(--accent); font: 400 2.2rem/1 "Arrows", serif; transition: left .3s, right .3s, background .2s;
+  background: rgba(58, 68, 34, .2); color: var(--accent); font: 400 2.2rem/1 "Arrows", serif; transition: left .3s, right .3s, background .2s;
 }
-:is(.cz-prev, .cz-next):hover { background: rgba(90, 97, 57, .4); }
+:is(.cz-prev, .cz-next):hover { background: rgba(92, 106, 56, .4); }
 .cz-prev { left: 0; }
 .cz-next { right: 0; }
 .cz-thumbs { display: flex; flex: none; justify-content: safe center; gap: .45rem; margin-top: .4rem; overflow-x: auto; scrollbar-width: none; }
@@ -174,7 +176,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 4rem); }
   /* the photo runs edge to edge, in its own shape, with the arrows over it */
   .cz-slides { height: 70vw; transition: height .35s; }
   .cz-slides img { max-width: 100%; max-height: 100%; padding: 0; }
-  .cz-prev, .cz-next { width: 1.75rem; height: 2.4rem; background: rgba(60, 66, 36, .28); font-size: 1.3rem; text-shadow: 0 0 5px rgba(34, 38, 26, .75); }
+  .cz-prev, .cz-next { width: 1.75rem; height: 2.4rem; background: rgba(58, 68, 34, .28); font-size: 1.3rem; text-shadow: 0 0 5px rgba(34, 38, 26, .75); }
   :is(.cz-prev, .cz-next)::after { content: ""; position: absolute; inset: -12px; }  /* a finger-sized tap area */
   .cz-thumbs { margin-top: 1.5rem; padding: 0 1.1rem; }
   .cz-thumbs img { height: 46px; padding: 2px; }

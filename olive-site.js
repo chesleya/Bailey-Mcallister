@@ -29,8 +29,9 @@
     "Vielotta": [.1544, .0294, .125, .43, .15, .68], "Willow Starlion": [.1357, .0286, .185, .41, .25, .7],
     "Zaslia": [.0571, .0071, .215, .38, .145, .7],
   };
-  /* Exceptions by eye: "Interiors" drawn larger, the name larger on phones, or tighter letters */
-  const TWEAKS = { "Clustery Royals": { sub: 1.3 }, "Aginers": { sub: 1.3, phone: 1.15 }, "Transcity": { tight: true } };
+  /* Exceptions by eye: "Interiors" drawn larger, the name larger on phones, tighter letters, or a font without
+     lowercase, whose c in McAllister is a scaled-down capital */
+  const TWEAKS = { "Clustery Royals": { sub: 1.3 }, "Aginers": { sub: 1.3, phone: 1.15, capsOnly: true }, "Zaslia": { capsOnly: true }, "Transcity": { tight: true } };
   const ITALIANA = FONTS.Italiana, ITALIANA_WIDTH = 9.633;  // the name's width in Italiana, in em, before any extra word space
   const JOST_CAPS = .7;  // the menu, town and contact sizes in the stylesheet are written for this capital height
 
@@ -68,6 +69,7 @@
     const letters = phone ? clamp(.01, open(.05), tweak.tight ? .02 : .055) : tweak.tight ? .05 : clamp(.045, open(.1), .14);
     const words = clamp(-.05, (ITALIANA[4] + (phone ? .112 : .212)) * scale - space - letters, phone ? .06 : tweak.tight ? .1 : .18);
     const subLetters = clamp(phone ? .05 : .08, open(phone ? .13 : .22), phone || tweak.tight ? .13 : .3);
+    setVar("--small-c", tweak.capsOnly ? ".76em" : "1em");
     em(name, "letter-spacing", letters); em(name, "word-spacing", words);
     em(sub, "letter-spacing", subLetters); em(sub, "padding-left", subLetters);
 
