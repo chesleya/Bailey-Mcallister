@@ -164,7 +164,83 @@
     const sizes = new ResizeObserver(place); sizes.observe(stage);
     new MutationObserver(() => { slides.querySelectorAll("img").forEach(i => sizes.observe(i)); place(); })
       .observe(slides, { subtree: true, childList: true, attributeFilter: ["class"] });
+    swipe(stage, slides);
   });
+
+  /* Touch: the photo follows the finger with its neighbor beside it, then settles on one of them. Takes the place of
+     site.js's swipe, which only fades. On phones it also sets the slideshow's height, easing it from one photo's shape to
+     the next; the photos themselves never change size (site.js's own height is overruled in olive-site.css) */
+  const swipe = (stage, slides) => {
+    const thumbs = $(".cz-thumbs"), GAP = 12, EASE = "cubic-bezier(.22, .8, .3, 1)";
+    const photos = () => [...slides.children], current = () => photos().findIndex(p => p.classList.contains("on"));
+    let tallest = 0, view = innerHeight;  // the height when the page opened: the address bar sliding away must not resize photos
+    const height = p => p?.naturalWidth ? Math.min(tallest, slides.clientWidth * p.naturalHeight / p.naturalWidth) : 0;
+    const setHeight = h => { if (h) px(slides, "--photo-h", h); };
+    const size = () => {
+      tallest = Math.max(260, view - (stage.getBoundingClientRect().top + scrollY) - thumbs.offsetHeight - 40);
+      px(slides, "--tallest", tallest); if (!drag) setHeight(height(photos()[current()]));
+    };
+
+    let drag = null, settling = null;
+    const move = dx => {
+      const { from, to, side, w } = drag;
+      from.style.transform = `translate3d(${dx}px, 0, 0)`; to.style.transform = `translate3d(${dx + side * (w + GAP)}px, 0, 0)`;
+      const a = height(from), b = height(to) || a; setHeight(a + (b - a) * Math.min(1, Math.abs(dx) / w));
+    };
+    const pick = dx => {  // which neighbor is coming in
+      const all = photos(), side = dx < 0 ? 1 : -1; if (drag.side === side) return;
+      if (drag.to) drag.to.style.cssText = "";
+      const n = (drag.at + side + all.length) % all.length; Object.assign(drag, { side, n, to: all[n] });
+      if (!drag.to.src) drag.to.src = drag.to.dataset.src;
+      drag.to.style.opacity = 1;
+    };
+    const finish = () => {
+      if (!settling) return;
+      clearTimeout(settling); settling = null;
+      drag.from.style.cssText = drag.to.style.cssText = ""; slides.style.transition = "";
+      slides.offsetWidth; slides.classList.remove("swiping"); drag = null; size();
+    };
+    const settle = go => {
+      const { from, to, side, w, n } = drag, time = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320;
+      from.style.transition = to.style.transition = `transform ${time}ms ${EASE}`; slides.style.transition = `height ${time}ms ${EASE}`;
+      from.style.opacity = 1; slides.offsetWidth;
+      move(go ? -side * (w + GAP) : 0);
+      if (go) thumbs.children[n].click();  // site.js marks the new photo and loads the ones after it
+      settling = setTimeout(finish, time + 30);
+    };
+
+    stage.addEventListener("touchstart", e => {
+      e.stopPropagation(); finish();
+      if (e.touches.length > 1) { if (drag?.to) settle(false); else drag = null; return; }
+      const at = current(); if (at < 0 || photos().length < 2) return;
+      const t = e.touches[0]; drag = { at, from: photos()[at], x: t.clientX, y: t.clientY, w: slides.clientWidth, last: t.clientX, when: e.timeStamp, speed: 0 };
+    }, { capture: true, passive: true });
+    stage.addEventListener("touchmove", e => {
+      if (!drag || settling) return;
+      const t = e.touches[0];
+      if (!drag.to) {
+        const dx = t.clientX - drag.x, dy = t.clientY - drag.y; if (Math.hypot(dx, dy) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }  // scrolling the page
+        drag.x = t.clientX; slides.classList.add("swiping"); pick(dx);
+      }
+      if (e.cancelable) e.preventDefault();
+      const dx = t.clientX - drag.x; if (dx) pick(dx); move(dx);
+      drag.speed = .6 * (t.clientX - drag.last) / Math.max(1, e.timeStamp - drag.when) + .4 * drag.speed; drag.last = t.clientX; drag.when = e.timeStamp;
+    }, { passive: false });
+    const end = e => {
+      if (!drag || settling) return;
+      if (!drag.to) { drag = null; return; }
+      const dx = drag.last - drag.x, speed = e.timeStamp - drag.when > 90 ? 0 : drag.speed, toward = -drag.side;  // px per ms; none if the finger rested
+      settle(e.type === "touchend" && dx * toward > 0 && speed * toward > -.2 && (dx * toward > drag.w * .3 || speed * toward > .3));
+    };
+    stage.addEventListener("touchend", end); stage.addEventListener("touchcancel", end);
+
+    slides.addEventListener("load", size, true);
+    new MutationObserver(() => { if (!drag) size(); }).observe(slides, { subtree: true, childList: true, attributeFilter: ["class"] });
+    let wide = innerWidth;
+    addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; view = innerHeight; finish(); size(); } });
+    document.fonts.ready.then(size);
+  };
 
   /* Preview only: the kitchen (second in the list) shows first, and the bedroom, nearly square and not on
      the live site yet, sits where the wide photos give way to the tall ones. Done here because

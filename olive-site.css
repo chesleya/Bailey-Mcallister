@@ -115,13 +115,15 @@ main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--heade
 
 /* Home: one photo at a time with thumbnails, sized to fit the screen (site.js runs it) */
 .carousel { display: flex; flex-direction: column; height: calc(100vh - var(--header) - .5rem); height: calc(100svh - var(--header) - .5rem); min-height: 360px; }
-.cz-stage { position: relative; flex: 1; min-height: 0; }
+.cz-stage { position: relative; flex: 1; min-height: 0; touch-action: pan-y pinch-zoom; }
 .cz-slides { position: relative; height: 100%; }
 .cz-slides img {
   position: absolute; inset: 0; max-width: calc(100% - 116px); max-height: 100%; margin: auto; padding: 8px;
   object-fit: contain; opacity: 0; transition: opacity .6s;
 }
 .cz-slides img.on { opacity: 1; }
+.cz-slides.swiping { overflow: hidden; }  /* a finger is moving the photos (olive-site.js) */
+.cz-slides.swiping img { transition: none; will-change: transform; }
 .cz-slides img[src], .cz-thumbs img, .about > img, .contact > img { background: var(--mat); }
 .cz-prev, .cz-next {
   position: absolute; top: 50%; width: 3rem; height: 4.5rem; transform: translateY(-50%);
@@ -201,8 +203,9 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .home main { padding: calc(var(--header) + .8rem) 0 0; }
 
   /* the photo runs edge to edge, in its own shape, with the arrows over it */
-  .cz-slides { height: 70vw; transition: height .35s; }
-  .cz-slides img { max-width: 100%; max-height: 100%; padding: 0; }
+  .cz-slides { height: var(--photo-h, 70vw) !important; overflow: hidden; transition: height .35s; }
+  .cz-slides.swiping { transition: none; }
+  .cz-slides img { inset: 0 0 auto; max-width: 100%; max-height: var(--tallest, 100%); margin: 0 auto; padding: 0; }
   .cz-prev, .cz-next { width: 1.75rem; height: 2.4rem; background: var(--arrow-phone); font-size: 1.3rem; text-shadow: 0 0 5px var(--arrow-glow); }
   :is(.cz-prev, .cz-next)::after { content: ""; position: absolute; inset: -12px; }  /* a finger-sized tap area */
   .cz-thumbs { margin-top: 1.5rem; padding: 0 1.1rem; }
