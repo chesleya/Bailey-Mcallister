@@ -1,4 +1,4 @@
-/* Bailey McAllister Interiors, olive design: sizes the name, menu and BM monogram from how the fonts
+/* Bailey McAllister Interiors, new design: sizes the name, menu and BM monogram from how the fonts
    really draw, places the carousel arrows, and runs the swipe. The page is laid out by olive-site.css. Loaded right after the header, so the name is in place before the rest of the page is drawn. */
 (() => {
   const root = document.documentElement, $ = s => document.querySelector(s);
@@ -21,11 +21,11 @@
     px(el, "margin-top", gap - (y - cap - box.top)); px(el, "margin-bottom", y - box.bottom); };
 
   const fit = () => {
-    const phone = screen.phone.matches, desk = screen.desk.matches, sans = root.classList.contains("flipped");  // sans: "Interiors" in the menu's font
+    const phone = screen.phone.matches, desk = screen.desk.matches;
     const pad = getComputedStyle(nav), room = nav.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
 
     // Letter and word spacing, tighter on phones
-    const words = phone ? .06 : .1747, subLetters = sans ? .42 : phone ? .085 : .1354;
+    const words = phone ? .06 : .1747, subLetters = .42;
     em(name, "letter-spacing", phone ? .03 : .065); em(name, "word-spacing", words);
     em(sub, "letter-spacing", subLetters); em(sub, "padding-left", subLetters);
 
@@ -38,14 +38,14 @@
     px(brand, "font-size", size);
 
     // "Interiors" at a fixed height and distance under the name, so nothing moves while the fonts load
-    const ref = ideal * CAPS, subCap = ref * (sans ? (desk ? .4 : .42) : (desk ? .6 : .67)), below = (sans ? .62 : .55) * ref + 3;
-    px(sub, "font-size", subCap / (sans ? SANS_CAPS : CAPS));
+    const ref = ideal * CAPS, subCap = ref * (desk ? .4 : .42), below = .62 * ref + 3;
+    px(sub, "font-size", subCap / SANS_CAPS);
     trim(name, size * CAPS, 0); trim(sub, subCap, below);
     px(brand, "height", ref + below + subCap);
 
     // Mayfest is thin, so it gets a hairline outline, set in olive-site.css
-    const css = getComputedStyle(root), thick = parseFloat(css.getPropertyValue("--thin")) + parseFloat(css.getPropertyValue("--heft"));
-    name.style.webkitTextStrokeWidth = thick * ref + "px"; sub.style.webkitTextStrokeWidth = (sans ? thick * .4 : thick) * subCap + "px";
+    const thick = parseFloat(getComputedStyle(root).getPropertyValue("--thick"));
+    name.style.webkitTextStrokeWidth = thick * ref + "px"; sub.style.webkitTextStrokeWidth = thick * .4 * subCap + "px";
 
     // Phones and tablets: the menu fills its row evenly without wrapping
     setVar("--menu-fit", 1);

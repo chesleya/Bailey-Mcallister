@@ -1,5 +1,4 @@
-/* Bailey McAllister Interiors: the olive design, complete.
-   Used on its own (without style.css): the -dove pages are red on White Dove, the other olive pages White Dove on red.
+/* Bailey McAllister Interiors: the new design, complete. Used on its own (without style.css) by the -olive-dove pages.
    Breakpoints: phones to 600px, tablets 601-1023px, desktop from 1024px. */
 
 @font-face { font-family: "Mayfest"; font-display: swap; src: url(fonts/demo/mayfest.woff2) format("woff2"); }  /* demo: letters only, needs a license before launch */
@@ -11,47 +10,26 @@
   /* colors */
   --brick: #9B594F;   /* Farrow & Ball Picture Gallery Red, No. 42 */
   --dove: #EFEEE5;    /* Benjamin Moore White Dove, OC-17 */
-  --page: var(--brick);
-  --text: var(--dove);  /* logo and reading text */
-  --mat: #AD6F64;     /* frame around photos */
-  --sage: #F0DACE;    /* footer */
-  --seal: var(--sage);  /* the BM oval */
-  --hover: #E3CBBE;
-  --button: #4A2621;
-  --button-text: var(--text);
-  --arrow: rgba(104, 48, 40, .2);  /* behind the carousel arrows */
-  --arrow-hover: rgba(196, 130, 118, .4);
-  --arrow-phone: rgba(104, 48, 40, .28);  /* on phones they sit on the photo */
-  --arrow-glow: rgba(48, 24, 20, .75);
+  --page: var(--dove);
+  --text: var(--brick);
+  --hover: #BA7D72;
+  --mat: #E5E0D6;     /* frame around photos */
+  --footer: #A3635A;
+  --seal: #BC8B80;    /* the BM oval */
+  --arrow: rgba(155, 89, 79, .08);  /* behind the carousel arrows */
+  --arrow-hover: rgba(155, 89, 79, .18);
+  --arrow-phone: rgba(232, 213, 204, .78);  /* on phones they sit on the photo */
 
   /* type */
   --logo: "Mayfest", "Italiana", serif;  /* Italiana fills in the numbers and punctuation the Mayfest demo lacks */
-  --sans: "Mulish", sans-serif;  /* menu, Contact text, email button, copyright */
+  --sans: "Mulish", sans-serif;  /* menu, Interiors, Contact text, email button, copyright */
 
-  --thin: .045;       /* outline that keeps Mayfest readable, as a share of letter height */
-  --thick: calc(var(--thin) + var(--heft));
-  --heft: 0;          /* extra weight on all lettering: red on white looks thinner than white on red */
+  --thick: .065;      /* outline that keeps Mayfest readable, as a share of letter height */
 
   /* set by olive-site.js */
   --menu-fit: 1;      /* keeps the menu on one line */
   --menu-shift: 0px;  /* centers the menu on the name's capitals */
   --header: 131px;    /* the header's real height */
-}
-/* Flipped: brick red on White Dove. Class "flipped" on <html> (the -dove pages) */
-:root.flipped {
-  --heft: .02;
-  --page: var(--dove);
-  --text: var(--brick);
-  --mat: #E5E0D6;
-  --sage: #A3635A;
-  --seal: #BC8B80;
-  --hover: #BA7D72;
-  --button: var(--brick);
-  --button-text: var(--dove);
-  --arrow: rgba(155, 89, 79, .08);
-  --arrow-hover: rgba(155, 89, 79, .18);
-  --arrow-phone: rgba(232, 213, 204, .78);
-  --arrow-glow: rgba(239, 238, 229, .8);
 }
 
 /* Page */
@@ -80,8 +58,8 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
   position: relative; padding-bottom: 5px; color: var(--text);
   font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .33em; text-transform: uppercase; transition: color .2s;
 }
-.nav-link, .button, .foot-text small { -webkit-text-stroke: calc(var(--heft) * 1.4em) currentColor; }
-.lead { -webkit-text-stroke: calc(var(--heft) * .6em) currentColor; }
+.nav-link, .button { -webkit-text-stroke: .028em currentColor; }  /* red on white looks thin without it */
+.lead { -webkit-text-stroke: .012em currentColor; }
 .nav-link::before { content: ""; position: absolute; inset: -14px -10px -10px; }  /* a finger-sized tap area */
 .nav-link[aria-current]::after {  /* underline exactly as wide as the letters */
   content: ""; position: absolute; top: var(--line-top, 100%); right: var(--line-right, .3em); left: var(--line-left, 0); height: 1px; background: currentColor;
@@ -91,8 +69,7 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .brand { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--logo); font-size: 33px; line-height: normal; white-space: nowrap; text-transform: uppercase; }
 .brand-name { letter-spacing: .065em; }
 .small-c { text-transform: none; }  /* McAllister, in a line of capitals */
-.brand-sub { font-size: .6em; letter-spacing: .3em; padding-left: .3em; }
-.flipped .brand-sub { font-family: var(--sans); }
+.brand-sub { font-family: var(--sans); font-size: .4em; letter-spacing: .42em; padding-left: .42em; }
 
 /* Main */
 main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--header) + 3.5rem) 1.5rem 0; }
@@ -135,22 +112,20 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 .contact > img { width: 340px; height: auto; padding: 10px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 75%; }
 .lead { margin: 0; font-family: var(--sans); font-size: 1.25rem; line-height: 1.5; letter-spacing: .01em; }
 .button {
-  display: inline-block; max-width: 100%; margin-top: 1.5rem; padding: .7em 1.3em; border: 1px solid var(--button);
-  background: var(--button); color: var(--button-text); font-family: var(--sans); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+  display: inline-block; max-width: 100%; margin-top: 1.5rem; padding: .7em 1.3em; border: 1px solid var(--brick);
+  background: var(--brick); color: var(--dove); font-family: var(--sans); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
 }
 
 /* Footer: the same space above it as below, about half that under the oval, and half again between the lines.
    The page sections above add no space of their own at the bottom */
-.site-footer { display: flex; flex-direction: column; align-items: center; gap: 1.15rem; padding: 2.5rem 1.5rem 2.4rem; color: var(--sage); text-align: center; text-transform: uppercase; }
+.site-footer { display: flex; flex-direction: column; align-items: center; gap: 1.15rem; padding: 2.5rem 1.5rem 2.4rem; color: var(--footer); text-align: center; text-transform: uppercase; }
 .monogram { --h: 84px; color: var(--seal); position: relative; display: block; width: calc(var(--h) * .76); height: var(--h); }
 .monogram svg { position: absolute; inset: 0; overflow: visible; font-family: var(--logo); }
-.foot-text { display: flex; flex-direction: column; align-items: center; gap: .45rem; line-height: 1; }
+.foot-text { display: flex; flex-direction: column; align-items: center; gap: .6rem; line-height: 1; }
 .places { display: flex; white-space: nowrap; }
 .place { font-size: .86rem; -webkit-text-stroke: calc(var(--thick) * .7em) currentColor; margin-right: -.18em; letter-spacing: .18em; }
 .place + .place::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 .55em .28em .6em; border-radius: 50%; background: currentColor; opacity: .7; }  /* dot between the towns */
-.foot-text small { font-family: var(--sans); font-size: .68rem; letter-spacing: .16em; opacity: .8; }
-.flipped .foot-text { gap: .6rem; }
-.flipped .foot-text small { font-size: .7rem; letter-spacing: .06em; text-transform: none; opacity: .75; -webkit-text-stroke: 0; }
+.foot-text small { font-family: var(--sans); font-size: .7rem; letter-spacing: .06em; text-transform: none; opacity: .75; }
 
 /* Tablets and phones: the name on its own line, the menu under it */
 @media (max-width: 1023px) {
@@ -159,7 +134,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .nav-side { display: contents; }
   .nav-link { --size: .73rem; }
   .brand { order: -1; flex: 0 0 100%; }
-  .brand-sub { font-size: .67em; }
+  .brand-sub { font-size: .42em; }
 
   main { padding: calc(var(--header) + 2.5rem) 1.5rem 0; }
   main:has(.contact) { padding: calc(var(--header) + 3rem) 1.5rem 0; }
@@ -193,7 +168,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .cz-slides { height: var(--photo-h, 70vw) !important; overflow: hidden; transition: height .35s; }
   .cz-slides.swiping { transition: none; }
   .cz-slides img { inset: 0 0 auto; max-width: 100%; max-height: var(--tallest, 100%); margin: 0 auto; padding: 0; }
-  .cz-prev, .cz-next { width: 1.75rem; height: 2.4rem; background: var(--arrow-phone); font-size: 1.3rem; text-shadow: 0 0 5px var(--arrow-glow); }
+  .cz-prev, .cz-next { width: 1.75rem; height: 2.4rem; background: var(--arrow-phone); font-size: 1.3rem; text-shadow: 0 0 5px rgba(239, 238, 229, .8); }
   :is(.cz-prev, .cz-next)::after { content: ""; position: absolute; inset: -12px; }  /* a finger-sized tap area */
   .cz-thumbs { margin-top: 1.5rem; padding: 0 1.1rem; }
   .cz-thumbs img { height: 46px; padding: 2px; }
@@ -208,5 +183,4 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .site-footer { gap: 1rem; padding: 2.25rem 1.5rem calc(2.1rem + env(safe-area-inset-bottom)); }
   .monogram { --h: 70px; }
   .place { font-size: .76rem; margin-right: -.14em; letter-spacing: .14em; }
-  .foot-text small { font-size: .68rem; }
 }
