@@ -54,7 +54,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }  /* for screen readers and search */
 
 /* Everything set in the logo font at a matched letter height */
-.lead, .sub, .place {
+.lead, .place {
   font-family: var(--logo); font-weight: var(--logo-w); font-size: calc(var(--size) * var(--fit));
   -webkit-text-stroke: calc(var(--thick) * .7em) currentColor;
 }
@@ -118,25 +118,24 @@ main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--heade
 
 /* Contact: photo beside the words; stacked on small tablets and phones */
 main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
-.contact { display: flex; justify-content: center; align-items: center; gap: 1.75rem 5rem; margin: 0 auto 3.25rem; text-align: center; }
+.contact { display: flex; justify-content: center; align-items: center; gap: 1.75rem 5rem; margin: 0 auto 2rem; text-align: center; }
 .contact > img { width: 340px; height: auto; padding: 10px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 75%; }
-.contact p { margin: 1.3rem 0; font-size: 1.3rem; line-height: 1.55; text-wrap: balance; }
-.lead, .sub { display: block; }
-.lead { --size: 1.903rem; line-height: 1.1; letter-spacing: .01em; }
-.sub { --size: 1.1rem; margin-top: .4em; letter-spacing: .04em; }
+.lead { --size: 1.8rem; margin: 0; line-height: 1.35; letter-spacing: .01em; }
 .button {
   display: inline-block; max-width: 100%; margin-top: 1.5rem; padding: .7em 1.3em; border: 1px solid var(--button);
   background: var(--button); color: var(--button-text); font-family: var(--sans); font-size: .87rem; letter-spacing: .11em; text-transform: uppercase;
 }
 
 /* Footer */
-.site-footer { display: flex; flex-direction: column; align-items: center; gap: 1.45rem; padding: 1.25rem 1.5rem 3rem; color: var(--sage); text-align: center; text-transform: uppercase; }
+.site-footer { display: flex; flex-direction: column; align-items: center; gap: 1.15rem; padding: 1.25rem 1.5rem 2.25rem; color: var(--sage); text-align: center; text-transform: uppercase; }
 .monogram { --h: 84px; position: relative; display: block; width: calc(var(--h) * .76); height: var(--h); border: 1px solid; border-radius: 50%; }
 .monogram::before { content: ""; position: absolute; inset: 4.5%; border: 1.6px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 50%; }
 .monogram svg { position: absolute; inset: -1px; overflow: visible; font-family: var(--logo); font-weight: var(--logo-w); }
-.foot-text { display: flex; flex-direction: column; align-items: center; gap: .65rem; line-height: 1; }
-.place { --size: .96rem; letter-spacing: .24em; }
-.foot-text small { margin-top: .55rem; font-family: var(--sans); font-size: .77rem; letter-spacing: .11em; opacity: .8; }
+.foot-text { display: flex; flex-direction: column; align-items: center; gap: .85rem; line-height: 1; }
+.places { display: flex; white-space: nowrap; }
+.place { --size: .86rem; margin-right: -.18em; letter-spacing: .18em; }
+.place + .place::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 1em .28em 1.18em; border-radius: 50%; background: currentColor; opacity: .7; }  /* dot between the towns */
+.foot-text small { font-family: var(--sans); font-size: .77rem; letter-spacing: .11em; opacity: .8; }
 
 /* Tablets and phones: the name on its own line, the menu under it */
 @media (max-width: 1023px) {
@@ -148,7 +147,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .brand-sub { font-size: .67em; }
 
   main { flex: 1 0 auto; padding: calc(var(--header) + 2.5rem) 1.5rem 5rem; }
-  main:has(.contact) { flex: none; padding: calc(var(--header) + 3rem) 1.5rem 2.5rem; }
+  main:has(.contact) { flex: none; padding: calc(var(--header) + 3rem) 1.5rem 1.5rem; }
   .home main { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--header) + 2.5rem) 1rem 2.75rem; }
 
   .carousel { height: auto; min-height: 0; }
@@ -159,7 +158,6 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 
   .about { max-width: 1080px; margin: 3.5rem auto 4.5rem; }
   .about > img { width: 85%; justify-self: center; }
-  .contact { margin-bottom: 3rem; }
   .site-footer { padding-top: 1.75rem; }
 }
 @media (max-width: 860px) {
@@ -175,7 +173,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .nav-link { --size: .72rem; letter-spacing: .18em; }
 
   main { padding: calc(var(--header) + 1.75rem) 1.1rem 2rem; }
-  main:has(.contact) { padding: calc(var(--header) + 1.75rem) 1.1rem 3rem; }
+  main:has(.contact) { padding: calc(var(--header) + 1.75rem) 1.1rem 1.25rem; }
   .home main { flex: none; padding: calc(var(--header) + .8rem) 0 .75rem; }
 
   /* the photo runs edge to edge, in its own shape, with the arrows over it */
@@ -189,16 +187,14 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .about { margin: 1.75rem auto 3rem; }
   .about > img { max-width: 205px; padding: 8px; }
   .about p + p { margin-top: 1.5rem; }
-  .contact, .contact p { margin: 0; }
+  .contact { margin: 0; }
   .contact { width: 100%; align-self: center; }
   .contact > img { width: 205px; padding: 8px; }
-  .contact p { font-size: 1.2rem; }
   .lead { --size: 1.543rem; }
-  .sub { --size: 1rem; }
 
-  .site-footer { padding: 1.5rem 1.5rem calc(2.75rem + env(safe-area-inset-bottom)); }
+  .site-footer { padding: 1.5rem 1.5rem calc(2rem + env(safe-area-inset-bottom)); }
   .home .site-footer { padding-top: 1.1rem; }
   .monogram { --h: 70px; }
-  .place { --size: .88rem; letter-spacing: .18em; }
+  .place { --size: .76rem; margin-right: -.14em; letter-spacing: .14em; }
   .foot-text small { font-size: .72rem; }
 }
