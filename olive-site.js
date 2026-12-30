@@ -35,7 +35,7 @@
   const ITALIANA = FONTS.Italiana, ITALIANA_WIDTH = 9.633;  // the name's width in Italiana, in em, before any extra word space
   const JOST_CAPS = .7;  // the town and contact sizes in the stylesheet are written for this capital height
 
-  const TENOR_CAPS = .7;
+  const SANS_CAPS = .66;
 
   /* A font missing from the list is measured from the letters HH, 200px tall */
   const measure = (family, weight) => {
@@ -88,7 +88,7 @@
 
     // "Interiors" at a fixed height and distance under the name, so nothing moves when the font changes
     const ref = size0 * ITALIANA[5], subCap = ref * (sans ? (desk ? .4 : .42) : (desk ? .6 : .67) * (tweak.sub || 1)), below = (sans ? .62 : .55) * ref + 3;
-    px(sub, "font-size", subCap / (sans ? TENOR_CAPS : cap));
+    px(sub, "font-size", subCap / (sans ? SANS_CAPS : cap));
     trim(name, size * cap, 0); trim(sub, subCap, below);
     px(brand, "height", ref + below + subCap);
 

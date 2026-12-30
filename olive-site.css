@@ -4,7 +4,7 @@
 
 @font-face { font-family: "Mayfest"; font-display: swap; src: url(fonts/demo/mayfest.woff2) format("woff2"); }  /* demo: letters only, needs a license before launch */
 @font-face { font-family: "Italiana"; font-display: swap; src: url(fonts/olive/italiana.woff2) format("woff2"); }
-@font-face { font-family: "Tenor Sans"; font-display: swap; src: url(fonts/sans/tenor-sans-400.woff2) format("woff2"); }
+@font-face { font-family: "Quattrocento Sans"; font-display: swap; src: url(fonts/sans/quattrocento-sans-400.woff2) format("woff2"); }
 @font-face { font-family: "Arrows"; font-display: swap; src: url(fonts/olive/arrows.woff2) format("woff2"); }  /* only the two carousel arrows */
 
 :root {
@@ -29,7 +29,7 @@
   /* type */
   --logo: "Mayfest", "Italiana", serif;  /* Italiana fills in the numbers and punctuation the Mayfest demo lacks */
   --logo-w: 400;
-  --sans: "Tenor Sans", sans-serif;  /* menu, Contact text, email button, copyright */
+  --sans: "Quattrocento Sans", sans-serif;  /* menu, Contact text, email button, copyright */
 
   /* set by olive-site.js to suit the logo font; these defaults suit Mayfest */
   --fit: 1;           /* evens out letter height from font to font */
