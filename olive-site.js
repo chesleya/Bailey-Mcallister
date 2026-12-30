@@ -166,14 +166,17 @@
       .observe(slides, { subtree: true, childList: true, attributeFilter: ["class"] });
   });
 
-  /* Preview only: the kitchen (second in the list) shows first, then photos not on the live site yet. Done here because
+  /* Preview only: the kitchen (second in the list) shows first, and the bedroom, nearly square and not on
+     the live site yet, sits where the wide photos give way to the tall ones. Done here because
      content/gallery.json also feeds the live site; at launch, make the same changes there and delete this block. */
   const get = window.fetch;
   window.fetch = async (url, options) => { const res = await get(url, options);
     if (!String(url).startsWith("content/gallery.json")) return res;
     const data = await res.json(); if (data.photos?.length > 1) {
       const [kitchen] = data.photos.splice(1, 1);
-      data.photos.unshift(kitchen, { image: "images/green-bedroom.jpg", caption: "Green bedroom with a four-poster bed" });
+      data.photos.unshift(kitchen);
+      const tall = data.photos.findIndex(p => p.image === "images/ross-classic-6151.jpg");  // first of the tall photos
+      data.photos.splice(tall < 0 ? data.photos.length : tall, 0, { image: "images/green-bedroom.jpg", caption: "Green bedroom with a four-poster bed" });
     }
     return new Response(JSON.stringify(data)); };
 })();
