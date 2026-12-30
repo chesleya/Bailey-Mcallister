@@ -206,3 +206,12 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .monogram { --h: 58px; }
   .place { font-size: .76rem; margin-right: -.14em; letter-spacing: .14em; }
 }
+
+/* Short landscape screens, like a phone turned sideways (Dec 30): the header scrolls away instead of
+   covering half the screen, and the photo takes most of the screen's height */
+@media (max-height: 520px) and (orientation: landscape) {
+  .site-header { position: absolute; }
+  .carousel { height: auto !important; min-height: 0; }
+  .cz-stage { flex: none; }
+  .cz-slides { height: max(220px, calc(100svh - 5.5rem)) !important; }
+}
