@@ -107,6 +107,13 @@
     fit();
     document.querySelectorAll(".year").forEach(e => e.textContent = new Date().getFullYear());
 
+    /* About: a greeting that opens the text ("Hello!") becomes a line of its own. Again when site.js puts in the saved text */
+    const about = $(".about [data-field=about_text]");
+    if (about) { const greet = () => { const p = about.querySelector("p"), text = p?.firstChild; if (text?.nodeType !== 3) return;
+        const hi = text.data.match(/^\s*(\w+!)\s+/); if (!hi) return;
+        text.data = text.data.slice(hi[0].length); const el = document.createElement("span"); el.className = "hello"; el.textContent = hi[1]; p.prepend(el, " "); };
+      greet(); new MutationObserver(greet).observe(about, { childList: true }); }
+
     /* Desktop: the arrows sit just outside whichever photo is showing */
     const stage = $(".cz-stage"), slides = $(".cz-slides"); if (!stage) return;
     const prev = $(".cz-prev"), next = $(".cz-next"), GAP = 10;
