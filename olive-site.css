@@ -4,7 +4,7 @@
 
 @font-face { font-family: "Mayfest"; font-display: swap; src: url(fonts/demo/mayfest.woff2) format("woff2"); }  /* demo: letters only, needs a license before launch */
 @font-face { font-family: "Italiana"; font-display: swap; src: url(fonts/olive/italiana.woff2) format("woff2"); }
-@font-face { font-family: "Archivo Expanded"; font-display: swap; src: url(fonts/sans/archivo-expanded-300.woff2) format("woff2"); }
+@font-face { font-family: "Tenor Sans"; font-display: swap; src: url(fonts/sans/tenor-sans-400.woff2) format("woff2"); }
 @font-face { font-family: "Arrows"; font-display: swap; src: url(fonts/olive/arrows.woff2) format("woff2"); }  /* only the two carousel arrows */
 
 :root {
@@ -22,7 +22,7 @@
   /* type */
   --logo: "Mayfest", "Italiana", serif;  /* Italiana fills in the numbers and punctuation the Mayfest demo lacks */
   --logo-w: 400;
-  --sans: "Archivo Expanded", sans-serif;  /* menu, email button and copyright */
+  --sans: "Tenor Sans", sans-serif;  /* menu, email button and copyright */
 
   /* set by olive-site.js to suit the logo font; these defaults suit Mayfest */
   --fit: 1;           /* evens out letter height from font to font */
@@ -66,13 +66,13 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .nav-side { display: flex; justify-content: space-evenly; align-items: center; gap: 1rem; transform: translateY(var(--menu-shift)); }
 .nav-item { text-align: center; white-space: nowrap; }
 .nav-link {
-  --size: .7rem;
+  --size: .74rem;
   position: relative; padding-bottom: 5px; color: var(--accent);
-  font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .28em; text-transform: uppercase; transition: color .2s;
+  font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .3em; text-transform: uppercase; transition: color .2s;
 }
 .nav-link::before { content: ""; position: absolute; inset: -14px -10px -10px; }  /* a finger-sized tap area */
 .nav-link[aria-current]::after {  /* underline exactly as wide as the letters */
-  content: ""; position: absolute; top: var(--line-top, 100%); right: var(--line-right, .28em); left: var(--line-left, 0); height: 1px; background: currentColor;
+  content: ""; position: absolute; top: var(--line-top, 100%); right: var(--line-right, .3em); left: var(--line-left, 0); height: 1px; background: currentColor;
 }
 @media (hover: hover) { .nav-link:hover { color: var(--hover); } }
 
@@ -123,7 +123,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 .lead { --size: 1.5rem; margin: 0; line-height: 1.35; letter-spacing: .01em; }
 .button {
   display: inline-block; max-width: 100%; margin-top: 1.5rem; padding: .7em 1.3em; border: 1px solid var(--button);
-  background: var(--button); color: var(--button-text); font-family: var(--sans); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase;
+  background: var(--button); color: var(--button-text); font-family: var(--sans); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
 }
 
 /* Footer */
@@ -135,14 +135,14 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 .places { display: flex; white-space: nowrap; }
 .place { --size: .86rem; margin-right: -.18em; letter-spacing: .18em; }
 .place + .place::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 .55em .28em .6em; border-radius: 50%; background: currentColor; opacity: .7; }  /* dot between the towns */
-.foot-text small { font-family: var(--sans); font-size: .64rem; letter-spacing: .14em; opacity: .8; }
+.foot-text small { font-family: var(--sans); font-size: .68rem; letter-spacing: .16em; opacity: .8; }
 
 /* Tablets and phones: the name on its own line, the menu under it */
 @media (max-width: 1023px) {
   .site-header, .home .site-header { padding: 3rem 1.25rem .75rem; }
   .nav { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 1.9rem; max-width: 660px; }
   .nav-side { display: contents; }
-  .nav-link { --size: .74rem; }
+  .nav-link { --size: .78rem; }
   .brand { order: -1; flex: 0 0 100%; }
   .brand-sub { font-size: .67em; }
 
@@ -170,7 +170,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 @media (max-width: 600px) {
   .site-header, .home .site-header { padding: 2rem .75rem .5rem; }
   .nav { max-width: none; padding: 0 .85rem; }
-  .nav-link { --size: .64rem; letter-spacing: .14em; }
+  .nav-link { --size: .7rem; letter-spacing: .16em; }
 
   main { padding: calc(var(--header) + 1.75rem) 1.1rem 2rem; }
   main:has(.contact) { padding: calc(var(--header) + 1.75rem) 1.1rem 1.25rem; }
@@ -196,5 +196,5 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .home .site-footer { padding-top: 1.1rem; }
   .monogram { --h: 70px; }
   .place { --size: .76rem; margin-right: -.14em; letter-spacing: .14em; }
-  .foot-text small { font-size: .64rem; }
+  .foot-text small { font-size: .68rem; }
 }
