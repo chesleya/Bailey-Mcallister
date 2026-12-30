@@ -1,5 +1,5 @@
 /* Bailey McAllister Interiors: the olive design, complete.
-   Used on its own (without style.css) by preview-olive, about-olive, contact-olive; the -fonts pages are the same, with room for the font switcher.
+   Used on its own (without style.css): the -dove pages are red on White Dove, the other olive pages White Dove on red.
    Breakpoints: phones to 600px, tablets 601-1023px, desktop from 1024px. */
 
 @font-face { font-family: "Mayfest"; font-display: swap; src: url(fonts/demo/mayfest.woff2) format("woff2"); }  /* demo: letters only, needs a license before launch */
@@ -16,10 +16,8 @@
   --mat: #AD6F64;     /* frame around photos */
   --sage: #F0DACE;    /* footer */
   --seal: var(--sage);  /* the BM oval */
-  --deep: #4A2621;    /* email button; its lettering when there is an accent */
-  --accent: var(--text);  /* menu, arrows and email button. Class "accented" on <html> turns the accent on */
   --hover: #E3CBBE;
-  --button: var(--deep);
+  --button: #4A2621;
   --button-text: var(--text);
   --arrow: rgba(104, 48, 40, .2);  /* behind the carousel arrows */
   --arrow-hover: rgba(196, 130, 118, .4);
@@ -28,24 +26,17 @@
 
   /* type */
   --logo: "Mayfest", "Italiana", serif;  /* Italiana fills in the numbers and punctuation the Mayfest demo lacks */
-  --logo-w: 400;
   --sans: "Mulish", sans-serif;  /* menu, Contact text, email button, copyright */
 
-  /* set by olive-site.js to suit the logo font; these defaults suit Mayfest */
-  --fit: 1;           /* evens out letter height from font to font */
-  --thick: .045;      /* outline that keeps thin fonts readable, as a share of letter height */
+  --thin: .045;       /* outline that keeps Mayfest readable, as a share of letter height */
+  --thick: calc(var(--thin) + var(--heft));
   --heft: 0;          /* extra weight on all lettering: red on white looks thinner than white on red */
+
+  /* set by olive-site.js */
   --menu-fit: 1;      /* keeps the menu on one line */
   --menu-shift: 0px;  /* centers the menu on the name's capitals */
   --header: 131px;    /* the header's real height */
 }
-:root.accented {
-  --accent: #F98F6C;  /* coral */
-  --hover: color-mix(in srgb, var(--accent) 74%, #fff);
-  --button: var(--accent);
-  --button-text: var(--deep);
-}
-
 /* Flipped: brick red on White Dove. Class "flipped" on <html> (the -dove pages) */
 :root.flipped {
   --heft: .02;
@@ -59,7 +50,7 @@
   --button-text: var(--dove);
   --arrow: rgba(155, 89, 79, .08);
   --arrow-hover: rgba(155, 89, 79, .18);
-  --arrow-phone: rgba(239, 238, 229, .5);
+  --arrow-phone: rgba(232, 213, 204, .78);
   --arrow-glow: rgba(239, 238, 229, .8);
 }
 
@@ -75,14 +66,8 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 button { padding: 0; border: 0; background: none; cursor: pointer; }
 :is(a, button):focus { outline: none; }
-:is(a, button):focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+:is(a, button):focus-visible { outline: 1px solid var(--text); outline-offset: 4px; }
 h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }  /* for screen readers and search */
-
-/* Everything set in the logo font at a matched letter height */
-.place {
-  font-family: var(--logo); font-weight: var(--logo-w); font-size: calc(var(--size) * var(--fit));
-  -webkit-text-stroke: calc(var(--thick) * .7em) currentColor;
-}
 
 /* Header */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 10; padding: 3.1rem 1.25rem 1.9rem; background: var(--page); }
@@ -92,7 +77,7 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .nav-item { text-align: center; white-space: nowrap; }
 .nav-link {
   --size: .69rem;
-  position: relative; padding-bottom: 5px; color: var(--accent);
+  position: relative; padding-bottom: 5px; color: var(--text);
   font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .33em; text-transform: uppercase; transition: color .2s;
 }
 .nav-link, .button, .foot-text small { -webkit-text-stroke: calc(var(--heft) * 1.4em) currentColor; }
@@ -103,10 +88,9 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 }
 @media (hover: hover) { .nav-link:hover { color: var(--hover); } }
 
-.brand { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--logo); font-weight: var(--logo-w); font-size: 33px; line-height: normal; white-space: nowrap; text-transform: uppercase; }
-.brand-name { letter-spacing: .14em; }
+.brand { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--logo); font-size: 33px; line-height: normal; white-space: nowrap; text-transform: uppercase; }
+.brand-name { letter-spacing: .065em; }
 .small-c { text-transform: none; }  /* McAllister, in a line of capitals */
-.brand .small-c { font-size: var(--small-c, 1em); }
 .brand-sub { font-size: .6em; letter-spacing: .3em; padding-left: .3em; }
 .flipped .brand-sub { font-family: var(--sans); }
 
@@ -128,7 +112,7 @@ main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--heade
 .cz-slides img[src], .cz-thumbs img, .about > img, .contact > img { background: var(--mat); }
 .cz-prev, .cz-next {
   position: absolute; top: 50%; width: 3rem; height: 4.5rem; transform: translateY(-50%);
-  background: var(--arrow); color: var(--accent); font: 400 2.2rem/1 "Arrows", serif; transition: left .3s, right .3s, background .2s;
+  background: var(--arrow); color: var(--text); font: 400 2.2rem/1 "Arrows", serif; transition: left .3s, right .3s, background .2s;
 }
 :is(.cz-prev, .cz-next):hover { background: var(--arrow-hover); }
 .cz-prev { left: 0; }
@@ -142,7 +126,7 @@ main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--heade
 /* About: photo beside the text, centered on each other; stacked on small tablets and phones */
 .about { display: grid; grid-template-columns: 5fr 7fr; align-items: center; column-gap: 4rem; max-width: 1180px; margin: 0 auto; }
 .about > img { width: 100%; height: auto; padding: 12px; }
-.about p { margin: 0 0 1.2rem; font-weight: var(--logo-w); font-size: 1.12em; line-height: 1.6; letter-spacing: .01em; text-wrap: pretty; -webkit-text-stroke: calc(var(--thick) * .45em) currentColor; }
+.about p { margin: 0 0 1.2rem; font-size: 1.12em; line-height: 1.6; letter-spacing: .01em; text-wrap: pretty; -webkit-text-stroke: calc(var(--thick) * .45em) currentColor; }
 .about p:last-child { margin-bottom: -.65rem; }  /* takes up the empty space under the last line */
 
 /* Contact: photo beside the words; stacked on small tablets and phones */
@@ -159,10 +143,10 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
    The page sections above add no space of their own at the bottom */
 .site-footer { display: flex; flex-direction: column; align-items: center; gap: 1.15rem; padding: 2.5rem 1.5rem 2.4rem; color: var(--sage); text-align: center; text-transform: uppercase; }
 .monogram { --h: 84px; color: var(--seal); position: relative; display: block; width: calc(var(--h) * .76); height: var(--h); }
-.monogram svg { position: absolute; inset: 0; overflow: visible; font-family: var(--logo); font-weight: var(--logo-w); }
+.monogram svg { position: absolute; inset: 0; overflow: visible; font-family: var(--logo); }
 .foot-text { display: flex; flex-direction: column; align-items: center; gap: .45rem; line-height: 1; }
 .places { display: flex; white-space: nowrap; }
-.place { --size: .86rem; margin-right: -.18em; letter-spacing: .18em; }
+.place { font-size: .86rem; -webkit-text-stroke: calc(var(--thick) * .7em) currentColor; margin-right: -.18em; letter-spacing: .18em; }
 .place + .place::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 .55em .28em .6em; border-radius: 50%; background: currentColor; opacity: .7; }  /* dot between the towns */
 .foot-text small { font-family: var(--sans); font-size: .68rem; letter-spacing: .16em; opacity: .8; }
 .flipped .foot-text { gap: .6rem; }
@@ -223,6 +207,6 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 
   .site-footer { gap: 1rem; padding: 2.25rem 1.5rem calc(2.1rem + env(safe-area-inset-bottom)); }
   .monogram { --h: 70px; }
-  .place { --size: .76rem; margin-right: -.14em; letter-spacing: .14em; }
+  .place { font-size: .76rem; margin-right: -.14em; letter-spacing: .14em; }
   .foot-text small { font-size: .68rem; }
 }
