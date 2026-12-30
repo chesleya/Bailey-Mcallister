@@ -1,5 +1,5 @@
 /* Bailey McAllister Interiors, new design: sizes the name, menu and BM monogram from how the fonts
-   really draw, places the carousel arrows, and runs the swipe. The page is laid out by olive-site.css. Loaded right after the header, so the name is in place before the rest of the page is drawn. */
+   really draw, places the carousel arrows, and runs the swipe and the full-screen photos. The page is laid out by olive-site.css. Loaded right after the header, so the name is in place before the rest of the page is drawn. */
 (() => {
   const root = document.documentElement, $ = s => document.querySelector(s);
   const nav = $(".nav"), header = $(".site-header"), brand = $(".brand"), name = $(".brand-name"), sub = $(".brand-sub");
@@ -117,7 +117,7 @@
     const sizes = new ResizeObserver(place); sizes.observe(stage);
     new MutationObserver(() => { slides.querySelectorAll("img").forEach(i => sizes.observe(i)); place(); })
       .observe(slides, { subtree: true, childList: true, attributeFilter: ["class"] });
-    swipe(stage, slides);
+    swipe(stage, slides); fullScreen(slides);
   });
 
   /* Touch: the photo follows the finger with its neighbor beside it, then settles on one of them. Takes the place of
@@ -193,6 +193,63 @@
     let wide = innerWidth;
     addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; view = innerHeight; finish(); size(); } });
     document.fonts.ready.then(size);
+  };
+
+  /* Phones and tablets: tapping the photo opens it full screen, with all the others a swipe away. It closes with the X, a
+     swipe down, or a tap beside the photo, and leaves the slideshow on the photo that was showing */
+  const fullScreen = slides => {
+    const thumbs = $(".cz-thumbs"), view = document.createElement("dialog");
+    view.className = "full"; view.setAttribute("aria-label", "Project photos, full screen");
+    view.innerHTML = '<div class="full-track" tabindex="-1"></div><p class="full-count" aria-live="polite"></p><button class="full-close" aria-label="Close"></button>';
+    document.body.append(view);
+    const track = view.firstChild, count = $(".full-count"); let at = 0, pull = null;
+    const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = n => {
+      at = n; count.textContent = `${n + 1} / ${track.children.length}`;
+      [n, n + 1, n - 1].forEach(k => {  // the small copy is there already; the sharp one takes its place once it has loaded
+        const img = track.children[k], sharp = slides.children[k]?.dataset.src; if (!img || img.dataset.sharp) return;
+        img.dataset.sharp = 1; const full = new Image(); full.onload = () => img.src = sharp; full.src = sharp; });
+    };
+    const jump = (n, behavior = "instant") => track.scrollTo({ left: n * track.clientWidth, behavior });
+    const close = () => view.close();
+
+    slides.addEventListener("click", () => {
+      const n = [...slides.children].findIndex(p => p.classList.contains("on")); if (screen.desk.matches || n < 0) return;
+      if (!track.children.length) track.append(...[...slides.children].map((p, k) => {
+        const img = new Image(); img.alt = p.alt || `Photo ${k + 1}`; img.src = thumbs.children[k].firstChild.src; return img; }));
+      document.body.classList.add("lb-open");  // tells site.js to leave the arrow keys alone
+      view.showModal(); jump(n); show(n);
+    });
+    view.addEventListener("close", () => { document.body.classList.remove("lb-open"); track.style.cssText = ""; thumbs.children[at].click(); });
+    $(".full-close").onclick = close;
+
+    let wide = 0;  // turning the phone changes the width: stay on the same photo
+    new ResizeObserver(() => { if (view.open && track.clientWidth !== wide) { wide = track.clientWidth; jump(at); } }).observe(track);
+    track.addEventListener("scroll", () => {
+      if (!view.open || track.clientWidth !== wide) return;
+      const n = Math.round(track.scrollLeft / wide); if (n !== at && track.children[n]) show(n); }, { passive: true });
+    view.addEventListener("keydown", e => { const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!step) return;
+      e.preventDefault(); const n = at + step; if (track.children[n]) jump(n, still() ? "instant" : "smooth"); });
+    track.addEventListener("click", e => {  // the empty space around the photo
+      const img = e.target; if (!img.naturalWidth) return;
+      const w = img.clientWidth, h = img.clientHeight, k = Math.min(w / img.naturalWidth, h / img.naturalHeight), box = img.getBoundingClientRect();
+      if (Math.abs(e.clientX - box.left - w / 2) > k * img.naturalWidth / 2 || Math.abs(e.clientY - box.top - h / 2) > k * img.naturalHeight / 2) close(); });
+
+    // Swipe down to close; left alone while the photo is pinched larger
+    track.addEventListener("touchstart", e => {
+      const t = e.touches[0], one = e.touches.length === 1 && (visualViewport?.scale ?? 1) < 1.05;
+      if (!one) track.style.cssText = "";
+      pull = one ? { x: t.clientX, y: t.clientY, dy: 0 } : null; }, { passive: true });
+    track.addEventListener("touchmove", e => {
+      if (!pull) return;
+      const dx = e.touches[0].clientX - pull.x, dy = e.touches[0].clientY - pull.y;
+      if (!pull.on) { if (Math.hypot(dx, dy) < 8) return; if (dy < Math.abs(dx) * 1.2) { pull = null; return; } pull.on = true; }
+      if (e.cancelable) e.preventDefault();
+      pull.dy = Math.max(0, dy); track.style.transform = `translateY(${pull.dy}px)`; track.style.opacity = 1 - Math.min(.6, pull.dy / 500);
+    }, { passive: false });
+    const drop = e => { if (!pull) return; const far = pull.on && e.type === "touchend" && pull.dy > 90; pull = null;
+      if (far) close(); else { track.style.cssText = still() ? "" : "transition: transform .25s, opacity .25s"; } };
+    track.addEventListener("touchend", drop); track.addEventListener("touchcancel", drop);
   };
 
   /* Preview only: the slideshow opens on the kitchen with the brown chairs, then the green bedroom (not on the

@@ -100,6 +100,25 @@ main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--heade
 .cz-thumbs :is(button:hover, [aria-selected="true"]) { opacity: 1; }
 .cz-thumbs img { width: auto; height: 48px; padding: 3px; aspect-ratio: 1; object-fit: cover; }
 
+/* Full-screen photos, opened by tapping the slideshow on phones and tablets (olive-site.js) */
+.full { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--page); color: var(--text); }
+.full[open] { animation: full-in .25s ease-out; }
+.full::backdrop { background: var(--page); }
+@keyframes full-in { from { opacity: 0; transform: scale(.97); } }
+html:has(.full[open]) { overflow: hidden; }
+.full-track { display: flex; height: 100%; overflow: auto hidden; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x pinch-zoom; }
+.full-track:focus { outline: none; }
+.full-track::-webkit-scrollbar { display: none; }
+.full-track img { flex: 0 0 100%; width: 100%; height: 100%; padding: 3.5rem 0; object-fit: contain; scroll-snap-align: center; scroll-snap-stop: always; }
+.full-count { position: absolute; top: 0; left: 1.25rem; margin: 0; font: .8rem/3.5rem var(--sans); letter-spacing: .12em; pointer-events: none; }
+.full-close { position: absolute; top: 0; right: .35rem; width: 3.5rem; height: 3.5rem; color: inherit; }
+.full-close::before, .full-close::after { content: ""; position: absolute; top: 50%; left: 50%; width: 22px; height: 1.5px; margin: -.75px 0 0 -11px; background: currentColor; transform: rotate(45deg); }
+.full-close::after { transform: rotate(-45deg); }
+.full-close:focus-visible { outline-offset: -10px; }
+@media (max-width: 1023px) { .cz-slides { cursor: zoom-in; } }
+@media (orientation: landscape) and (max-height: 500px) { .full-track img { padding: 0; } }  /* a phone on its side: the photo gets the whole height */
+@media (prefers-reduced-motion: reduce) { .full[open] { animation: none; } }
+
 /* About: photo beside the text, centered on each other; stacked on small tablets and phones */
 .about { display: grid; grid-template-columns: 5fr 7fr; align-items: center; column-gap: 4rem; max-width: 1180px; margin: 0 auto; }
 .about > img { width: 100%; height: auto; padding: 12px; }
@@ -170,7 +189,8 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .cz-slides img { inset: 0 0 auto; max-width: 100%; max-height: var(--tallest, 100%); margin: 0 auto; padding: 0; }
   .cz-prev, .cz-next { width: 1.75rem; height: 2.4rem; background: var(--arrow-phone); font-size: 1.3rem; text-shadow: 0 0 5px rgba(239, 238, 229, .8); }
   :is(.cz-prev, .cz-next)::after { content: ""; position: absolute; inset: -12px; }  /* a finger-sized tap area */
-  .cz-thumbs { margin-top: 1.5rem; padding: 0 1.1rem; }
+  .cz-prev::after { left: 0; } .cz-next::after { right: 0; }  /* but not past the screen's edge, which made the page scroll sideways */
+  .cz-thumbs { margin-top: .5rem; padding: 0 1.1rem; }
   .cz-thumbs img { height: 46px; padding: 2px; }
 
   .about { margin-top: 1.75rem; }
