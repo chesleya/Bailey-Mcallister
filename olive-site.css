@@ -4,7 +4,7 @@
 
 @font-face { font-family: "Mayfest"; font-display: swap; src: url(fonts/demo/mayfest.woff2) format("woff2"); }  /* demo: letters only, needs a license before launch */
 @font-face { font-family: "Italiana"; font-display: swap; src: url(fonts/olive/italiana.woff2) format("woff2"); }
-@font-face { font-family: "Federo"; font-display: swap; src: url(fonts/olive/federo.woff2) format("woff2"); }
+@font-face { font-family: "Urbanist"; font-display: swap; src: url(fonts/sans/urbanist-400.woff2) format("woff2"); }
 @font-face { font-family: "Arrows"; font-display: swap; src: url(fonts/olive/arrows.woff2) format("woff2"); }  /* only the two carousel arrows */
 
 :root {
@@ -22,7 +22,7 @@
   /* type */
   --logo: "Mayfest", "Italiana", serif;  /* Italiana fills in the numbers and punctuation the Mayfest demo lacks */
   --logo-w: 400;
-  --sans: "Federo", sans-serif;
+  --sans: "Urbanist", sans-serif;  /* menu, email button and copyright */
 
   /* set by olive-site.js to suit the logo font; these defaults suit Mayfest */
   --fit: 1;           /* evens out letter height from font to font */
@@ -54,7 +54,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }  /* for screen readers and search */
 
 /* Everything set in the logo font at a matched letter height */
-.nav-link, .lead, .sub, .place {
+.lead, .sub, .place {
   font-family: var(--logo); font-weight: var(--logo-w); font-size: calc(var(--size) * var(--fit));
   -webkit-text-stroke: calc(var(--thick) * .7em) currentColor;
 }
@@ -68,11 +68,11 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .nav-link {
   --size: .9rem;
   position: relative; padding-bottom: 5px; color: var(--accent);
-  font-size: calc(var(--size) * var(--fit) * var(--menu-fit)); letter-spacing: .29em; text-transform: uppercase; transition: color .2s;
+  font-family: var(--sans); font-size: calc(var(--size) * var(--menu-fit)); letter-spacing: .2em; text-transform: uppercase; transition: color .2s;
 }
 .nav-link::before { content: ""; position: absolute; inset: -14px -10px -10px; }  /* a finger-sized tap area */
 .nav-link[aria-current]::after {  /* underline exactly as wide as the letters */
-  content: ""; position: absolute; top: var(--line-top, 100%); right: var(--line-right, .29em); left: var(--line-left, 0); height: 1px; background: currentColor;
+  content: ""; position: absolute; top: var(--line-top, 100%); right: var(--line-right, .2em); left: var(--line-left, 0); height: 1px; background: currentColor;
 }
 @media (hover: hover) { .nav-link:hover { color: var(--hover); } }
 
@@ -169,7 +169,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 4rem); }
 @media (max-width: 600px) {
   .site-header, .home .site-header { padding: 2rem .75rem .5rem; }
   .nav { max-width: none; padding: 0 .85rem; }
-  .nav-link { --size: .78rem; letter-spacing: .18em; }
+  .nav-link { --size: .78rem; letter-spacing: .14em; }
 
   main { padding: calc(var(--header) + 1.75rem) 1.1rem 2rem; }
   main:has(.contact) { padding: calc(var(--header) + 2.75rem) 1.1rem 4rem; }

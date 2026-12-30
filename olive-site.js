@@ -33,7 +33,7 @@
      lowercase, whose c in McAllister is a scaled-down capital */
   const TWEAKS = { "Clustery Royals": { sub: 1.3 }, "Aginers": { sub: 1.3, phone: 1.15, capsOnly: true }, "Zaslia": { capsOnly: true }, "Transcity": { tight: true } };
   const ITALIANA = FONTS.Italiana, ITALIANA_WIDTH = 9.633;  // the name's width in Italiana, in em, before any extra word space
-  const JOST_CAPS = .7;  // the menu, town and contact sizes in the stylesheet are written for this capital height
+  const JOST_CAPS = .7;  // the town and contact sizes in the stylesheet are written for this capital height
 
   /* A font missing from the list is measured from the letters HH, 200px tall */
   const measure = (family, weight) => {
@@ -108,7 +108,8 @@
 
     // Desktop: the menu centered on the name's capitals
     setVar("--menu-shift", "0px");
-    if (desk) setVar("--menu-shift", (baseline(name) - size * cap / 2) - (baseline(links[0]) - parseFloat(getComputedStyle(links[0]).fontSize) * cap / 2) + "px");
+    if (desk) { const s = getComputedStyle(links[0]); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      setVar("--menu-shift", (baseline(name) - size * cap / 2) - (baseline(links[0]) - pen.measureText("H").actualBoundingBoxAscent / 2) + "px"); }
     setVar("--header", header.offsetHeight + "px");
     monogram(family, weight);
   };
