@@ -176,7 +176,7 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 }
 @media (max-width: 600px) {
   .site-header, .home .site-header { padding: 2.6rem .75rem .5rem; }  /* a little more room above the name (Chesley, Dec 30) */
-  .nav { max-width: none; padding: 0 .85rem; }
+  .nav { row-gap: 1.4rem; max-width: none; padding: 0 .85rem; }
   .nav-link { --size: .7rem; letter-spacing: .185em; }
 
   main { padding: calc(var(--header) + 1.75rem) 1.1rem 0; }
@@ -201,6 +201,6 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
   .lead { font-size: 1.1rem; }
 
   .site-footer { gap: 1rem; padding: 2.25rem 1.5rem calc(2.1rem + env(safe-area-inset-bottom)); }
-  .monogram { --h: 70px; }
+  .monogram { --h: 58px; }
   .place { font-size: .76rem; margin-right: -.14em; letter-spacing: .14em; }
 }
