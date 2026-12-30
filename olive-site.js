@@ -35,6 +35,8 @@
   const ITALIANA = FONTS.Italiana, ITALIANA_WIDTH = 9.633;  // the name's width in Italiana, in em, before any extra word space
   const JOST_CAPS = .7;  // the town and contact sizes in the stylesheet are written for this capital height
 
+  const TENOR_CAPS = .7;
+
   /* A font missing from the list is measured from the letters HH, 200px tall */
   const measure = (family, weight) => {
     const W = 640, base = 210, c = pen.canvas; c.width = W; c.height = 240;
@@ -68,7 +70,8 @@
     const scale = hWidth / ITALIANA[3], open = by => (ITALIANA[2] + by) * scale - gap;
     const letters = phone ? clamp(.01, open(.05), tweak.tight ? .02 : .055) : tweak.tight ? .05 : clamp(.045, open(.1), .14), AIR = .02;  // AIR: a little extra between the name's letters
     const words = clamp(-.05, (ITALIANA[4] + (phone ? .112 : .212)) * scale - space - letters, phone ? .06 : tweak.tight ? .1 : .18);
-    const subLetters = clamp(phone ? .05 : .08, open(phone ? .13 : .22), phone || tweak.tight ? .13 : .3) + .035;
+    const sans = root.classList.contains("flipped");  // "Interiors" in the menu's sans, small and widely spaced, so the name leads
+    const subLetters = sans ? .42 : clamp(phone ? .05 : .08, open(phone ? .13 : .22), phone || tweak.tight ? .13 : .3) + .035;
     setVar("--small-c", tweak.capsOnly ? ".76em" : "1em");
     em(name, "letter-spacing", letters + AIR); em(name, "word-spacing", words);
     em(sub, "letter-spacing", subLetters); em(sub, "padding-left", subLetters);
@@ -84,14 +87,14 @@
     px(brand, "font-size", size);
 
     // "Interiors" at a fixed height and distance under the name, so nothing moves when the font changes
-    const ref = size0 * ITALIANA[5], subCap = ref * (desk ? .6 : .67) * (tweak.sub || 1), below = .55 * ref + 3;
-    px(sub, "font-size", subCap / cap);
+    const ref = size0 * ITALIANA[5], subCap = ref * (sans ? (desk ? .4 : .42) : (desk ? .6 : .67) * (tweak.sub || 1)), below = (sans ? .62 : .55) * ref + 3;
+    px(sub, "font-size", subCap / (sans ? TENOR_CAPS : cap));
     trim(name, size * cap, 0); trim(sub, subCap, below);
     px(brand, "height", ref + below + subCap);
 
     // Thin fonts get a hairline outline: stems at least 13% of the capital height, hairlines at least 5%
     const thick = clamp(0, Math.max(.13 - stem, .05 - hair), .045) + (parseFloat(css.getPropertyValue("--heft")) || 0);
-    name.style.webkitTextStrokeWidth = thick * ref + "px"; sub.style.webkitTextStrokeWidth = thick * subCap + "px";
+    name.style.webkitTextStrokeWidth = thick * ref + "px"; sub.style.webkitTextStrokeWidth = (sans ? thick * .4 : thick) * subCap + "px";
     setVar("--thick", thick); setVar("--fit", JOST_CAPS / cap);
 
     // Phones and tablets: the menu fills its row evenly without wrapping
@@ -165,6 +168,13 @@
     new MutationObserver(() => { slides.querySelectorAll("img").forEach(i => sizes.observe(i)); place(); })
       .observe(slides, { subtree: true, childList: true, attributeFilter: ["class"] });
     swipe(stage, slides);
+
+    /* The quiet version counts the photos, "3 / 20", in place of the thumbnails (hidden, but site.js still runs on them) */
+    if (root.classList.contains("quiet")) {
+      const count = document.createElement("p"); count.className = "cz-count"; $(".cz-thumbs").before(count);
+      new MutationObserver(() => { const all = [...slides.children], at = all.findIndex(p => p.classList.contains("on")); if (at >= 0) count.textContent = `${at + 1} / ${all.length}`; })
+        .observe(slides, { subtree: true, childList: true, attributeFilter: ["class"] });
+    }
   });
 
   /* Touch: the photo follows the finger with its neighbor beside it, then settles on one of them. Takes the place of
@@ -177,7 +187,7 @@
     const height = p => p?.naturalWidth ? Math.min(tallest, slides.clientWidth * p.naturalHeight / p.naturalWidth) : 0;
     const setHeight = h => { if (h) px(slides, "--photo-h", h); };
     const size = () => {
-      tallest = Math.max(260, view - (stage.getBoundingClientRect().top + scrollY) - thumbs.offsetHeight - 40);
+      tallest = Math.max(260, view - (stage.getBoundingClientRect().top + scrollY) - (thumbs.offsetHeight || 20) - 40);
       px(slides, "--tallest", tallest); if (!drag) setHeight(height(photos()[current()]));
     };
 

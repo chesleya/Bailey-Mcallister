@@ -63,6 +63,21 @@
   --arrow-glow: rgba(239, 238, 229, .8);
 }
 
+/* Quiet: the flipped version with red kept for the name and the BM oval, and a photo counter in place of the
+   thumbnails. Class "flipped quiet" on <html> (the -quiet pages) */
+:root.quiet {
+  --charcoal: #4B4845;
+  --text: var(--charcoal);
+  --sage: #65615D;
+  --hover: #8C8782;
+  --button: var(--charcoal);
+  --arrow: rgba(75, 72, 69, .07);
+  --arrow-hover: rgba(75, 72, 69, .16);
+}
+.quiet .brand-name { color: var(--brick); }
+.quiet .cz-thumbs { display: none; }
+.cz-count { flex: none; margin: 1rem 0 0; color: var(--sage); font-family: var(--sans); font-size: .72rem; line-height: 1; letter-spacing: .16em; text-align: center; font-variant-numeric: lining-nums; }
+
 /* Page */
 *, ::before, ::after { box-sizing: border-box; }
 html { background: var(--page); scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
@@ -108,6 +123,7 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .small-c { text-transform: none; }  /* McAllister, in a line of capitals */
 .brand .small-c { font-size: var(--small-c, 1em); }
 .brand-sub { font-size: .6em; letter-spacing: .3em; padding-left: .3em; }
+.flipped .brand-sub { font-family: var(--sans); }
 
 /* Main */
 main { width: 100%; max-width: 1240px; margin: 0 auto; padding: calc(var(--header) + 3.5rem) 1.5rem 0; }
@@ -164,6 +180,8 @@ main:has(.contact) { padding-top: calc(var(--header) + 1.5rem); }
 .place { --size: .86rem; margin-right: -.18em; letter-spacing: .18em; }
 .place + .place::before { content: ""; display: inline-block; width: 3px; height: 3px; margin: 0 .55em .28em .6em; border-radius: 50%; background: currentColor; opacity: .7; }  /* dot between the towns */
 .foot-text small { font-family: var(--sans); font-size: .68rem; letter-spacing: .16em; opacity: .8; }
+.flipped .foot-text { gap: .6rem; }
+.flipped .foot-text small { font-size: .7rem; letter-spacing: .06em; text-transform: none; opacity: .75; -webkit-text-stroke: 0; }
 
 /* Tablets and phones: the name on its own line, the menu under it */
 @media (max-width: 1023px) {
