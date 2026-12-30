@@ -1,7 +1,8 @@
 /* Bailey McAllister Interiors: the olive design, complete.
-   Used on its own (without style.css) by preview-olive, about-olive, contact-olive and their font-switcher twins.
+   Used on its own (without style.css) by preview-olive, about-olive, contact-olive; the -fonts pages are the same, with room for the font switcher.
    Breakpoints: phones to 600px, tablets 601-1023px, desktop from 1024px. */
 
+@font-face { font-family: "Mayfest"; font-display: swap; src: url(fonts/demo/mayfest.woff2) format("woff2"); }  /* demo: letters only, needs a license before launch */
 @font-face { font-family: "Italiana"; font-display: swap; src: url(fonts/olive/italiana.woff2) format("woff2"); }
 @font-face { font-family: "Federo"; font-display: swap; src: url(fonts/olive/federo.woff2) format("woff2"); }
 @font-face { font-family: "Arrows"; font-display: swap; src: url(fonts/olive/arrows.woff2) format("woff2"); }  /* only the two carousel arrows */
@@ -13,24 +14,25 @@
   --cream: #EFEEE5;   /* logo and reading text: Benjamin Moore White Dove, OC-17 */
   --sage: #C0C69D;    /* footer */
   --deep: #2C3320;    /* email button; its lettering when there is an accent */
-  --accent: var(--cream);  /* menu, arrows and email button. To set an accent, add class "accented" and give --accent a color */
+  --accent: var(--cream);  /* menu, arrows and email button. Class "accented" on <html> turns the accent on */
   --hover: #CBCDB8;
   --button: var(--deep);
   --button-text: var(--cream);
 
   /* type */
-  --logo: "Italiana", serif;
+  --logo: "Mayfest", "Italiana", serif;  /* Italiana fills in the numbers and punctuation the Mayfest demo lacks */
   --logo-w: 400;
   --sans: "Federo", sans-serif;
 
-  /* set by olive-site.js to suit the logo font; these defaults suit Italiana */
+  /* set by olive-site.js to suit the logo font; these defaults suit Mayfest */
   --fit: 1;           /* evens out letter height from font to font */
-  --thick: .0429;     /* outline that keeps thin fonts readable, as a share of letter height */
+  --thick: .045;      /* outline that keeps thin fonts readable, as a share of letter height */
   --menu-fit: 1;      /* keeps the menu on one line */
   --menu-shift: 0px;  /* centers the menu on the name's capitals */
   --header: 131px;    /* the header's real height */
 }
 :root.accented {
+  --accent: #F98F6C;  /* coral */
   --hover: color-mix(in srgb, var(--accent) 74%, #fff);
   --button: var(--accent);
   --button-text: var(--deep);

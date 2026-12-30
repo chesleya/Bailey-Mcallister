@@ -1,4 +1,9 @@
 /* Preview only: the "Fonts & colors" panel. Loaded in the head, so the saved choice is in place before anything is drawn.
+   Hidden for now (Dec 2026, Mayfest and Coral chosen). To bring it back, add to the head of the three -olive-fonts pages, after olive-site.css:
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Jost&display=swap">
+     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=melodrama@400&f[]=bespoke-serif@300&display=swap">
+     <link rel="stylesheet" href="olive-switcher.css">
+     <script src="olive-switcher.js"></script>
    To drop a font or accent, delete its line here. The choice is remembered in localStorage as bmPreview. */
 (() => {
   const FONTS = ["Mayfest", "Arapey", "Vidaloka", "TRT Glanore", "Clustery Royals", "Vielotta", "Willow Starlion", "Oranienbaum",
